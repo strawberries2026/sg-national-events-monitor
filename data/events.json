@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T13:09:36.408356+00:00",
+  "updated_at": "2026-11-28T20:59:32.671356+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -340,7 +340,7 @@
       "published_date": "2026-11-28",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Ministries",
