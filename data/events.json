@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T10:09:56.819556+00:00",
+  "updated_at": "2026-11-29T18:44:02.791699+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -252,7 +252,7 @@
       "published_date": "2026-11-29",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Ministries",
@@ -455,6 +455,17 @@
     {
       "category": "Leadership",
       "agency": "PMO",
+      "title": "PM Lawrence Wong at the Singapore Lam Ann Association 100th Anniversary Gala Dinner People PM Lawrence Wong Topics Arts, culture and heritage Families and communities Speech by Prime Minister and Minister for Finance Lawrence Wong at the Singapore Lam Ann Association 100th Anniversary Gala Dinner on 29 November 2026. Speech",
+      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-singapore-lam-ann-association-100th-anniversary-gala-dinner/",
+      "type": "Published announcement",
+      "published_date": "2026-11-29",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Leadership",
+      "agency": "PMO",
       "title": "PM Lawrence Wong at the Association of Muslim Professionals 35th Anniversary Gala Dinner People PM Lawrence Wong Topics Arts, culture and heritage Speech by Prime Minister and Minister for Finance Lawrence Wong at the Association of Muslim Professionals (AMP) 35th anniversary dinner on 27 November 2026. Speech",
       "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-association-of-muslim-professionals-35th-anniversary-gala-dinner/",
       "type": "Published announcement",
@@ -470,17 +481,6 @@
       "source_url": "https://www.pmo.gov.sg/newsroom/dpm-gan-kim-yong-at-the-sph-asia-future-summit-2026/",
       "type": "Published announcement",
       "published_date": "2026-11-27",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Leadership",
-      "agency": "PMO",
-      "title": "PM Lawrence Wong to Visit Australia (Nov 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will make an Official Visit to Australia from 23 to 25 November 2026. Press Release",
-      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-australia-nov-2026/",
-      "type": "Published announcement",
-      "published_date": "2026-11-22",
       "date": null,
       "time_sgt": null,
       "is_new": false
