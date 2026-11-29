@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-29T01:57:21.563220+00:00",
+  "checked_at": "2026-11-29T10:10:07.543871+00:00",
   "sources": [
     {
       "event": "Singapore Grand Prix (F1)",
@@ -85,16 +85,16 @@
     {
       "event": "Major international summits",
       "source": "https://www.mfa.gov.sg/",
-      "status": "content_unrecognized",
+      "status": "source_reachable",
       "date_verification": "not_performed",
       "review_required": true,
+      "checked_source": "https://www.mfa.gov.sg/",
       "attempts": [
         {
           "url": "https://www.mfa.gov.sg/",
-          "outcome": "content_unrecognized"
+          "outcome": "recognized"
         }
-      ],
-      "access_note": "Official page accessible but expected event name not recognised."
+      ]
     }
   ],
   "note": "Source availability and keyword recognition only. No dates are automatically verified or published."

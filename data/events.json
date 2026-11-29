@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T01:57:16.062806+00:00",
+  "updated_at": "2026-11-29T10:09:56.819556+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -246,6 +246,17 @@
     {
       "category": "Ministries",
       "agency": "MINDEF",
+      "title": "Women’s Boot Camp 2026 Deepens Appreciation for National Service Over 160 women, aged 13 to 60, participated in the Women’s Boot Camp (WBC) 2026 held at Maju Camp from 27 to 29 November 2026.",
+      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/29nov26-nr/",
+      "type": "Published announcement",
+      "published_date": "2026-11-29",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MINDEF",
       "title": "Singapore and Indonesia Strengthen Bilateral Defence Ties through 38th Edition of Exercise Safkar Indopura The 38th edition of Exercise Safkar Indopura (XSI), an annual bilateral exercise between the Singapore Army and the Indonesian Army (TNI-AD), was successfully conducted in Banjar, West Java, Indonesia, from 20 to 26 November 2026.",
       "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/26nov26-nr/",
       "type": "Published announcement",
@@ -345,7 +356,7 @@
     {
       "category": "Ministries",
       "agency": "METI",
-      "title": "MOS Foo Cexiang at the Eleventh CPTPP Commission Meeting and CPTPP Dialogues with ASEAN and the EU in Ha Noi Viet Nam 1. Press releases",
+      "title": "MOS Foo Cexiang at the Eleventh CPTPP Commission Meeting and CPTPP Dialogues with ASEAN and the EU, in Ha Noi, Viet Nam 1. Press releases",
       "source_url": "https://www.meti.gov.sg/newsroom/mos-foo-cexiang-at-the-eleventh-cptpp-commission-meeting-and-cptpp-dialogues-with-asean-and-the-eu-in-ha-noi-viet-nam/",
       "type": "Published announcement",
       "published_date": "2026-11-27",
@@ -621,7 +632,7 @@
     "failed_sources": [],
     "successful_count": 7,
     "total_count": 7,
-    "announcement_count": 53
+    "announcement_count": 54
   },
   "parliament_health": {
     "order_paper": "loaded",
