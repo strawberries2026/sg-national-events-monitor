@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T09:44:00.195105+00:00",
+  "updated_at": "2026-11-30T22:56:36.264737+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -10,7 +10,7 @@
       "published_date": "2026-11-30",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Ministries",
@@ -21,7 +21,7 @@
       "published_date": "2026-11-30",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Ministries",
@@ -246,6 +246,17 @@
     {
       "category": "Ministries",
       "agency": "MINDEF",
+      "title": "1,091 MINDEF/SAF Personnel Recognised at MINDEF’s National Day Awards Investiture The Ministry of Defence’s (MINDEF) National Day Awards Investiture 2026 was held over two days at the Central Manpower Base.",
+      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/30nov26-nr/",
+      "type": "Published announcement",
+      "published_date": "2026-11-30",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MINDEF",
       "title": "Women’s Boot Camp 2026 Deepens Appreciation for National Service Over 160 women, aged 13 to 60, participated in the Women’s Boot Camp (WBC) 2026 held at Maju Camp from 27 to 29 November 2026.",
       "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/29nov26-nr/",
       "type": "Published announcement",
@@ -351,7 +362,7 @@
       "published_date": "2026-11-30",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Ministries",
@@ -455,13 +466,24 @@
     {
       "category": "Leadership",
       "agency": "PMO",
+      "title": "PM Lawrence Wong at the Launch of the Singapore College of Islamic Studies (Nov 2026) People PM Lawrence Wong Topics Arts, culture and heritage Education Families and communities Speech by Prime Minister and Minister for Finance Lawrence Wong at the Launch of the Singapore College of Islamic Studies (SCIS) on 30 November 2026. Speech",
+      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-launch-of-the-singapore-college-of-islamic-studies-nov-2026/",
+      "type": "Published announcement",
+      "published_date": "2026-11-30",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Leadership",
+      "agency": "PMO",
       "title": "PM Lawrence Wong on US Tariffs (Nov 2026) People PM Lawrence Wong Topics Economy Foreign affairs Transcript of Prime Minister and Minister for Finance Lawrence Wong's video message on US Tariffs, 30 November 2026. Speech",
       "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-on-us-tariffs-nov-2026/",
       "type": "Published announcement",
       "published_date": "2026-11-30",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Leadership",
@@ -643,7 +665,7 @@
     "failed_sources": [],
     "successful_count": 7,
     "total_count": 7,
-    "announcement_count": 55
+    "announcement_count": 57
   },
   "parliament_health": {
     "order_paper": "loaded",
