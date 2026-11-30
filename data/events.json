@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-11-30T00:52:11.127318+00:00",
+  "updated_at": "2026-11-30T09:44:00.195105+00:00",
   "events": [
+    {
+      "category": "Ministries",
+      "agency": "MHA",
+      "title": "The Youth Drug Prevention Symposium - Speech by Mr K Shanmugam, Senior Minister, Coordinating Minister for National Security, and Minister for Home Affairs",
+      "source_url": "https://www.mha.gov.sg/media-room/newsroom/the-youth-drug-prevention-symposium/",
+      "type": "Published announcement",
+      "published_date": "2026-11-30",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MHA",
+      "title": "Most Singapore Residents Continue to Support the Death Penalty",
+      "source_url": "https://www.mha.gov.sg/media-room/newsroom/most-singapore-residents-continue-to-support-the-death-penalty/",
+      "type": "Published announcement",
+      "published_date": "2026-11-30",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
     {
       "category": "Ministries",
       "agency": "MHA",
@@ -85,28 +107,6 @@
       "source_url": "https://www.mha.gov.sg/media-room/newsroom/malay-muslim-organisations-rehabilitation-network-mmorn-forum-2026/",
       "type": "Published announcement",
       "published_date": "2026-11-17",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MHA",
-      "title": "National Day Awards Investiture 2026 – Speech by Mr K Shanmugam, Senior Minister, Coordinating Minister for National Security, and Minister for Home Affairs",
-      "source_url": "https://www.mha.gov.sg/media-room/newsroom/national-day-awards-investiture-2026/",
-      "type": "Published announcement",
-      "published_date": "2026-11-17",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MHA",
-      "title": "Yellow Ribbon Community Project Awards and Appreciation Luncheon 2026 - Opening Address by Mr Edwin Tong, Minister for Law and Second Minister for Home Affairs",
-      "source_url": "https://www.mha.gov.sg/media-room/newsroom/yellow-ribbon-community-project-awards-and-appreciation-luncheon-2026/",
-      "type": "Published announcement",
-      "published_date": "2026-11-14",
       "date": null,
       "time_sgt": null,
       "is_new": false
@@ -345,6 +345,17 @@
     {
       "category": "Ministries",
       "agency": "METI",
+      "title": "Singapore strengthens startup ecosystem support to power next phase of innovation 1. Press releases",
+      "source_url": "https://www.meti.gov.sg/newsroom/singapore-strengthens-startup-ecosystem-support-to-power-next-phase-of-innovation/",
+      "type": "Published announcement",
+      "published_date": "2026-11-30",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "METI",
       "title": "Speech by Minister-in-charge of Trade Relations Grace Fu at the Singapore-Japan (SJ60) Flagship event 2.",
       "source_url": "https://www.meti.gov.sg/newsroom/speech-by-minister-in-charge-of-trade-relations-grace-fu-at-the-singapore-japan--sj60--flagship-event/",
       "type": "Published announcement",
@@ -442,15 +453,15 @@
       "is_new": false
     },
     {
-      "category": "Ministries",
-      "agency": "METI",
-      "title": "Singapore-Australia MOU on Essential Supplies 1. Press releases",
-      "source_url": "https://www.meti.gov.sg/newsroom/singapore-australia-mou-on-essential-supplies-/",
+      "category": "Leadership",
+      "agency": "PMO",
+      "title": "PM Lawrence Wong on US Tariffs (Nov 2026) People PM Lawrence Wong Topics Economy Foreign affairs Transcript of Prime Minister and Minister for Finance Lawrence Wong's video message on US Tariffs, 30 November 2026. Speech",
+      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-on-us-tariffs-nov-2026/",
       "type": "Published announcement",
-      "published_date": "2026-11-24",
+      "published_date": "2026-11-30",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
       "category": "Leadership",
@@ -632,7 +643,7 @@
     "failed_sources": [],
     "successful_count": 7,
     "total_count": 7,
-    "announcement_count": 54
+    "announcement_count": 55
   },
   "parliament_health": {
     "order_paper": "loaded",
