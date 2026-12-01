@@ -49,3 +49,25 @@ assert.match(output,/2027-10-08[^<]*2027-10-10/, 'F1 2027 dates must render');
 
 console.log('F1 2027 and Singapore Airshow 2028 regression checks passed (data, dashboard rendering and integration).');
 // Browser/Android visual checks and live deployment checks are still required.
+
+
+ // Exercise the actual outlook classifier with a fixed Singapore calendar day.
+const outlook = html.match(/<script id="intelligent-outlook-script">([\s\S]*?)<\/script>/);
+assert.ok(outlook, 'Intelligent outlook script must exist');
+const classifier = outlook[1].match(/function classify\(e\)\{[^\n]+\}/);
+const deltaFn = outlook[1].match(/function delta\(date\)\{[^\n]+\}/);
+assert.ok(classifier && deltaFn, 'Outlook date functions must exist');
+const classify = vm.runInNewContext("const today='2026-12-02';"+deltaFn[0]+classifier[0]+";classify");
+for (const [start,end,status,expected] of [
+ ['2026-12-01','2026-12-02','upcoming',0],
+ ['2026-12-02','2026-12-02','upcoming',0],
+ ['2026-12-03','2026-12-03','upcoming',1],
+ ['2026-12-09','2026-12-09','upcoming',1],
+ ['2026-12-10','2026-12-10','upcoming',2],
+ ['2027-01-01','2027-01-01','upcoming',2],
+ ['2027-01-02','2027-01-02','upcoming',3],
+ ['2026-12-01','2026-12-01','upcoming',-1],
+ ['2026-12-03','2026-12-03','cancelled',-1],
+ ['2026-12-03','2026-12-03','completed',-1]
+]) assert.equal(classify({start,end,lifecycle_status:status}),expected,start+' '+status);
+console.log('Intelligent outlook date and lifecycle boundary checks passed.');
