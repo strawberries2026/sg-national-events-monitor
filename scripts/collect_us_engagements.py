@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 from collect import Links, fetch_page
 from urllib.request import Request
+from urllib.error import HTTPError, URLError
 
 SOURCES = [
     ("USTR", "https://ustr.gov/about-us/policy-offices/press-office/press-releases", "ustr.gov", "/press-releases/"),
@@ -39,8 +40,13 @@ def main():
             found = discover(html, url, host, prefix)
             events.extend(dict(item, agency=agency) for item in found)
             health[agency] = {"status": "retrieved_unvalidated", "checked_at": now, "matches": len(found)}
-        except Exception:
-            health[agency] = {"status": "failed", "checked_at": now}
+        except Exception as exc:
+            health[agency] = {"status": "failed", "checked_at": now,
+                              "error_type": type(exc).__name__}
+            if isinstance(exc, HTTPError):
+                health[agency]["http_status"] = exc.code
+            elif isinstance(exc, URLError):
+                health[agency]["reason_type"] = type(exc.reason).__name__
             events.extend(dict(e, carried_forward=True) for e in old.get("events", []) if e.get("agency") == agency)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps({"events": events, "source_health": health, "note": "Supplementary headline discovery only; no confirmed visits or event dates."}, indent=2)+"\n")
