@@ -1,0 +1,21 @@
+name: US source preview validation
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m compileall -q scripts
+      - run: python -m unittest discover -s tests -p test_us_engagements.py -v
+      - name: Probe supplementary official sources without publishing
+        run: |
+          python scripts/collect_us_engagements.py
+          python -c 'import json; d=json.load(open("data/us-engagement-review.json")); print(json.dumps(d["source_health"], indent=2)); assert all(s["status"] == "retrieved_unvalidated" for s in d["source_health"].values()), "Source retrieval failed"'
