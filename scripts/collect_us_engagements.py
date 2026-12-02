@@ -8,7 +8,7 @@ from collect import Links, fetch_page
 from urllib.request import Request
 
 SOURCES = [
-    ("USTR", "https://ustr.gov/callout/latest-press-releases", "ustr.gov", "/press-releases/"),
+    ("USTR", "https://ustr.gov/about-us/policy-offices/press-office/press-releases", "ustr.gov", "/press-releases/"),
     ("US Commerce", "https://www.commerce.gov/news/press-releases", "commerce.gov", "/news/press-releases/"),
 ]
 def relevant(title):
