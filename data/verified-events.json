@@ -60,6 +60,21 @@
       "verified_source": "https://www.singaporeairshow.com/the-show/about-singapore-airshow",
       "verified_on": "2026-11-20",
       "verification_method": "Manual verification of official Singapore Airshow organiser website"
+    },
+    {
+      "title": "PM Lawrence Wong — visit to Vietnam",
+      "type": "Leadership visit",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "venue": "Ho Chi Minh City, Vietnam",
+      "source": "https://en.baochinhphu.vn/singaporean-prime-minister-lawrence-wong-to-visit-viet-nam-next-week-111261130182645928.htm",
+      "date_evidence": "Vietnam government portal, 30 November 2026, confirms visit on 3 December. Government portal report dated 2 December confirms Ho Chi Minh City. Singapore PMO newsroom screenshot dated 2 December corroborates visit; full PMO article not retrieved.",
+      "verification_status": "verified",
+      "lifecycle_status": "upcoming",
+      "agency": "Vietnam Government / Ministry of Foreign Affairs",
+      "verified_source": "https://en.baochinhphu.vn/singaporean-prime-minister-lawrence-wong-to-visit-viet-nam-next-week-111261130182645928.htm",
+      "verified_on": "2026-12-02",
+      "verification_method": "Manual review of official host government announcements; not automatic PMO retrieval"
     }
   ],
   "note": "Candidate dates extracted from official headlines; verify original article before operational use."
