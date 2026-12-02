@@ -158,6 +158,15 @@ def main():
  if announcement_count==0:
   print("ERROR: No announcement sources refreshed; preserving existing feed",errors)
   raise SystemExit(1)
+ checked_at=datetime.now(timezone.utc).isoformat()
+ prior_health=old.get("source_health",{}).get("individual",{})
+ individual={}
+ for name,_,_ in SOURCES:
+  ok=name in successful_sources
+  individual[name]={"last_checked_at":checked_at,"last_success_at":checked_at if ok else prior_health.get(name,{}).get("last_success_at"),"status":"success" if ok else "failed"}
+ for name,key in (("Parliament Order Paper","order_paper"),("Parliament homepage","homepage")):
+  ok=parliament_health[key]=="loaded"
+  individual[name]={"last_checked_at":checked_at,"last_success_at":checked_at if ok else prior_health.get(name,{}).get("last_success_at"),"status":"success" if ok else "failed"}
  # Retain last-known announcements only for sources that failed this run.
  for prior in old.get("events",[]):
   if prior.get("agency") in {name for name,_,_ in SOURCES if name not in successful_sources} and prior.get("type")=="Published announcement":
@@ -165,7 +174,7 @@ def main():
  unique={(e["source_url"]+"#"+e["date"] if e.get("date") else e["source_url"]):e for e in collected}
  previous={e.get("source_url") for e in old.get("events",[]) if e.get("source_url")}
  for item in unique.values(): item["is_new"]=bool(previous) and item["source_url"] not in previous
- result={"updated_at":datetime.now(timezone.utc).isoformat(),"events":list(unique.values()),"errors":errors,"source_health":{"successful_sources":successful_sources,"failed_sources":[name for name,_,_ in SOURCES if name not in successful_sources],"successful_count":len(successful_sources),"total_count":len(SOURCES),"announcement_count":announcement_count},"parliament_health":parliament_health,"note":"Published announcements only; no future event date inferred."}
+ result={"updated_at":datetime.now(timezone.utc).isoformat(),"events":list(unique.values()),"errors":errors,"source_health":{"individual":individual,"successful_sources":successful_sources,"failed_sources":[name for name,_,_ in SOURCES if name not in successful_sources],"successful_count":len(successful_sources),"total_count":len(SOURCES),"announcement_count":announcement_count},"parliament_health":parliament_health,"note":"Published announcements only; no future event date inferred."}
  path.parent.mkdir(parents=True,exist_ok=True)
  path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
  print("Saved",len(unique),"announcements",errors)
