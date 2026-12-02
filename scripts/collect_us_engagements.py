@@ -15,19 +15,39 @@ SOURCES = [
 def relevant(title):
     return bool(re.search(r"\bSingapore(?:an)?\b", title, re.I))
 
-def discover(html, url, host, prefix):
+def discover(html, url, host, prefix, article_loader=None):
     parser = Links()
     parser.feed(html)
     found = {}
+    inspected = set()
+    budget = 4
     for title, href in parser.links:
         full = urljoin(url, href)
         parsed = urlparse(full)
         if (parsed.scheme == "https" and parsed.hostname in (host, "www." + host)
                 and not parsed.username and not parsed.password
                 and prefix in parsed.path and parsed.path.rstrip("/") != prefix.rstrip("/")
-                and 15 <= len(title) <= 400 and relevant(title)):
+                and 15 <= len(title) <= 400):
+            if full in inspected:
+                continue
+            inspected.add(full)
+            if not relevant(title):
+                if not article_loader or budget <= 0 or not re.search(r'\b(?:tariffs?|section 301|trade negotiations?|trade agreements?|trade investigations?)\b', title, re.I):
+                    continue
+                budget -= 1
+                try:
+                    if not relevant(article_loader(full)):
+                        continue
+                except (HTTPError, URLError, TimeoutError):
+                    continue
             found[full] = {"title": title, "source_url": full, "verification_status": "candidate_unverified"}
     return list(found.values())[:35]
+
+def article_text(url):
+    from collect_verified_events import ArticleText
+    parser = ArticleText()
+    parser.feed(fetch_page(Request(url, headers={"User-Agent": "SGNationalEventsMonitor/1.0"}), timeout=8))
+    return " ".join(parser.parts)
 
 def main():
     target = Path("data/us-engagement-review.json")
@@ -37,7 +57,7 @@ def main():
         now = datetime.now(timezone.utc).isoformat()
         try:
             html = fetch_page(Request(url, headers={"User-Agent": "SGNationalEventsMonitor/1.0"}))
-            found = discover(html, url, host, prefix)
+            found = discover(html, url, host, prefix, article_loader=article_text)
             events.extend(dict(item, agency=agency) for item in found)
             health[agency] = {"status": "retrieved_unvalidated", "checked_at": now, "matches": len(found)}
         except Exception as exc:
