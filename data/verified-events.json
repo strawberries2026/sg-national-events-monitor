@@ -74,6 +74,37 @@
       "verified_source": "https://www.singaporeairshow.com/the-show/about-singapore-airshow",
       "verified_on": "2026-11-20",
       "verification_method": "Manual verification of official Singapore Airshow organiser website"
+    },
+    {
+      "title": "PM Lawrence Wong — Official Visit to Ho Chi Minh City, Vietnam",
+      "type": "VIP visit",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "venue": "Ho Chi Minh City, Vietnam",
+      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
+      "date_evidence": "PMO announcement published 2 December 2026 explicitly states official visit on 3 December 2026.",
+      "verification_status": "verified",
+      "lifecycle_status": "upcoming",
+      "agency": "PMO",
+      "verified_source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
+      "verified_on": "2026-12-02",
+      "verification_method": "Review of official PMO announcement text retrieved in production feed"
+    },
+    {
+      "title": "PM Lawrence Wong — Official Visit to Australia (23–25 Nov 2026)",
+      "type": "VIP visit",
+      "start": "2026-11-23",
+      "end": "2026-11-25",
+      "venue": "Canberra and Sydney, Australia",
+      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-australia-nov-2026/",
+      "date_evidence": "PMO press release dated 22 November 2026 explicitly confirms official visit to Canberra and Sydney from 23 to 25 November 2026 for the 11th Singapore–Australia Annual Leaders’ Meeting.",
+      "verification_status": "verified",
+      "lifecycle_status": "completed",
+      "agency": "PMO",
+      "review_priority": "senior_leadership",
+      "verified_source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-australia-nov-2026/",
+      "verified_on": "2026-11-23",
+      "verification_method": "Manual verification of PMO primary-source press release"
     }
   ],
   "note": "Candidate dates extracted from official headlines; verify original article before operational use."

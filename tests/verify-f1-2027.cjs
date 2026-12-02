@@ -49,3 +49,57 @@ assert.match(output,/2027-10-08[^<]*2027-10-10/, 'F1 2027 dates must render');
 
 console.log('F1 2027 and Singapore Airshow 2028 regression checks passed (data, dashboard rendering and integration).');
 // Browser/Android visual checks and live deployment checks are still required.
+
+
+ // Exercise the actual outlook classifier with a fixed Singapore calendar day.
+const outlook = html.match(/<script id="intelligent-outlook-script">([\s\S]*?)<\/script>/);
+assert.ok(outlook, 'Intelligent outlook script must exist');
+const classifier = outlook[1].match(/function classify\(e\)\{[^\n]+\}/);
+const deltaFn = outlook[1].match(/function delta\(date\)\{[^\n]+\}/);
+assert.ok(classifier && deltaFn, 'Outlook date functions must exist');
+const classify = vm.runInNewContext("const today='2026-12-02';"+deltaFn[0]+classifier[0]+";classify");
+for (const [start,end,status,expected] of [
+ ['2026-12-01','2026-12-02','upcoming',0],
+ ['2026-12-02','2026-12-02','upcoming',0],
+ ['2026-12-03','2026-12-03','upcoming',1],
+ ['2026-12-09','2026-12-09','upcoming',1],
+ ['2026-12-10','2026-12-10','upcoming',2],
+ ['2027-01-01','2027-01-01','upcoming',2],
+ ['2027-01-02','2027-01-02','upcoming',3],
+ ['2026-12-01','2026-12-01','upcoming',-1],
+ ['2026-12-03','2026-12-03','cancelled',-1],
+ ['2026-12-03','2026-12-03','completed',-1]
+]) assert.equal(classify({start,end,lifecycle_status:status}),expected,start+' '+status);
+console.log('Intelligent outlook date and lifecycle boundary checks passed.');
+
+
+const calendarFn=outlook[1].match(/function calendarMatches\(date\)\{[^\n]+\}/);
+assert.ok(calendarFn,'Calendar matching function exists');
+const fixtures=[{start:'2027-05-28',end:'2027-05-30',lifecycle_status:'upcoming'},{start:'2027-05-29',end:'2027-05-29',lifecycle_status:'cancelled'}];
+const calendar=vm.runInNewContext(calendarFn[0]+';calendarMatches',{events:fixtures});
+for(const date of ['2027-05-28','2027-05-29','2027-05-30'])assert.equal(calendar(date).length,1);
+for(const date of ['2027-05-27','2027-05-31'])assert.equal(calendar(date).length,0);
+assert.ok(html.includes('id="intelligent-outlook-ui"'));
+console.log('Calendar multi-day and cancellation checks passed.');
+
+ // Retain verified leadership records even after the visit ends.
+for (const [pattern,start,end,status] of [
+ [/Lawrence Wong.*Australia/i,'2026-11-23','2026-11-25','completed'],
+ [/Lawrence Wong.*Vietnam/i,'2026-12-03','2026-12-03','upcoming']
+]) {
+ const records=data.events.filter(e=>pattern.test(e.title)&&e.start===start);
+ assert.equal(records.length,1,'Verified leadership record must not disappear or duplicate: '+pattern);
+ assert.equal(records[0].end,end);
+ assert.equal(records[0].verification_status,'verified');
+ if(status==='completed') assert.equal(records[0].lifecycle_status,status);
+ assert.match(records[0].verified_source||records[0].source,/^https:\/\//);
+}
+const ageFn=outlook[1].match(/function feedAge\(timestamp,now\)\{[^}]+\}/);
+assert.ok(ageFn,'Feed freshness function must exist');
+const feedAge=vm.runInNewContext(ageFn[0]+';feedAge');
+const now=Date.parse('2026-12-02T12:00:00Z');
+assert.equal(feedAge('2026-12-02T06:00:00Z',now),6);
+assert.equal(feedAge('2026-12-02T10:00:00Z',now),2);
+assert.equal(feedAge('invalid',now),null);
+assert.equal(feedAge('2026-12-03T00:00:00Z',now),null);
+console.log('Leadership retention and feed age checks passed.');

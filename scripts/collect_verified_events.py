@@ -110,6 +110,19 @@ def main():
                 pass
         # Candidate dates from article text require human verification.
         future = sorted({d for d in dates if today <= d <= today + timedelta(days=365)})
+        # Publication dates alone are not evidence of an event date.
+        # Preserve a same-day visit only when explicit event wording supports it.
+        published = record.get("published_date")
+        if published:
+            explicit = re.search(r"\b(?:official|state|working)\s+visit\b[^.!?]{0,180}\bon\s+(\d{1,2}\s+[A-Za-z]+\s+20\d{2})\b", title, re.I)
+            if explicit:
+                try:
+                    event_day = datetime.strptime(explicit.group(1), "%d %B %Y").date()
+                    future = [event_day] if today <= event_day <= today + timedelta(days=365) else []
+                except ValueError:
+                    future = [d for d in future if d.isoformat() != published]
+            else:
+                future = [d for d in future if d.isoformat() != published]
         if not future:
             continue
         output.append({
