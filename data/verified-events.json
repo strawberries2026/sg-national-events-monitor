@@ -75,6 +75,22 @@
       "verified_source": "https://en.baochinhphu.vn/singaporean-prime-minister-lawrence-wong-to-visit-viet-nam-next-week-111261130182645928.htm",
       "verified_on": "2026-12-02",
       "verification_method": "Manual review of official host government announcements; not automatic PMO retrieval"
+    },
+    {
+      "title": "PM Lawrence Wong — Official Visit to Australia (23–25 Nov 2026)",
+      "type": "VIP visit",
+      "start": "2026-11-23",
+      "end": "2026-11-25",
+      "venue": "Canberra and Sydney, Australia",
+      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-australia-nov-2026/",
+      "date_evidence": "PMO press release dated 22 November 2026 explicitly confirms official visit to Canberra and Sydney from 23 to 25 November 2026 for the 11th Singapore–Australia Annual Leaders’ Meeting.",
+      "verification_status": "verified",
+      "lifecycle_status": "ongoing",
+      "agency": "PMO",
+      "review_priority": "senior_leadership",
+      "verified_source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-australia-nov-2026/",
+      "verified_on": "2026-11-23",
+      "verification_method": "Manual verification of PMO primary-source press release"
     }
   ],
   "note": "Candidate dates extracted from official headlines; verify original article before operational use."
