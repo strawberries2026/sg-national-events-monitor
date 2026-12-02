@@ -9,6 +9,7 @@ from urllib.request import Request
 from urllib.error import HTTPError, URLError
 
 SOURCES = [
+    ("Singapore Embassy Washington", "https://washington.mfa.gov.sg/mission-updates/", "washington.mfa.gov.sg", "/mission-updates/"),
     ("USTR", "https://ustr.gov/about-us/policy-offices/press-office/press-releases", "ustr.gov", "/press-releases/"),
     ("US Commerce", "https://www.commerce.gov/news/press-releases", "commerce.gov", "/news/press-releases/"),
 ]
@@ -27,6 +28,7 @@ def discover(html, url, host, prefix, article_loader=None):
         if (parsed.scheme == "https" and parsed.hostname in (host, "www." + host)
                 and not parsed.username and not parsed.password
                 and prefix in parsed.path and parsed.path.rstrip("/") != prefix.rstrip("/")
+                and parsed.path.rstrip("/") != urlparse(url).path.rstrip("/")
                 and 15 <= len(title) <= 400):
             if full in inspected:
                 continue
