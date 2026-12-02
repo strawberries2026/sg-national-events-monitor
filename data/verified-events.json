@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-01T11:41:00.039514+00:00",
+  "updated_at": "2026-12-02T09:29:51.493813+00:00",
   "events": [
+    {
+      "title": "PM Lawrence Wong to Visit Ho Chi Minh City, Vietnam (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will make an Official Visit to Ho Chi Minh City, Vietnam on 3 December 2026. Press Release",
+      "type": "VIP visit",
+      "start": "2026-12-02",
+      "end": "2026-12-03",
+      "venue": "Not confirmed",
+      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
+      "date_evidence": "Date in official headline or article; event relationship unverified",
+      "verification_status": "candidate_unverified",
+      "lifecycle_status": "upcoming_candidate",
+      "agency": "PMO",
+      "review_priority": "senior_leadership",
+      "review_note": "Confirm leader identity, overseas destination, event dates and official article before promotion"
+    },
     {
       "title": "IISS Shangri-La Dialogue 2027",
       "type": "International summit",
