@@ -146,10 +146,10 @@ def main():
         })
     unique = {e["source"]: e for e in output}
     # Never silently upgrade a candidate to verified based on scraped text.
-    # Preserve previously reviewed verified records, but not their stale dates.
-    for source, e in previous.items():
-        if e.get("verification_status") == "verified" and e.get("end", "") >= today.isoformat():
-            unique[source] = e
+    # Retain reviewed records and mark elapsed events completed, never upcoming.
+    for source, e in {**archived, **previous}.items():
+        if e.get("verification_status") == "verified":
+            unique[source] = {**e, "lifecycle_status": "completed"} if e.get("end") and e["end"] < today.isoformat() else e
     result = {"updated_at": datetime.now(timezone.utc).isoformat(),
               "events": list(unique.values()),
               "note": "Candidate dates extracted from official headlines; verify original article before operational use."}
