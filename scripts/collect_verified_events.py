@@ -40,6 +40,19 @@ def leadership_visit_candidate(record):
         and any(term in title for term in TRAVEL_TERMS)
     )
 
+def international_engagement_candidate(record):
+    title = record.get("title", "").lower()
+    if record.get("agency") not in ("PMO", "Istana", "MFA", "METI", "MOF"):
+        return False
+    return bool(re.search(r"\b(tariffs?|trade negotiations?|trade talks?|economic cooperation|bilateral meetings?|ministerial meetings?|trade missions?|economic dialogue)\b", title))
+
+def review_rank(record):
+    if leadership_visit_candidate(record):
+        return 0
+    if international_engagement_candidate(record):
+        return 1
+    return 2
+
 class ArticleText(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -84,11 +97,13 @@ def main():
     inspected = 0
     failures = 0
     # Inspect leadership headlines first, even if ministry feeds are long.
-    records = sorted(feed.get("events", []), key=lambda r: not leadership_visit_candidate(r))
+    records = sorted(feed.get("events", []), key=review_rank)
     for record in records:
         title = record.get("title", "")
         lower = title.lower()
         kind = "VIP visit" if leadership_visit_candidate(record) else next((kind for kind, terms in EVENT_TERMS.items() if any(t in lower for t in terms)), None)
+        if not kind and international_engagement_candidate(record):
+            kind = "International engagement"
         if not kind or record.get("type") == "Official reference":
             continue
         url = record.get("source_url", "")
@@ -119,7 +134,7 @@ def main():
             "verification_status": "candidate_unverified",
             "lifecycle_status": "upcoming_candidate",
             "agency": record.get("agency", ""),
-            "review_priority": "senior_leadership" if leadership_visit_candidate(record) else "standard",
+            "review_priority": "senior_leadership" if leadership_visit_candidate(record) else "international_engagement" if international_engagement_candidate(record) else "standard",
             "review_note": "Confirm leader identity, overseas destination, event dates and official article before promotion" if leadership_visit_candidate(record) else "Verify event relationship and dates"
         })
     unique = {e["source"]: e for e in output}
