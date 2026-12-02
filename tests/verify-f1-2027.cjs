@@ -81,3 +81,25 @@ for(const date of ['2027-05-28','2027-05-29','2027-05-30'])assert.equal(calendar
 for(const date of ['2027-05-27','2027-05-31'])assert.equal(calendar(date).length,0);
 assert.ok(html.includes('id="intelligent-outlook-ui"'));
 console.log('Calendar multi-day and cancellation checks passed.');
+
+ // Retain verified leadership records even after the visit ends.
+for (const [pattern,start,end,status] of [
+ [/Lawrence Wong.*Australia/i,'2026-11-23','2026-11-25','completed'],
+ [/Lawrence Wong.*Vietnam/i,'2026-12-03','2026-12-03','upcoming']
+]) {
+ const records=data.events.filter(e=>pattern.test(e.title)&&e.start===start);
+ assert.equal(records.length,1,'Verified leadership record must not disappear or duplicate: '+pattern);
+ assert.equal(records[0].end,end);
+ assert.equal(records[0].verification_status,'verified');
+ if(status==='completed') assert.equal(records[0].lifecycle_status,status);
+ assert.match(records[0].verified_source||records[0].source,/^https:\/\//);
+}
+const ageFn=outlook[1].match(/function feedAge\(timestamp,now\)\{[^}]+\}/);
+assert.ok(ageFn,'Feed freshness function must exist');
+const feedAge=vm.runInNewContext(ageFn[0]+';feedAge');
+const now=Date.parse('2026-12-02T12:00:00Z');
+assert.equal(feedAge('2026-12-02T06:00:00Z',now),6);
+assert.equal(feedAge('2026-12-02T10:00:00Z',now),2);
+assert.equal(feedAge('invalid',now),null);
+assert.equal(feedAge('2026-12-03T00:00:00Z',now),null);
+console.log('Leadership retention and feed age checks passed.');
