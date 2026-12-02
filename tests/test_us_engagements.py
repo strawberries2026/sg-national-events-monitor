@@ -41,5 +41,25 @@ class USDiscoveryTests(unittest.TestCase):
             self.fail("Unrelated article must not be fetched")
         self.assertEqual(discover(html, "https://ustr.gov/", "ustr.gov", "/press-releases/", article_loader=load), [])
 
+    def test_verified_history_survives_refresh(self):
+        import json
+        import tempfile
+        from unittest.mock import patch
+        import collect_verified_events as collector
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, target, history = [root / name for name in ("source.json", "target.json", "history.json")]
+            source.write_text(json.dumps({"events": []}))
+            past = {"source": "https://www.pmo.gov.sg/example", "start": "2020-01-01", "end": "2020-01-02", "verification_status": "verified", "lifecycle_status": "upcoming"}
+            archived = {**past, "source": "https://www.pmo.gov.sg/archived"}
+            target.write_text(json.dumps({"events": [past]}))
+            history.write_text(json.dumps({"events": [archived]}))
+            with patch.multiple(collector, SOURCE=source, TARGET=target, HISTORY=history):
+                collector.main()
+            events = json.loads(target.read_text())["events"]
+            self.assertEqual(len(events), 2)
+            self.assertTrue(all(e["lifecycle_status"] == "completed" for e in events))
+            self.assertTrue(all(e["verification_status"] == "verified" for e in events))
+
 if __name__ == "__main__":
     unittest.main()
