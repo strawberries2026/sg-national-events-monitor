@@ -45,6 +45,10 @@ def main():
                               "error_type": type(exc).__name__}
             if isinstance(exc, HTTPError):
                 health[agency]["http_status"] = exc.code
+                if exc.code in (401, 403):
+                    health[agency]["status"] = "access_restricted"
+                    health[agency]["manual_reference"] = url
+                    health[agency]["note"] = "Automated access refused; use official manual reference."
             elif isinstance(exc, URLError):
                 health[agency]["reason_type"] = type(exc.reason).__name__
             events.extend(dict(e, carried_forward=True) for e in old.get("events", []) if e.get("agency") == agency)
