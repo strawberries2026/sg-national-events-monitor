@@ -71,3 +71,13 @@ for (const [start,end,status,expected] of [
  ['2026-12-03','2026-12-03','completed',-1]
 ]) assert.equal(classify({start,end,lifecycle_status:status}),expected,start+' '+status);
 console.log('Intelligent outlook date and lifecycle boundary checks passed.');
+
+
+const calendarFn=outlook[1].match(/function calendarMatches\(date\)\{[^\n]+\}/);
+assert.ok(calendarFn,'Calendar matching function exists');
+const fixtures=[{start:'2027-05-28',end:'2027-05-30',lifecycle_status:'upcoming'},{start:'2027-05-29',end:'2027-05-29',lifecycle_status:'cancelled'}];
+const calendar=vm.runInNewContext(calendarFn[0]+';calendarMatches',{events:fixtures});
+for(const date of ['2027-05-28','2027-05-29','2027-05-30'])assert.equal(calendar(date).length,1);
+for(const date of ['2027-05-27','2027-05-31'])assert.equal(calendar(date).length,0);
+assert.ok(html.includes('id="intelligent-outlook-ui"'));
+console.log('Calendar multi-day and cancellation checks passed.');
