@@ -1,0 +1,48 @@
+"""Supplementary discovery only; never confirms visits or modifies primary feeds."""
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+from collect import Links, fetch_page
+from urllib.request import Request
+
+SOURCES = [
+    ("USTR", "https://ustr.gov/callout/latest-press-releases", "ustr.gov", "/press-releases/"),
+    ("US Commerce", "https://www.commerce.gov/news/press-releases", "commerce.gov", "/news/press-releases/"),
+]
+def relevant(title):
+    return bool(re.search(r"\bSingapore(?:an)?\b", title, re.I))
+
+def discover(html, url, host, prefix):
+    parser = Links()
+    parser.feed(html)
+    found = {}
+    for title, href in parser.links:
+        full = urljoin(url, href)
+        parsed = urlparse(full)
+        if (parsed.scheme == "https" and parsed.hostname in (host, "www." + host)
+                and not parsed.username and not parsed.password
+                and prefix in parsed.path and parsed.path.rstrip("/") != prefix.rstrip("/")
+                and 15 <= len(title) <= 400 and relevant(title)):
+            found[full] = {"title": title, "source_url": full, "verification_status": "candidate_unverified"}
+    return list(found.values())[:35]
+
+def main():
+    target = Path("data/us-engagement-review.json")
+    old = json.loads(target.read_text()) if target.exists() else {}
+    events, health = [], {}
+    for agency, url, host, prefix in SOURCES:
+        now = datetime.now(timezone.utc).isoformat()
+        try:
+            html = fetch_page(Request(url, headers={"User-Agent": "SGNationalEventsMonitor/1.0"}))
+            found = discover(html, url, host, prefix)
+            events.extend(dict(item, agency=agency) for item in found)
+            health[agency] = {"status": "retrieved_unvalidated", "checked_at": now, "matches": len(found)}
+        except Exception:
+            health[agency] = {"status": "failed", "checked_at": now}
+            events.extend(dict(e, carried_forward=True) for e in old.get("events", []) if e.get("agency") == agency)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps({"events": events, "source_health": health, "note": "Supplementary headline discovery only; no confirmed visits or event dates."}, indent=2)+"\n")
+if __name__ == "__main__":
+    main()
