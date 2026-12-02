@@ -46,12 +46,19 @@ def international_engagement_candidate(record):
         return False
     return bool(re.search(r"\b(tariffs?|trade negotiations?|trade talks?|economic cooperation|bilateral meetings?|ministerial meetings?|trade missions?|economic dialogue)\b", title))
 
+def us_engagement_candidate(record):
+    if not (international_engagement_candidate(record) or leadership_visit_candidate(record)):
+        return False
+    return bool(re.search(r"\b(?:United States|U\.S\.|US|Washington(?:,? D\.C\.)?|American|Singapore[-–]US)\b", record.get("title", ""), re.I))
+
 def review_rank(record):
     if leadership_visit_candidate(record):
         return 0
-    if international_engagement_candidate(record):
+    if us_engagement_candidate(record):
         return 1
-    return 2
+    if international_engagement_candidate(record):
+        return 2
+    return 3
 
 class ArticleText(HTMLParser):
     def __init__(self):
@@ -134,7 +141,7 @@ def main():
             "verification_status": "candidate_unverified",
             "lifecycle_status": "upcoming_candidate",
             "agency": record.get("agency", ""),
-            "review_priority": "senior_leadership" if leadership_visit_candidate(record) else "international_engagement" if international_engagement_candidate(record) else "standard",
+            "review_priority": "senior_leadership" if leadership_visit_candidate(record) else "singapore_us_engagement" if us_engagement_candidate(record) else "international_engagement" if international_engagement_candidate(record) else "standard",
             "review_note": "Confirm leader identity, overseas destination, event dates and official article before promotion" if leadership_visit_candidate(record) else "Verify event relationship and dates"
         })
     unique = {e["source"]: e for e in output}
