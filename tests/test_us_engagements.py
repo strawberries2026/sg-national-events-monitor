@@ -79,5 +79,14 @@ class USDiscoveryTests(unittest.TestCase):
                 self.assertEqual(explicit_visit_destination(title), expected)
         self.assertEqual(explicit_visit_destination("PM will visit overseas."), "Not confirmed")
 
+    def test_verified_lifecycle_boundaries(self):
+        from datetime import date
+        from collect_verified_events import verified_lifecycle
+        event = {"start": "2026-12-13", "end": "2026-12-16", "verification_status": "verified"}
+        for day, expected in [(12, "upcoming"), (13, "ongoing"), (16, "ongoing"), (17, "completed")]:
+            self.assertEqual(verified_lifecycle(event, date(2026, 12, day))["lifecycle_status"], expected)
+        for status in ("cancelled", "postponed", "superseded"):
+            self.assertEqual(verified_lifecycle(dict(event, lifecycle_status=status), date(2026, 12, 17))["lifecycle_status"], status)
+
 if __name__ == "__main__":
     unittest.main()
