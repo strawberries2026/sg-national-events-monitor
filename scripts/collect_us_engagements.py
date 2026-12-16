@@ -1,6 +1,7 @@
 """Supplementary discovery only; never confirms visits or modifies primary feeds."""
 import json
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -8,8 +9,17 @@ from collect import Links
 from urllib.request import urlopen
 
 def fetch_page(request, timeout=20):
-    with urlopen(request, timeout=timeout) as response:
-        return response.read(1000000).decode('utf-8', 'replace')
+    for attempt in range(2):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return response.read(1000000).decode('utf-8', 'replace')
+        except HTTPError as exc:
+            if attempt or exc.code not in (500, 502, 503, 504):
+                raise
+        except (URLError, TimeoutError):
+            if attempt:
+                raise
+        time.sleep(2)
 from urllib.request import Request
 from urllib.error import HTTPError, URLError
 
