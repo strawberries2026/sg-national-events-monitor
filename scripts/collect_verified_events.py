@@ -126,7 +126,7 @@ def verified_lifecycle(event, today):
         return event
     if end < start:
         return event
-    status = "completed" if end < today else "ongoing" if start <= today else "upcoming"
+    status = ("schedule_elapsed" if event.get("attendance_confirmed") is False else "completed") if end < today else "ongoing" if start <= today else "upcoming"
     return {**event, "lifecycle_status": status}
 
 def main():
@@ -174,13 +174,15 @@ def main():
             future = explicit if explicit and today - timedelta(days=30) <= explicit[-1] <= today + timedelta(days=365) else []
         if not future:
             continue
+        schedule = official_schedule_evidence(record) if kind == "VIP visit" else {}
+        # Verify the announced schedule only; never infer attendance.
         output.append({
-            **official_schedule_evidence(record),
+            **schedule,
             "title": title, "type": kind, "start": future[0].isoformat(),
             "end": future[-1].isoformat(), "venue": explicit_visit_destination(title) if kind == "VIP visit" else "Not confirmed",
             "source": url, "date_evidence": "Date in official headline or article; event relationship unverified",
-            "verification_status": "candidate_unverified",
-            "lifecycle_status": "elapsed_candidate" if future[-1] < today else "ongoing_candidate" if future[0] <= today else "upcoming_candidate",
+            "verification_status": "verified" if schedule else "candidate_unverified",
+            "lifecycle_status": ("schedule_elapsed" if future[-1] < today else "ongoing" if future[0] <= today else "upcoming") if schedule else ("elapsed_candidate" if future[-1] < today else "ongoing_candidate" if future[0] <= today else "upcoming_candidate"),
             "agency": record.get("agency", ""),
             "review_priority": "senior_leadership" if leadership_visit_candidate(record) else "standard",
             "review_note": "Confirm leader identity, overseas destination, event dates and official article before promotion" if leadership_visit_candidate(record) else "Verify event relationship and dates"
