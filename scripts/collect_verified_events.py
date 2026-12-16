@@ -90,6 +90,22 @@ def official_article(url):
     parser.feed(page)
     return " ".join(" ".join(parser.parts).split())[:20000]
 
+def explicit_visit_dates(text):
+    # Accept only dates attached to an announced visit or attendance.
+    pattern = r"\b(?:will visit|will make an official visit|official visit|state visit|working visit|to visit|to attend)\b[^.!?;]{0,220}?\b(on|from)\s+(\d{1,2})(?:\s+([A-Za-z]+)(?:\s+(20\d{2}))?)?(?:\s*(?:to|–|-)\s*(\d{1,2})\s+([A-Za-z]+)\s+(20\d{2}))?\b"
+    for m in re.finditer(pattern, text, re.I):
+        mode, day, month, year, end_day, end_month, end_year = m.groups()
+        if (mode.lower() == "from") != bool(end_day):
+            continue
+        try:
+            start = datetime.strptime(f"{day} {month or end_month} {year or end_year}", "%d %B %Y").date()
+            end = datetime.strptime(f"{end_day} {end_month} {end_year}", "%d %B %Y").date() if end_day else start
+            if start <= end and (end-start).days <= 30:
+                return [start, end]
+        except (ValueError, TypeError):
+            continue
+    return []
+
 def main():
     feed = json.loads(SOURCE.read_text(encoding="utf-8"))
     today = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
@@ -132,6 +148,9 @@ def main():
                 pass
         # Candidate dates from article text require human verification.
         future = sorted({d for d in dates if today <= d <= today + timedelta(days=365)})
+        if kind == "VIP visit":
+            explicit = explicit_visit_dates(title) or explicit_visit_dates(article_text)
+            future = explicit if explicit and today <= explicit[-1] <= today + timedelta(days=365) else []
         if not future:
             continue
         output.append({
