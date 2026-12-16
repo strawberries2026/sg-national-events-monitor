@@ -172,5 +172,18 @@ class USDiscoveryTests(unittest.TestCase):
         records = [{"source_url": "https://pm.gc.ca/en/news/" + path, "agency": "Canadian PMO RSS"} for path in ("readouts/example", "news-releases/example")]
         self.assertEqual(len(consolidate_events(records)), 2)
 
+    def test_review_category(self):
+        from collect_us_engagements import review_category
+        for title, expected in [
+            ("Singapore visit postponed", "schedule_change_review"),
+            ("Singapore visit cancelled", "schedule_change_review"),
+            ("Readout of Singapore meeting", "engagement_evidence_review"),
+            ("Prime Minister to visit Singapore", "announced_schedule_review"),
+            ("Singapore trade negotiations", "trade_development_review"),
+            ("Singapore delegation", "general_engagement_review"),
+        ]:
+            with self.subTest(title=title):
+                self.assertEqual(review_category(title), expected)
+
 if __name__ == "__main__":
     unittest.main()
