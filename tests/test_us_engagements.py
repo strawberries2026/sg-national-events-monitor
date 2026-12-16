@@ -185,5 +185,21 @@ class USDiscoveryTests(unittest.TestCase):
             with self.subTest(title=title):
                 self.assertEqual(review_category(title), expected)
 
+    def test_cross_source_review_distinct_hosts(self):
+        from collect_us_engagements import cross_source_review
+        title = "Prime Minister meets Singapore leadership for bilateral discussions"
+        a = {"title": title, "source_url": "https://pm.gc.ca/en/news/readouts/example", "verification_status": "candidate_unverified"}
+        b = {"title": title.upper(), "source_url": "https://washington.mfa.gov.sg/mission-updates/example", "verification_status": "candidate_unverified"}
+        result = cross_source_review([a, b])
+        self.assertEqual(result[0]["cross_source_review_urls"], [b["source_url"]])
+        self.assertEqual(result[1]["verification_status"], "candidate_unverified")
+
+    def test_cross_source_review_excludes_stale_and_same_host(self):
+        from collect_us_engagements import cross_source_review
+        title = "Prime Minister meets Singapore leadership for bilateral discussions"
+        records = [{"title": title, "source_url": url} for url in ["https://pm.gc.ca/en/news/a", "https://www.pm.gc.ca/en/news/b", "https://washington.mfa.gov.sg/mission-updates/a"]]
+        records[2]["carried_forward"] = True
+        self.assertTrue(all("cross_source_review_urls" not in e for e in cross_source_review(records)))
+
 if __name__ == "__main__":
     unittest.main()
