@@ -180,16 +180,16 @@ def main():
             **schedule,
             "title": title, "type": kind, "start": future[0].isoformat(),
             "end": future[-1].isoformat(), "venue": explicit_visit_destination(title) if kind == "VIP visit" else "Not confirmed",
-            "source": url, "date_evidence": "Date in official headline or article; event relationship unverified",
+            "source": url, "date_evidence": "Explicit visit dates in official PMO headline; attendance not verified" if schedule else "Date in official headline or article; event relationship unverified",
             "verification_status": "verified" if schedule else "candidate_unverified",
             "lifecycle_status": ("schedule_elapsed" if future[-1] < today else "ongoing" if future[0] <= today else "upcoming") if schedule else ("elapsed_candidate" if future[-1] < today else "ongoing_candidate" if future[0] <= today else "upcoming_candidate"),
             "agency": record.get("agency", ""),
             "review_priority": "senior_leadership" if leadership_visit_candidate(record) else "standard",
-            "review_note": "Confirm leader identity, overseas destination, event dates and official article before promotion" if leadership_visit_candidate(record) else "Verify event relationship and dates"
+            "review_note": "Official schedule verified; monitor for amendments and attendance evidence" if schedule else ("Confirm leader identity, overseas destination, event dates and official article before promotion" if leadership_visit_candidate(record) else "Verify event relationship and dates")
         })
     unique = {e["source"]: e for e in output}
-    # Never silently upgrade a candidate to verified based on scraped text.
-    # Preserve previously reviewed verified records, but not their stale dates.
+    # Preserve verified records across feed rotation. Explicit schedule evidence
+    # does not establish attendance or override a reviewed record.
     for source, e in {**archived, **previous}.items():
         if e.get("verification_status") == "verified":
             unique[source] = verified_lifecycle(e, today)
@@ -199,6 +199,6 @@ def main():
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     HISTORY.write_text(json.dumps({"updated_at": result["updated_at"], "events": list(archived.values()), "note": "Historical candidates are not automatically verified."}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("Saved", len(unique), "unverified event candidates; inspected", inspected, "fetch failures", failures)
+    print("Saved", len(unique), "event records; verified schedules or reviewed records:", sum(e.get("verification_status") == "verified" for e in unique.values()), "; inspected", inspected, "fetch failures", failures)
 if __name__ == "__main__":
     main()
