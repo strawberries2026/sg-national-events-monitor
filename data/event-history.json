@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T09:18:43.314461+00:00",
+  "updated_at": "2026-12-16T19:40:37.878364+00:00",
   "events": [
     {
       "title": "Speech by Minister of State for Energy, Trade and Industry Gan Siow Huang at the Clean Energy Summit (ACES) 2026 2.",
@@ -233,6 +233,54 @@
       "verified_source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
       "verified_on": "2026-12-02",
       "verification_method": "Review of official PMO announcement text retrieved in production feed"
+    },
+    {
+      "title": "PM Lawrence Wong — G20 Summit, United States",
+      "type": "VIP visit",
+      "start": "2026-12-13",
+      "end": "2026-12-16",
+      "venue": "Miami, United States",
+      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-the-united-states-of-america-dec-2026/",
+      "date_evidence": "PMO announcement of 13 December and MFA post-visit statement of 16 December confirm 13–16 December 2026.",
+      "verification_status": "verified",
+      "lifecycle_status": "completed",
+      "agency": "PMO",
+      "review_priority": "senior_leadership",
+      "review_note": "Official announcement and post-visit report reviewed.",
+      "verified_source": "https://www.mfa.gov.sg/newsroom/press-statements-transcripts-and-photos/prime-minister-and-minister-for-finance-lawrence-wong-s-visit-to-miami--usa-to-attend-the-g20-summit--13-to-16-december-2026/",
+      "verified_on": "2026-12-16",
+      "verification_method": "Official announcement reviewed"
+    },
+    {
+      "title": "PM Lawrence Wong — Malaysia-Singapore Leaders’ Retreat",
+      "type": "VIP visit",
+      "start": "2026-12-04",
+      "end": "2026-12-05",
+      "venue": "Ipoh, Malaysia",
+      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ipoh-malaysia-dec-2026/",
+      "date_evidence": "PMO announcement on 3 December and official visit report on 5 December confirm 4–5 December 2026.",
+      "verification_status": "verified",
+      "lifecycle_status": "completed",
+      "agency": "PMO",
+      "review_priority": "senior_leadership",
+      "review_note": "Official announcement and post-visit report reviewed.",
+      "verified_source": "https://www.pmo.gov.sg/photos/13th-malaysia-singapore-leaders-retreat-dec-2026/",
+      "verified_on": "2026-12-16",
+      "verification_method": "Official announcement reviewed"
+    },
+    {
+      "title": "Minister of State for Defence Desmond Choo Attends Vietnam International Defence Expo 2026 Minister of State for Defence Desmond Choo is on a working visit to Vietnam from 9 to 12 December 2026.",
+      "type": "VIP visit",
+      "start": "2026-12-09",
+      "end": "2026-12-12",
+      "venue": "Not confirmed",
+      "source": "https://www.mindef.gov.sg/news-and-events/latest-releases/11dec26-nr/",
+      "date_evidence": "Date in official headline or article; event relationship unverified",
+      "verification_status": "candidate_unverified",
+      "lifecycle_status": "elapsed_candidate",
+      "agency": "MINDEF",
+      "review_priority": "standard",
+      "review_note": "Verify event relationship and dates"
     }
   ],
   "note": "Historical candidates are not automatically verified."

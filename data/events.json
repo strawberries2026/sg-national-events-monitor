@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T09:18:38.833216+00:00",
+  "updated_at": "2026-12-16T19:40:31.482751+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -246,6 +246,17 @@
     {
       "category": "Ministries",
       "agency": "MINDEF",
+      "title": "Media Reply on Commercial Trailer Transporting SAF Vehicle Replies To Media Query",
+      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/16dec26-mq/",
+      "type": "Published announcement",
+      "published_date": "2026-12-16",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MINDEF",
       "title": "Minister of State for Defence Desmond Choo Attends Vietnam International Defence Expo 2026 Minister of State for Defence Desmond Choo is on a working visit to Vietnam from 9 to 12 December 2026.",
       "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/11dec26-nr/",
       "type": "Published announcement",
@@ -338,17 +349,6 @@
       "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/26nov26-speech/",
       "type": "Published announcement",
       "published_date": "2026-11-26",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MINDEF",
-      "title": "Joint Press Statement on the Japan-Singapore Defense Ministers’ Meeting Others",
-      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/25nov26-fs/",
-      "type": "Published announcement",
-      "published_date": "2026-11-25",
       "date": null,
       "time_sgt": null,
       "is_new": false
@@ -462,6 +462,17 @@
       "date": null,
       "time_sgt": null,
       "is_new": false
+    },
+    {
+      "category": "Leadership",
+      "agency": "PMO",
+      "title": "PM Lawrence Wong to Visit Canada (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Ottawa, Canada from 16 to 17 December 2026. Press Release",
+      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-canada-dec-2026/",
+      "type": "Published announcement",
+      "published_date": "2026-12-16",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
     },
     {
       "category": "Leadership",
@@ -676,7 +687,7 @@
     "failed_sources": [],
     "successful_count": 7,
     "total_count": 7,
-    "announcement_count": 58
+    "announcement_count": 59
   },
   "parliament_health": {
     "order_paper": "loaded",
