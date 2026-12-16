@@ -57,6 +57,10 @@ def main():
     events, health = [], {}
     for agency, url, host, prefix in SOURCES:
         now = datetime.now(timezone.utc).isoformat()
+        if agency == "US Commerce":
+            health[agency] = {"status": "manual_reference", "checked_at": now, "manual_reference": url, "note": "Previous automated access refused (HTTP 403); no automated requests until authorised access is established."}
+            events.extend(dict(e, carried_forward=True) for e in old.get("events", []) if e.get("agency") == agency)
+            continue
         try:
             html = fetch_page(Request(url, headers={"User-Agent": "SGNationalEventsMonitor/1.0"}))
             found = discover(html, url, host, prefix, article_loader=article_text)
