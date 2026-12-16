@@ -142,5 +142,19 @@ class USDiscoveryTests(unittest.TestCase):
             self.assertEqual(result["source_health"]["USTR"]["status"], "listing_unvalidated")
             self.assertEqual(result["source_health"]["USTR"]["last_success_at"], old["source_health"]["USTR"]["last_success_at"])
 
+    def test_canadian_rss_summary_discovery(self):
+        from collect_us_engagements import rss_as_listing
+        xml = '<rss><channel><item><title>Prime Minister announces bilateral meeting</title><link>https://www.pm.gc.ca/en/news/news-releases/2026/12/09/meeting</link><description>Meeting with Singapore leadership</description></item></channel></rss>'
+        items = discover(rss_as_listing(xml), "https://pm.gc.ca/en/news.rss", "pm.gc.ca", "/en/news/")
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["verification_status"], "candidate_unverified")
+
+    def test_invalid_rss_rejected(self):
+        from collect_us_engagements import rss_as_listing
+        from xml.etree.ElementTree import ParseError
+        for xml in ("<html>Access denied</html>", "<rss/>", "<rss>"):
+            with self.assertRaises((ValueError, ParseError)):
+                rss_as_listing(xml)
+
 if __name__ == "__main__":
     unittest.main()
