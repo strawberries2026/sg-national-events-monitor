@@ -99,6 +99,24 @@ def article_text(url):
     parser.feed(fetch_page(Request(url, headers={"User-Agent": "SGNationalEventsMonitor/1.0"}), timeout=8))
     return " ".join(parser.parts)
 
+def consolidate_events(events):
+    """Merge identical official article URLs, preferring fresh observations."""
+    unique = {}
+    for event in events:
+        url = event.get("source_url")
+        if not url:
+            continue
+        p = urlparse(url)
+        key = (p.scheme, (p.hostname or "").removeprefix("www."), p.path.rstrip("/"), p.query)
+        previous = unique.get(key)
+        agencies = set((previous or {}).get("discovery_sources", []))
+        agencies.update(event.get("discovery_sources", []))
+        if event.get("agency"):
+            agencies.add(event["agency"])
+        chosen = event if previous is None or (previous.get("carried_forward") and not event.get("carried_forward")) else previous
+        unique[key] = {**chosen, "discovery_sources": sorted(agencies)}
+    return list(unique.values())
+
 def main():
     target = Path("data/us-engagement-review.json")
     old = json.loads(target.read_text()) if target.exists() else {}
@@ -135,6 +153,7 @@ def main():
     for agency, status in health.items():
         previous = old.get("source_health", {}).get(agency, {})
         status["last_success_at"] = (datetime.now(timezone.utc).isoformat() if status["status"] == "retrieved_unvalidated" else previous.get("last_success_at"))
+    events = consolidate_events(events)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps({"events": events, "source_health": health, "note": "Supplementary headline discovery only; no confirmed visits or event dates."}, indent=2)+"\n")
 if __name__ == "__main__":
