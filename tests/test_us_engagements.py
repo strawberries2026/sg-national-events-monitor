@@ -119,5 +119,28 @@ class USDiscoveryTests(unittest.TestCase):
                 fetch_page("https://ustr.gov")
             self.assertEqual(fetch.call_count, 2)
 
+    def test_listing_validation(self):
+        from collect_us_engagements import has_listing_links
+        args = ("https://ustr.gov/press-releases/", "ustr.gov", "/press-releases/")
+        for html in ("", "<html>Access denied</html>", '<a href="https://example.org/press-releases/item">Singapore trade announcement</a>', '<a href="/press-releases/">Official press releases</a>'):
+            self.assertFalse(has_listing_links(html, *args))
+        self.assertTrue(has_listing_links('<a href="/press-releases/item">Canada trade announcement</a>', *args))
+
+    def test_invalid_listing_preserves_previous_records(self):
+        import json
+        import tempfile
+        from unittest.mock import patch
+        import collect_us_engagements as collector
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "review.json"
+            old = {"events": [{"agency": "USTR", "title": "Singapore trade announcement", "verification_status": "candidate_unverified"}], "source_health": {"USTR": {"last_success_at": "2026-12-15T00:00:00+00:00"}}}
+            target.write_text(json.dumps(old))
+            with patch.object(collector, "Path", return_value=target), patch.object(collector, "SOURCES", [("USTR", "https://ustr.gov/press-releases/", "ustr.gov", "/press-releases/")]), patch.object(collector, "fetch_page", return_value="<html>Access denied</html>"):
+                collector.main()
+            result = json.loads(target.read_text())
+            self.assertTrue(result["events"][0]["carried_forward"])
+            self.assertEqual(result["source_health"]["USTR"]["status"], "listing_unvalidated")
+            self.assertEqual(result["source_health"]["USTR"]["last_success_at"], old["source_health"]["USTR"]["last_success_at"])
+
 if __name__ == "__main__":
     unittest.main()
