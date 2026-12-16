@@ -156,5 +156,21 @@ class USDiscoveryTests(unittest.TestCase):
             with self.assertRaises((ValueError, ParseError)):
                 rss_as_listing(xml)
 
+    def test_consolidation_prefers_fresh_and_preserves_sources(self):
+        from collect_us_engagements import consolidate_events
+        old = {"source_url": "https://www.pm.gc.ca/en/news/readouts/example/", "agency": "Canadian PMO Readouts", "title": "Old title", "carried_forward": True}
+        fresh = {"source_url": "https://pm.gc.ca/en/news/readouts/example", "agency": "Canadian PMO RSS", "title": "Official title", "verification_status": "candidate_unverified"}
+        for records in ([old, fresh], [fresh, old]):
+            result = consolidate_events(records)
+            self.assertEqual(len(result), 1)
+            self.assertEqual(result[0]["title"], "Official title")
+            self.assertFalse(result[0].get("carried_forward", False))
+            self.assertEqual(result[0]["discovery_sources"], ["Canadian PMO RSS", "Canadian PMO Readouts"])
+
+    def test_consolidation_keeps_distinct_articles(self):
+        from collect_us_engagements import consolidate_events
+        records = [{"source_url": "https://pm.gc.ca/en/news/" + path, "agency": "Canadian PMO RSS"} for path in ("readouts/example", "news-releases/example")]
+        self.assertEqual(len(consolidate_events(records)), 2)
+
 if __name__ == "__main__":
     unittest.main()
