@@ -11,6 +11,8 @@ from urllib.error import HTTPError, URLError
 SOURCES = [
     ("Singapore Embassy Washington", "https://washington.mfa.gov.sg/mission-updates/", "washington.mfa.gov.sg", "/mission-updates/"),
     ("USTR", "https://ustr.gov/about-us/policy-offices/press-office/press-releases", "ustr.gov", "/press-releases/"),
+    ("US Department of State", "https://www.state.gov/releases/", "state.gov", "/releases/"),
+    ("White House", "https://www.whitehouse.gov/briefings-statements/", "whitehouse.gov", "/briefings-statements/"),
     ("Canadian PMO", "https://www.pm.gc.ca/en/news", "pm.gc.ca", "/en/news/news-releases/"),
     ("US Commerce", "https://www.commerce.gov/news/press-releases", "commerce.gov", "/news/press-releases/"),
 ]
