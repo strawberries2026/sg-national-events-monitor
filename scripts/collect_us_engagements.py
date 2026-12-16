@@ -25,10 +25,10 @@ from urllib.error import HTTPError, URLError
 
 SOURCES = [
     ("Singapore Embassy Washington", "https://washington.mfa.gov.sg/mission-updates/", "washington.mfa.gov.sg", "/mission-updates/"),
-    ("USTR", "https://ustr.gov/about-us/policy-offices/press-office/press-releases", "ustr.gov", "/press-releases/"),
+    ("USTR", "https://www.ustr.gov/about-us/policy-offices/press-office/press-releases", "ustr.gov", "/press-releases/"),
     ("US Department of State", "https://www.state.gov/releases/", "state.gov", "/releases/"),
     ("White House", "https://www.whitehouse.gov/briefings-statements/", "whitehouse.gov", "/briefings-statements/"),
-    ("Canadian PMO", "https://www.pm.gc.ca/en/news", "pm.gc.ca", "/en/news/news-releases/"),
+    ("Canadian PMO", "https://www.pm.gc.ca/en/news/news-releases", "pm.gc.ca", "/en/news/news-releases/"),
     ("US Commerce", "https://www.commerce.gov/news/press-releases", "commerce.gov", "/news/press-releases/"),
 ]
 def relevant(title):
@@ -69,7 +69,7 @@ def has_listing_links(html, url, host, prefix):
     for title, href in parser.links:
         p = urlparse(urljoin(url, href))
         if (p.scheme == "https" and p.hostname in (host, "www." + host)
-                and not p.username and not p.password and p.path.startswith(prefix)
+                and not p.username and not p.password and (p.path.startswith(prefix) or (host == "ustr.gov" and p.path.startswith(("/about-us/policy-offices/press-office/press-releases/", "/about/policy-offices/press-office/press-releases/"))))
                 and p.path.rstrip("/") not in (prefix.rstrip("/"), urlparse(url).path.rstrip("/"))
                 and 15 <= len(title) <= 400):
             return True
