@@ -12,7 +12,8 @@ const temp=await mkdtemp(join(tmpdir(),'sg-watchdog-runtime-'));
 const stamp=new Date(Date.now()-45*60000).toISOString();
 const fakeToken='synthetic-local-only';
 let mf;
-async function start({enabled='true',mode='idle',persist=join(temp,'main')}={}){
+const window={WATCHDOG_TRIAL_START_UTC:new Date(Date.now()-60000).toISOString(),WATCHDOG_TRIAL_END_UTC:new Date(Date.now()+3600000).toISOString()};
+async function start({enabled='true',mode='idle',persist=join(temp,'main'),trial=window}={}){
   const mock=createFetchMock();
   mock.disableNetConnect();
   if(mode!=='blocked'){
@@ -31,11 +32,11 @@ async function start({enabled='true',mode='idle',persist=join(temp,'main')}={}){
     compatibilityDate:'2025-05-01',
     durableObjects:{RECOVERY_PREVIEW:{className:'RecoveryPreview',useSQLite:true}},
     durableObjectsPersist:persist,
-    bindings:{WATCHDOG_PREVIEW_ENABLED:enabled,GITHUB_READ_TOKEN:fakeToken},
+    bindings:{...trial,WATCHDOG_PREVIEW_ENABLED:enabled,GITHUB_READ_TOKEN:fakeToken},
     fetchMock:mock
   });
   const ns=await mf.getDurableObjectNamespace('RECOVERY_PREVIEW');
-  return {WATCHDOG_PREVIEW_ENABLED:enabled,GITHUB_READ_TOKEN:fakeToken,RECOVERY_PREVIEW:ns};
+  return {...trial,WATCHDOG_PREVIEW_ENABLED:enabled,GITHUB_READ_TOKEN:fakeToken,RECOVERY_PREVIEW:ns};
 }
 async function stop(){if(mf){await mf.dispose();mf=undefined;}}
 try{
@@ -75,6 +76,13 @@ try{
   env=await start({mode:'blocked',persist:join(temp,'blocked')});
   assert.equal((await runPreviewTick(env)).reason,'read_failed');
   console.log('PASS unmatched outbound requests blocked; no live network');
+  await stop();
+  const expired={WATCHDOG_TRIAL_START_UTC:new Date(Date.now()-60000).toISOString(),WATCHDOG_TRIAL_END_UTC:new Date(Date.now()-1000).toISOString()};
+  env=await start({mode:'blocked',trial:expired,persist:join(temp,'expired')});
+  assert.equal((await runPreviewTick(env)).reason,'trial_expired');
+  const expiredResponse=await env.RECOVERY_PREVIEW.get(env.RECOVERY_PREVIEW.idFromName('scheduler-preview-v1')).fetch('https://watchdog.internal/preview',{method:'POST'});
+  assert.equal((await expiredResponse.json()).reason,'trial_expired');
+  console.log('PASS expired trial blocks both tick and Durable Object');
   console.log('Cloudflare workerd runtime validation passed');
 }finally{
   await stop();
