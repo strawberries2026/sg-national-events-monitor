@@ -2,6 +2,8 @@
 import json
 import re
 import time
+import xml.etree.ElementTree as ET
+from html import escape
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -28,6 +30,7 @@ SOURCES = [
     ("USTR", "https://www.ustr.gov/about-us/policy-offices/press-office/press-releases", "ustr.gov", "/press-releases/"),
     ("US Department of State", "https://www.state.gov/releases/", "state.gov", "/releases/"),
     ("White House", "https://www.whitehouse.gov/briefings-statements/", "whitehouse.gov", "/briefings-statements/"),
+    ("Canadian PMO RSS", "https://pm.gc.ca/en/news.rss", "pm.gc.ca", "/en/news/"),
     ("Canadian PMO", "https://www.pm.gc.ca/en/news/releases", "pm.gc.ca", "/en/news/news-releases/"),
     ("Canadian PMO Readouts", "https://www.pm.gc.ca/en/news/readouts", "pm.gc.ca", "/en/news/readouts/"),
     ("US Commerce", "https://www.commerce.gov/news/press-releases", "commerce.gov", "/news/press-releases/"),
@@ -64,6 +67,20 @@ def discover(html, url, host, prefix, article_loader=None):
             found[full] = {"title": title, "source_url": full, "verification_status": "candidate_unverified"}
     return list(found.values())[:35]
 
+def rss_as_listing(xml):
+    root = ET.fromstring(xml)
+    if root.tag != "rss" or root.find("channel") is None:
+        raise ValueError("Invalid RSS channel")
+    links = []
+    for item in root.findall("./channel/item")[:100]:
+        title = item.findtext("title") or ""
+        link = item.findtext("link") or ""
+        description = item.findtext("description") or ""
+        if relevant(description) and not relevant(title):
+            title = (title + " — Singapore reference in official summary")[:400]
+        links.append(f'<a href="{escape(link, quote=True)}">{escape(title)}</a>')
+    return "\n".join(links)
+
 def has_listing_links(html, url, host, prefix):
     parser = Links()
     parser.feed(html)
@@ -94,6 +111,8 @@ def main():
             continue
         try:
             html = fetch_page(Request(url, headers={"User-Agent": "SGNationalEventsMonitor/1.0"}))
+            if agency == "Canadian PMO RSS":
+                html = rss_as_listing(html)
             if not has_listing_links(html, url, host, prefix):
                 health[agency] = {"status": "listing_unvalidated", "checked_at": now, "note": "No recognisable article links; absence of announcements cannot be inferred."}
                 events.extend(dict(e, carried_forward=True) for e in old.get("events", []) if e.get("agency") == agency)
