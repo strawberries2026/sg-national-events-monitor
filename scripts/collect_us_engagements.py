@@ -96,6 +96,9 @@ def main():
             elif isinstance(exc, URLError):
                 health[agency]["reason_type"] = type(exc.reason).__name__
             events.extend(dict(e, carried_forward=True) for e in old.get("events", []) if e.get("agency") == agency)
+    for agency, status in health.items():
+        previous = old.get("source_health", {}).get(agency, {})
+        status["last_success_at"] = (datetime.now(timezone.utc).isoformat() if status["status"] == "retrieved_unvalidated" else previous.get("last_success_at"))
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps({"events": events, "source_health": health, "note": "Supplementary headline discovery only; no confirmed visits or event dates."}, indent=2)+"\n")
 if __name__ == "__main__":
