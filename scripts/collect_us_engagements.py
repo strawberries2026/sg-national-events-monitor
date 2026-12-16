@@ -63,6 +63,18 @@ def discover(html, url, host, prefix, article_loader=None):
             found[full] = {"title": title, "source_url": full, "verification_status": "candidate_unverified"}
     return list(found.values())[:35]
 
+def has_listing_links(html, url, host, prefix):
+    parser = Links()
+    parser.feed(html)
+    for title, href in parser.links:
+        p = urlparse(urljoin(url, href))
+        if (p.scheme == "https" and p.hostname in (host, "www." + host)
+                and not p.username and not p.password and p.path.startswith(prefix)
+                and p.path.rstrip("/") not in (prefix.rstrip("/"), urlparse(url).path.rstrip("/"))
+                and 15 <= len(title) <= 400):
+            return True
+    return False
+
 def article_text(url):
     from collect_verified_events import ArticleText
     parser = ArticleText()
@@ -81,6 +93,10 @@ def main():
             continue
         try:
             html = fetch_page(Request(url, headers={"User-Agent": "SGNationalEventsMonitor/1.0"}))
+            if not has_listing_links(html, url, host, prefix):
+                health[agency] = {"status": "listing_unvalidated", "checked_at": now, "note": "No recognisable article links; absence of announcements cannot be inferred."}
+                events.extend(dict(e, carried_forward=True) for e in old.get("events", []) if e.get("agency") == agency)
+                continue
             found = discover(html, url, host, prefix, article_loader=article_text)
             events.extend(dict(item, agency=agency) for item in found)
             health[agency] = {"status": "retrieved_unvalidated", "checked_at": now, "matches": len(found)}
