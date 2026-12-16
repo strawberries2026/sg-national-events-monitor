@@ -14,3 +14,15 @@ jobs:
         with:
           node-version: '22'
       - run: node --test scheduler/*.test.mjs
+  cloudflare-runtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned local Workers emulator
+        run: npm install --no-save --no-package-lock miniflare@4.20260424.0
+      - name: Verify SQLite Durable Object in local workerd
+        run: node scheduler/cloudflare-runtime.mjs
