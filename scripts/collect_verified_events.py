@@ -117,6 +117,19 @@ def explicit_visit_destination(text):
     match = re.search(pattern, text, re.I)
     return match.group(1).strip(" ,") if match else "Not confirmed"
 
+def verified_lifecycle(event, today):
+    if event.get("lifecycle_status") in ("cancelled", "canceled", "postponed", "superseded"):
+        return event
+    try:
+        start = datetime.strptime(event["start"], "%Y-%m-%d").date()
+        end = datetime.strptime(event["end"], "%Y-%m-%d").date()
+    except (KeyError, ValueError, TypeError):
+        return event
+    if end < start:
+        return event
+    status = "completed" if end < today else "ongoing" if start <= today else "upcoming"
+    return {**event, "lifecycle_status": status}
+
 def main():
     feed = json.loads(SOURCE.read_text(encoding="utf-8"))
     today = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
@@ -126,8 +139,8 @@ def main():
     archived = {e.get("source"): e for e in history.get("events", []) if e.get("source")}
     previous = {e.get("source"): e for e in old.get("events", []) if e.get("source")}
     for source, e in previous.items():
-        if e.get("end", "") < today.isoformat():
-            archived[source] = {**e, "lifecycle_status": "completed"}
+        if e.get("end") and e["end"] < today.isoformat():
+            archived[source] = verified_lifecycle(e, today) if e.get("verification_status") == "verified" else {**e, "lifecycle_status": "elapsed_candidate"}
     inspected = 0
     failures = 0
     # Inspect leadership headlines first, even if ministry feeds are long.
@@ -169,7 +182,7 @@ def main():
             "end": future[-1].isoformat(), "venue": explicit_visit_destination(title) if kind == "VIP visit" else "Not confirmed",
             "source": url, "date_evidence": "Date in official headline or article; event relationship unverified",
             "verification_status": "candidate_unverified",
-            "lifecycle_status": "upcoming_candidate",
+            "lifecycle_status": "ongoing_candidate" if future[0] <= today <= future[-1] else "upcoming_candidate",
             "agency": record.get("agency", ""),
             "review_priority": "senior_leadership" if leadership_visit_candidate(record) else "singapore_us_engagement" if us_engagement_candidate(record) else "international_engagement" if international_engagement_candidate(record) else "standard",
             "review_note": "Confirm leader identity, overseas destination, event dates and official article before promotion" if leadership_visit_candidate(record) else "Verify event relationship and dates"
@@ -179,7 +192,7 @@ def main():
     # Retain reviewed records and mark elapsed events completed, never upcoming.
     for source, e in {**archived, **previous}.items():
         if e.get("verification_status") == "verified":
-            unique[source] = {**e, "lifecycle_status": "completed"} if e.get("end") and e["end"] < today.isoformat() else e
+            unique[source] = verified_lifecycle(e, today)
     result = {"updated_at": datetime.now(timezone.utc).isoformat(),
               "events": list(unique.values()),
               "note": "Candidate dates extracted from official headlines; verify original article before operational use."}
