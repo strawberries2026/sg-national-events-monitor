@@ -139,6 +139,23 @@ def consolidate_events(events):
         unique[key] = {**chosen, "discovery_sources": sorted(agencies)}
     return list(unique.values()) + unkeyed
 
+def cross_source_review(events):
+    """Flag exact shared headline wording across distinct official hosts for review."""
+    groups = {}
+    for event in events:
+        if event.get("carried_forward"):
+            continue
+        title = re.sub(r"[^\w]+", " ", event.get("title", "").casefold()).strip()
+        host = (urlparse(event.get("source_url", "")).hostname or "").removeprefix("www.")
+        if host and len(title.split()) >= 6:
+            groups.setdefault(title, []).append((host, event))
+    for group in groups.values():
+        if len({host for host, _ in group}) < 2:
+            continue
+        for host, event in group:
+            event["cross_source_review_urls"] = sorted({other["source_url"] for other_host, other in group if other_host != host})
+    return events
+
 def main():
     target = Path("data/us-engagement-review.json")
     old = json.loads(target.read_text()) if target.exists() else {}
@@ -175,7 +192,7 @@ def main():
     for agency, status in health.items():
         previous = old.get("source_health", {}).get(agency, {})
         status["last_success_at"] = (datetime.now(timezone.utc).isoformat() if status["status"] == "retrieved_unvalidated" else previous.get("last_success_at"))
-    events = consolidate_events(events)
+    events = cross_source_review(consolidate_events(events))
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps({"events": events, "source_health": health, "note": "Supplementary headline discovery only; no confirmed visits or event dates."}, indent=2)+"\n")
 if __name__ == "__main__":
