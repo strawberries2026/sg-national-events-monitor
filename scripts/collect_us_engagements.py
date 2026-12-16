@@ -39,6 +39,7 @@ def relevant(title):
     return bool(re.search(r"\bSingapore(?:an)?\b", title, re.I))
 
 def discover(html, url, host, prefix, article_loader=None):
+    summaries = getattr(html, "summary_links", set())
     parser = Links()
     parser.feed(html)
     found = {}
@@ -55,7 +56,8 @@ def discover(html, url, host, prefix, article_loader=None):
             if full in inspected:
                 continue
             inspected.add(full)
-            if not relevant(title):
+            summary_match = full in summaries
+            if not relevant(title) and not summary_match:
                 if not article_loader or budget <= 0 or not re.search(r'\b(?:tariffs?|section 301|trade negotiations?|trade agreements?|trade investigations?)\b', title, re.I):
                     continue
                 budget -= 1
@@ -64,24 +66,28 @@ def discover(html, url, host, prefix, article_loader=None):
                         continue
                 except (HTTPError, URLError, TimeoutError):
                     continue
-            suffix = " — Singapore reference in official summary"
-            summary_match = title.endswith(suffix) and url == "https://pm.gc.ca/en/news.rss"
-            found[full] = {"title": title.removesuffix(suffix) if summary_match else title, "source_url": full, "verification_status": "candidate_unverified", "discovery_basis": "rss_summary" if summary_match else ("headline" if relevant(title) else "article_text")}
+            found[full] = {"title": title, "source_url": full, "verification_status": "candidate_unverified", "discovery_basis": "rss_summary" if summary_match else ("headline" if relevant(title) else "article_text")}
     return list(found.values())[:35]
+
+class RSSListing(str):
+    pass
 
 def rss_as_listing(xml):
     root = ET.fromstring(xml)
     if root.tag != "rss" or root.find("channel") is None:
         raise ValueError("Invalid RSS channel")
     links = []
+    summary_links = set()
     for item in root.findall("./channel/item")[:100]:
         title = item.findtext("title") or ""
         link = item.findtext("link") or ""
         description = item.findtext("description") or ""
         if relevant(description) and not relevant(title):
-            title = title[:359] + " — Singapore reference in official summary"
+            summary_links.add(urljoin("https://pm.gc.ca/en/news.rss", link))
         links.append(f'<a href="{escape(link, quote=True)}">{escape(title)}</a>')
-    return "\n".join(links)
+    listing = RSSListing("\n".join(links))
+    listing.summary_links = summary_links
+    return listing
 
 def has_listing_links(html, url, host, prefix):
     parser = Links()
