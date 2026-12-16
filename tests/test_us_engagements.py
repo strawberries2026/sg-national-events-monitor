@@ -72,5 +72,12 @@ class USDiscoveryTests(unittest.TestCase):
         from collect_verified_events import explicit_visit_dates
         self.assertEqual(explicit_visit_dates("Published 13 December 2026. PM to visit Miami."), [])
 
+    def test_actual_pmo_destinations(self):
+        from collect_verified_events import explicit_visit_destination
+        for title, expected in [["PM Lawrence Wong to Visit the United States of America (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Miami, the US, to attend the G20 Summit from 13 to 16 December 2026. Press Release","Miami, the US"],["PM Lawrence Wong to Visit Ipoh, Malaysia (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Ipoh, Malaysia, to attend the Malaysia-Singapore Leaders' Retreat from 4 to 5 December 2026. Press Release","Ipoh, Malaysia"],["PM Lawrence Wong to Visit Ho Chi Minh City, Vietnam (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will make an Official Visit to Ho Chi Minh City, Vietnam on 3 December 2026. Press Release","Ho Chi Minh City, Vietnam"]]:
+            with self.subTest(title=title):
+                self.assertEqual(explicit_visit_destination(title), expected)
+        self.assertEqual(explicit_visit_destination("PM will visit overseas."), "Not confirmed")
+
 if __name__ == "__main__":
     unittest.main()
