@@ -349,7 +349,9 @@ function renderNationalEvents(){
  }).join(''):'<p class="muted">No event dates or categories available from the current feed. Check official sources for updates.</p>';
 }
 function leadershipVisitStatus(e,today){
- if(e.lifecycle_status==='completed'||e.end<today)return 'Completed';
+ if(e.lifecycle_status==='completed')return 'Completed';
+ if(e.lifecycle_status==='schedule_elapsed'||(e.attendance_confirmed===false&&e.end<today))return 'Scheduled dates elapsed — attendance unconfirmed';
+ if(e.end<today)return 'Completed';
  return e.start<=today?'Ongoing (announced schedule)':'Upcoming';
 }
 function renderLeadershipBriefing(){
@@ -358,7 +360,7 @@ function renderLeadershipBriefing(){
  const verifiedChinaVisit={title:"PM Lawrence Wong visits China for APEC Economic Leaders' Meeting and bilateral engagements",type:"VIP visit",start:"2026-11-18",end:"2026-11-21",source:"https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-the-peoples-republic-of-china-nov-2026/",verification_status:"verified"};
  const briefingEvents=featuredEvents.slice();
  if(today<="2026-11-21"&&!briefingEvents.some(e=>e.source===verifiedChinaVisit.source))briefingEvents.push(verifiedChinaVisit);
- const trips=briefingEvents.filter(e=>e.verification_status==='verified'&&!['cancelled','canceled','postponed','superseded'].includes(e.lifecycle_status)&&e.end>=dayAfter(today,-30)&&e.start<=limit&&/overseas|\bvisits?\b|state visit|official visit|working visit|foreign visit|summit/i.test([e.type,e.title].join(' '))&&/president|prime minister|deputy prime minister|tharman|lawrence wong|gan kim yong/i.test(e.title||'')&&String(e.source||'').startsWith('https://')).sort((a,b)=>{const rank=e=>leadershipVisitStatus(e,today)==='Completed'?2:e.start<=today?0:1;return rank(a)-rank(b)||(rank(a)===2?b.end.localeCompare(a.end):a.start.localeCompare(b.start))||a.title.localeCompare(b.title);});
+ const trips=briefingEvents.filter(e=>e.verification_status==='verified'&&!['cancelled','canceled','postponed','superseded'].includes(e.lifecycle_status)&&e.end>=dayAfter(today,-30)&&e.start<=limit&&/overseas|\bvisits?\b|state visit|official visit|working visit|foreign visit|summit/i.test([e.type,e.title].join(' '))&&/president|prime minister|deputy prime minister|tharman|lawrence wong|gan kim yong/i.test(e.title||'')&&String(e.source||'').startsWith('https://')).sort((a,b)=>{const rank=e=>e.end<today||e.lifecycle_status==='completed'?2:e.start<=today?0:1;return rank(a)-rank(b)||(rank(a)===2?b.end.localeCompare(a.end):a.start.localeCompare(b.start))||a.title.localeCompare(b.title);});
  const tripRoot=document.getElementById('leadership-trips-list');
  document.getElementById('leadership-trips-status').textContent=feedState.outlook==='Checking'?'Checking':feedState.outlook!=='Loaded'?'Feed unavailable':trips.length?trips.length+' confirmed':'No confirmed dates';
  const leaderLabel=e=>/deputy prime minister|\bdpm\b|gan kim yong/i.test(e.title||'')?'Deputy Prime Minister':/president|tharman/i.test(e.title||'')?'President':'Prime Minister';

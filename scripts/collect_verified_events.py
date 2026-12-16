@@ -97,8 +97,27 @@ def explicit_visit_destination(text):
     match = re.search(pattern, text, re.I)
     return match.group(1).strip(" ,") if match else "Not confirmed"
 
+def official_schedule_evidence(record):
+    """Recognise explicit first-party schedules without asserting attendance."""
+    title = record.get("title", "")
+    url = urlparse(record.get("source_url", ""))
+    if record.get("agency") != "PMO" or url.scheme != "https" or url.hostname not in ("pmo.gov.sg", "www.pmo.gov.sg") or not url.path.startswith("/newsroom/") or url.username or url.password:
+        return {}
+    if re.search(r"\b(cancelled|canceled|postponed|rescheduled|amended|not travel|not visit)\b", title, re.I):
+        return {}
+    if not re.match(r"^(?:PM Lawrence Wong|Prime Minister Lawrence Wong|President Tharman Shanmugaratnam|DPM Gan Kim Yong|Deputy Prime Minister Gan Kim Yong)\s+will visit\b", title, re.I):
+        return {}
+    dates = explicit_visit_dates(title)
+    venue = explicit_visit_destination(title)
+    if not dates or venue == "Not confirmed" or re.search(r"\bSingapore\b", venue, re.I):
+        return {}
+    return {"schedule_evidence": "explicit_official_announcement", "schedule_source": record["source_url"], "attendance_confirmed": False}
+
 def verified_lifecycle(event, today):
     if event.get("lifecycle_status") in ("cancelled", "canceled", "postponed", "superseded"):
+        return event
+    # Preserve explicitly reviewed completion evidence, including on the end date.
+    if event.get("lifecycle_status") == "completed" and event.get("verified_source") and event.get("verification_method"):
         return event
     try:
         start = datetime.strptime(event["start"], "%Y-%m-%d").date()
@@ -107,7 +126,7 @@ def verified_lifecycle(event, today):
         return event
     if end < start:
         return event
-    status = "completed" if end < today else "ongoing" if start <= today else "upcoming"
+    status = ("schedule_elapsed" if event.get("attendance_confirmed") is False else "completed") if end < today else "ongoing" if start <= today else "upcoming"
     return {**event, "lifecycle_status": status}
 
 def main():
@@ -155,19 +174,22 @@ def main():
             future = explicit if explicit and today - timedelta(days=30) <= explicit[-1] <= today + timedelta(days=365) else []
         if not future:
             continue
+        schedule = official_schedule_evidence(record) if kind == "VIP visit" else {}
+        # Verify the announced schedule only; never infer attendance.
         output.append({
+            **schedule,
             "title": title, "type": kind, "start": future[0].isoformat(),
             "end": future[-1].isoformat(), "venue": explicit_visit_destination(title) if kind == "VIP visit" else "Not confirmed",
-            "source": url, "date_evidence": "Date in official headline or article; event relationship unverified",
-            "verification_status": "candidate_unverified",
-            "lifecycle_status": "elapsed_candidate" if future[-1] < today else "ongoing_candidate" if future[0] <= today else "upcoming_candidate",
+            "source": url, "date_evidence": "Explicit visit dates in official PMO headline; attendance not verified" if schedule else "Date in official headline or article; event relationship unverified",
+            "verification_status": "verified" if schedule else "candidate_unverified",
+            "lifecycle_status": ("schedule_elapsed" if future[-1] < today else "ongoing" if future[0] <= today else "upcoming") if schedule else ("elapsed_candidate" if future[-1] < today else "ongoing_candidate" if future[0] <= today else "upcoming_candidate"),
             "agency": record.get("agency", ""),
             "review_priority": "senior_leadership" if leadership_visit_candidate(record) else "standard",
-            "review_note": "Confirm leader identity, overseas destination, event dates and official article before promotion" if leadership_visit_candidate(record) else "Verify event relationship and dates"
+            "review_note": "Official schedule verified; monitor for amendments and attendance evidence" if schedule else ("Confirm leader identity, overseas destination, event dates and official article before promotion" if leadership_visit_candidate(record) else "Verify event relationship and dates")
         })
     unique = {e["source"]: e for e in output}
-    # Never silently upgrade a candidate to verified based on scraped text.
-    # Preserve previously reviewed verified records, but not their stale dates.
+    # Preserve verified records across feed rotation. Explicit schedule evidence
+    # does not establish attendance or override a reviewed record.
     for source, e in {**archived, **previous}.items():
         if e.get("verification_status") == "verified":
             unique[source] = verified_lifecycle(e, today)
@@ -177,6 +199,6 @@ def main():
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     HISTORY.write_text(json.dumps({"updated_at": result["updated_at"], "events": list(archived.values()), "note": "Historical candidates are not automatically verified."}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print("Saved", len(unique), "unverified event candidates; inspected", inspected, "fetch failures", failures)
+    print("Saved", len(unique), "event records; verified schedules or reviewed records:", sum(e.get("verification_status") == "verified" for e in unique.values()), "; inspected", inspected, "fetch failures", failures)
 if __name__ == "__main__":
     main()
