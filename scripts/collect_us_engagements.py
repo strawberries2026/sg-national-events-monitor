@@ -28,7 +28,8 @@ SOURCES = [
     ("USTR", "https://www.ustr.gov/about-us/policy-offices/press-office/press-releases", "ustr.gov", "/press-releases/"),
     ("US Department of State", "https://www.state.gov/releases/", "state.gov", "/releases/"),
     ("White House", "https://www.whitehouse.gov/briefings-statements/", "whitehouse.gov", "/briefings-statements/"),
-    ("Canadian PMO", "https://www.pm.gc.ca/en/news/news-releases", "pm.gc.ca", "/en/news/news-releases/"),
+    ("Canadian PMO", "https://www.pm.gc.ca/en/news/releases", "pm.gc.ca", "/en/news/news-releases/"),
+    ("Canadian PMO Readouts", "https://www.pm.gc.ca/en/news/readouts", "pm.gc.ca", "/en/news/readouts/"),
     ("US Commerce", "https://www.commerce.gov/news/press-releases", "commerce.gov", "/news/press-releases/"),
 ]
 def relevant(title):
