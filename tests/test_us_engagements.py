@@ -61,5 +61,16 @@ class USDiscoveryTests(unittest.TestCase):
             self.assertTrue(all(e["lifecycle_status"] == "completed" for e in events))
             self.assertTrue(all(e["verification_status"] == "verified" for e in events))
 
+    def test_actual_pmo_visit_ranges(self):
+        from collect_verified_events import explicit_visit_dates
+        cases = [["PM Lawrence Wong to Visit the United States of America (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Miami, the US, to attend the G20 Summit from 13 to 16 December 2026. Press Release",["2026-12-13","2026-12-16"]],["PM Lawrence Wong to Visit Ipoh, Malaysia (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Ipoh, Malaysia, to attend the Malaysia-Singapore Leaders' Retreat from 4 to 5 December 2026. Press Release",["2026-12-04","2026-12-05"]],["PM Lawrence Wong to Visit Ho Chi Minh City, Vietnam (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will make an Official Visit to Ho Chi Minh City, Vietnam on 3 December 2026. Press Release",["2026-12-03","2026-12-03"]]]
+        for title, expected in cases:
+            with self.subTest(title=title):
+                self.assertEqual([d.isoformat() for d in explicit_visit_dates(title)], expected)
+
+    def test_publication_date_alone_is_not_visit_date(self):
+        from collect_verified_events import explicit_visit_dates
+        self.assertEqual(explicit_visit_dates("Published 13 December 2026. PM to visit Miami."), [])
+
 if __name__ == "__main__":
     unittest.main()
