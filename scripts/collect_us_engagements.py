@@ -104,9 +104,11 @@ def article_text(url):
 def consolidate_events(events):
     """Merge identical official article URLs, preferring fresh observations."""
     unique = {}
+    unkeyed = []
     for event in events:
         url = event.get("source_url")
         if not url:
+            unkeyed.append(event)
             continue
         p = urlparse(url)
         key = (p.scheme, (p.hostname or "").removeprefix("www."), p.path.rstrip("/"), p.query)
@@ -117,7 +119,7 @@ def consolidate_events(events):
             agencies.add(event["agency"])
         chosen = event if previous is None or (previous.get("carried_forward") and not event.get("carried_forward")) else previous
         unique[key] = {**chosen, "discovery_sources": sorted(agencies)}
-    return list(unique.values())
+    return list(unique.values()) + unkeyed
 
 def main():
     target = Path("data/us-engagement-review.json")
