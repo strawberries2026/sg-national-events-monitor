@@ -1,5 +1,6 @@
 import unittest
-from scripts.collect_verified_events import official_schedule_evidence
+from datetime import date
+from scripts.collect_verified_events import official_schedule_evidence, verified_lifecycle
 
 class OfficialScheduleTests(unittest.TestCase):
     def record(self, title=None, **kw):
@@ -20,5 +21,11 @@ class OfficialScheduleTests(unittest.TestCase):
         self.assertFalse(official_schedule_evidence(self.record("PM Lawrence Wong will visit Singapore from 13 to 16 December 2026.")))
     def test_wrong_agency(self):
         self.assertFalse(official_schedule_evidence(self.record(agency="MFA")))
+    def test_reviewed_completion_on_final_day(self):
+        event = {"start":"2026-12-13","end":"2026-12-16","lifecycle_status":"completed","verified_source":"https://www.mfa.gov.sg/newsroom/example/","verification_method":"Reviewed post-visit report"}
+        self.assertEqual(verified_lifecycle(event,date(2026,12,16)),event)
+    def test_ongoing_schedule(self):
+        event = {"start":"2026-12-16","end":"2026-12-17","lifecycle_status":"upcoming"}
+        self.assertEqual(verified_lifecycle(event,date(2026,12,16))["lifecycle_status"],"ongoing")
 if __name__ == "__main__":
     unittest.main()
