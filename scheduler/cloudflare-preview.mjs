@@ -8,6 +8,24 @@ const review=reason=>({action:'review',reason,reserved:false,dispatchPerformed:f
 const disabled=()=>({action:'wait',reason:'preview_disabled',reserved:false,dispatchPerformed:false});
 const hasToken=token=>typeof token==='string'&&token.trim().length>0;
 
+
+// Staging is time-limited even if its scheduled trigger is accidentally left installed.
+// UTC ISO timestamps must be canonical; an operator must explicitly choose the window.
+export function trialGate(env,now=Date.now()){
+  if(env?.WATCHDOG_PREVIEW_ENABLED!=='true')return disabled();
+  if(!Number.isFinite(now)||!Number.isFinite(new Date(now).getTime()))return review('invalid_clock');
+  function parse(value){
+    if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value))return NaN;
+    const n=Date.parse(value);
+    return Number.isFinite(n)&&new Date(n).toISOString()===value?n:NaN;
+  }
+  const start=parse(env.WATCHDOG_TRIAL_START_UTC),end=parse(env.WATCHDOG_TRIAL_END_UTC);
+  if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>86400000)return review('invalid_trial_window');
+  if(now<start)return {action:'wait',reason:'trial_not_started',reserved:false,dispatchPerformed:false};
+  if(now>=end)return {action:'wait',reason:'trial_expired',reserved:false,dispatchPerformed:false};
+  return null;
+}
+
 export async function readSnapshot(fetcher=fetch){
   const response=await fetcher(snapshotURL,{method:'GET',cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(8000)});
   if(!response.ok)throw Error('snapshot unavailable');
@@ -27,12 +45,14 @@ export class RecoveryPreview {
   constructor(state,env){this.state=state;this.env=env;}
   async fetch(request){
     if(request.url!==internalURL||request.method!=='POST')return new Response(null,{status:404});
-    if(this.env.WATCHDOG_PREVIEW_ENABLED!=='true')return Response.json(disabled());
+    const blocked=trialGate(this.env);
+    if(blocked)return Response.json(blocked);
     return Response.json(await runCloudflarePreview(this.state.storage,this.env.GITHUB_READ_TOKEN));
   }
 }
 export async function runPreviewTick(env){
-  if(env?.WATCHDOG_PREVIEW_ENABLED!=='true')return disabled();
+  const blocked=trialGate(env);
+  if(blocked)return blocked;
   if(!hasToken(env.GITHUB_READ_TOKEN))return review('missing_credentials');
   try{
     const ns=env.RECOVERY_PREVIEW;
