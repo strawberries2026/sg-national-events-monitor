@@ -112,6 +112,11 @@ def explicit_visit_dates(text):
                 continue
     return []
 
+def explicit_visit_destination(text):
+    pattern = r"\b(?:will visit|will make an official visit to|will make a state visit to|will make a working visit to)\s+([A-Za-z][A-Za-z .,'’()-]{1,100}?)(?=,\s*to attend\b|\s+to attend\b|\s+(?:on|from)\s+\d|\s+for\s+(?:the|a)\b)"
+    match = re.search(pattern, text, re.I)
+    return match.group(1).strip(" ,") if match else "Not confirmed"
+
 def main():
     feed = json.loads(SOURCE.read_text(encoding="utf-8"))
     today = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
@@ -161,7 +166,7 @@ def main():
             continue
         output.append({
             "title": title, "type": kind, "start": future[0].isoformat(),
-            "end": future[-1].isoformat(), "venue": "Not confirmed",
+            "end": future[-1].isoformat(), "venue": explicit_visit_destination(title) if kind == "VIP visit" else "Not confirmed",
             "source": url, "date_evidence": "Date in official headline or article; event relationship unverified",
             "verification_status": "candidate_unverified",
             "lifecycle_status": "upcoming_candidate",
