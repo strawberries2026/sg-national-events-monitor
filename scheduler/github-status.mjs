@@ -6,7 +6,7 @@ export async function workflowStatus(token, fetcher = fetch) {
     for (const status of ['queued','in_progress','waiting','requested','pending']) {
       const response = await fetcher(endpoint + '?per_page=1&status=' + status, {
         headers: {Authorization: 'Bearer ' + token, Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},
-        redirect:'error', signal:AbortSignal.timeout(8000)
+        redirect:'manual', signal:AbortSignal.timeout(8000)
       });
       if (!response.ok) return {state:'unknown',reason:'api_failure',httpStatus:response.status};
       const data = await response.json();
