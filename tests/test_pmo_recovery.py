@@ -32,5 +32,24 @@ class PMORecoveryTests(unittest.TestCase):
             self.assertEqual(verified_lifecycle(dict(event, lifecycle_status=status), date(2026, 12, 17))["lifecycle_status"], status)
 
 
+    def test_historical_records_survive_refresh(self):
+        import json
+        import tempfile
+        from unittest.mock import patch
+        import collect_verified_events as collector
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source, target, history = [root / name for name in ("source.json", "target.json", "history.json")]
+            source.write_text(json.dumps({"events": []}))
+            past = {"source": "https://www.pmo.gov.sg/newsroom/test-past/", "start": "2020-01-01", "end": "2020-01-02", "verification_status": "verified"}
+            cancelled = dict(past, source="https://www.pmo.gov.sg/newsroom/test-cancelled/", lifecycle_status="cancelled")
+            target.write_text(json.dumps({"events": [past]}))
+            history.write_text(json.dumps({"events": [cancelled]}))
+            with patch.multiple(collector, SOURCE=source, TARGET=target, HISTORY=history):
+                collector.main()
+            records = {e["source"]: e for e in json.loads(target.read_text())["events"]}
+            self.assertEqual(records[past["source"]]["lifecycle_status"], "completed")
+            self.assertEqual(records[cancelled["source"]]["lifecycle_status"], "cancelled")
+
 if __name__ == "__main__":
     unittest.main()
