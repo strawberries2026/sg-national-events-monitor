@@ -14,13 +14,13 @@ test('public HTTP endpoint rejects all methods',()=>{for(const method of ['GET',
 test('disabled preview never accesses binding',async()=>{const r=await runPreviewTick({WATCHDOG_PREVIEW_ENABLED:'false',get RECOVERY_PREVIEW(){assert.fail('binding accessed');}});assert.equal(r.reason,'preview_disabled');});
 test('boolean true does not activate preview',async()=>assert.equal((await runPreviewTick({WATCHDOG_PREVIEW_ENABLED:true})).reason,'preview_disabled'));
 test('missing token avoids storage and network',async()=>{assert.equal((await runCloudflarePreview(undefined,'',()=>assert.fail('network'))).reason,'missing_credentials');assert.equal((await runPreviewTick({WATCHDOG_PREVIEW_ENABLED:'true'})).reason,'missing_credentials');});
-test('snapshot request is fixed, read-only and unauthenticated',async()=>{const r=await readSnapshot(async(url,opts)=>{assert.equal(url,snapshot);assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');assert.equal(opts.cache,'no-store');assert.equal(opts.headers,undefined);return fixture({updated_at:stamp,events:[]});});assert.equal(r,stamp);});
-for(const [name,response] of [['HTTP',()=>fixture({},500)],['bad schema',()=>fixture({updated_at:stamp})],['oversized',()=>new Response(' '.repeat(512*1024+1))],['malformed',()=>new Response('not json')]])test('snapshot '+name+' rejected',async()=>assert.rejects(readSnapshot(async()=>response())));
+test('snapshot request is fixed, read-only and unauthenticated',async()=>{const r=await readSnapshot(async(url,opts)=>{assert.equal(url,snapshot);assert.equal(opts.method,'GET');assert.equal(opts.redirect,'manual');assert.equal(opts.cache,'no-store');assert.equal(opts.headers,undefined);return fixture({updated_at:stamp,events:[]});});assert.equal(r,stamp);});
+for(const [name,response] of [['HTTP',()=>fixture({},500)],['redirect',()=>new Response(null,{status:302,headers:{Location:'https://example.com/'}})],['bad schema',()=>fixture({updated_at:stamp})],['oversized',()=>new Response(' '.repeat(512*1024+1))],['malformed',()=>new Response('not json')]])test('snapshot '+name+' rejected',async()=>assert.rejects(readSnapshot(async()=>response())));
 test('simulation uses only pinned GETs, strips token from public snapshot',async()=>{
  let value,writes=0;const calls=[];
  const storage={transaction:fn=>fn({get:async()=>value,put:async(k,v)=>{value=v;writes++;}})};
  const r=await runCloudflarePreview(storage,'synthetic',async(url,opts)=>{
-   calls.push(url);assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');
+   calls.push(url);assert.equal(opts.method,'GET');assert.equal(opts.redirect,'manual');
    if(url===snapshot){assert.equal(opts.headers,undefined);return fixture({updated_at:stamp,events:[]});}
    assert.equal(url.split('?')[0],api);assert.equal(opts.headers.Authorization,'Bearer synthetic');assert.equal(opts.headers['User-Agent'],'SG-National-Events-Watchdog-Preview');
    return fixture({total_count:0,workflow_runs:[]});
