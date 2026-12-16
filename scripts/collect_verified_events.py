@@ -97,6 +97,22 @@ def explicit_visit_destination(text):
     match = re.search(pattern, text, re.I)
     return match.group(1).strip(" ,") if match else "Not confirmed"
 
+def official_schedule_evidence(record):
+    """Recognise explicit first-party schedules without asserting attendance."""
+    title = record.get("title", "")
+    url = urlparse(record.get("source_url", ""))
+    if record.get("agency") != "PMO" or url.scheme != "https" or url.hostname not in ("pmo.gov.sg", "www.pmo.gov.sg") or not url.path.startswith("/newsroom/") or url.username or url.password:
+        return {}
+    if re.search(r"\b(cancelled|canceled|postponed|rescheduled|amended|not travel|not visit)\b", title, re.I):
+        return {}
+    if not re.match(r"^(?:PM Lawrence Wong|Prime Minister Lawrence Wong|President Tharman Shanmugaratnam|DPM Gan Kim Yong|Deputy Prime Minister Gan Kim Yong)\s+will visit\b", title, re.I):
+        return {}
+    dates = explicit_visit_dates(title)
+    venue = explicit_visit_destination(title)
+    if not dates or venue == "Not confirmed" or re.search(r"\bSingapore\b", venue, re.I):
+        return {}
+    return {"schedule_evidence": "explicit_official_announcement", "schedule_source": record["source_url"], "attendance_confirmed": False}
+
 def verified_lifecycle(event, today):
     if event.get("lifecycle_status") in ("cancelled", "canceled", "postponed", "superseded"):
         return event
@@ -156,6 +172,7 @@ def main():
         if not future:
             continue
         output.append({
+            **official_schedule_evidence(record),
             "title": title, "type": kind, "start": future[0].isoformat(),
             "end": future[-1].isoformat(), "venue": explicit_visit_destination(title) if kind == "VIP visit" else "Not confirmed",
             "source": url, "date_evidence": "Date in official headline or article; event relationship unverified",
