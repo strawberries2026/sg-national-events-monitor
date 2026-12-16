@@ -9,7 +9,7 @@ const disabled=()=>({action:'wait',reason:'preview_disabled',reserved:false,disp
 const hasToken=token=>typeof token==='string'&&token.trim().length>0;
 
 export async function readSnapshot(fetcher=fetch){
-  const response=await fetcher(snapshotURL,{method:'GET',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(8000)});
+  const response=await fetcher(snapshotURL,{method:'GET',cache:'no-store',redirect:'manual',signal:AbortSignal.timeout(8000)});
   if(!response.ok)throw Error('snapshot unavailable');
   const body=await response.text();
   if(body.length>512*1024)throw Error('snapshot too large');
