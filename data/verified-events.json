@@ -1,20 +1,19 @@
 {
-  "updated_at": "2026-12-02T09:29:51.493813+00:00",
+  "updated_at": "2026-12-16T08:49:24.429922+00:00",
   "events": [
     {
-      "title": "PM Lawrence Wong — Official Visit to Ho Chi Minh City, Vietnam",
+      "title": "PM Lawrence Wong to Visit the United States of America (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Miami, the US, to attend the G20 Summit from 13 to 16 December 2026. Press Release",
       "type": "VIP visit",
-      "start": "2026-12-03",
-      "end": "2026-12-03",
-      "venue": "Ho Chi Minh City, Vietnam",
-      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
-      "date_evidence": "PMO announcement published 2 December 2026 explicitly states official visit on 3 December 2026.",
-      "verification_status": "verified",
-      "lifecycle_status": "upcoming",
+      "start": "2026-12-16",
+      "end": "2026-12-16",
+      "venue": "Not confirmed",
+      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-the-united-states-of-america-dec-2026/",
+      "date_evidence": "Date in official headline or article; event relationship unverified",
+      "verification_status": "candidate_unverified",
+      "lifecycle_status": "upcoming_candidate",
       "agency": "PMO",
-      "verified_source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
-      "verified_on": "2026-12-02",
-      "verification_method": "Review of official PMO announcement text retrieved in production feed"
+      "review_priority": "senior_leadership",
+      "review_note": "Confirm leader identity, overseas destination, event dates and official article before promotion"
     },
     {
       "title": "IISS Shangri-La Dialogue 2027",
@@ -75,22 +74,6 @@
       "verified_source": "https://www.singaporeairshow.com/the-show/about-singapore-airshow",
       "verified_on": "2026-11-20",
       "verification_method": "Manual verification of official Singapore Airshow organiser website"
-    },
-    {
-      "title": "PM Lawrence Wong — Official Visit to Australia (23–25 Nov 2026)",
-      "type": "VIP visit",
-      "start": "2026-11-23",
-      "end": "2026-11-25",
-      "venue": "Canberra and Sydney, Australia",
-      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-australia-nov-2026/",
-      "date_evidence": "PMO press release dated 22 November 2026 explicitly confirms official visit to Canberra and Sydney from 23 to 25 November 2026 for the 11th Singapore–Australia Annual Leaders’ Meeting.",
-      "verification_status": "verified",
-      "lifecycle_status": "completed",
-      "agency": "PMO",
-      "review_priority": "senior_leadership",
-      "verified_source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-australia-nov-2026/",
-      "verified_on": "2026-11-23",
-      "verification_method": "Manual verification of PMO primary-source press release"
     }
   ],
   "note": "Candidate dates extracted from official headlines; verify original article before operational use."

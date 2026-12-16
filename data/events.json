@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-02T09:29:45.541633+00:00",
+  "updated_at": "2026-12-16T08:49:19.343535+00:00",
   "events": [
+    {
+      "category": "Ministries",
+      "agency": "MHA",
+      "title": "National Road Safety & Anti-Drink Drive Campaign – Speech by Mr Edwin Tong, Minister for Law and Second Minister for Home Affairs",
+      "source_url": "https://www.mha.gov.sg/media-room/newsroom/national-road-safety-anti-drink-drive-campaign/",
+      "type": "Published announcement",
+      "published_date": "2026-12-08",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
     {
       "category": "Ministries",
       "agency": "MHA",
@@ -96,17 +107,6 @@
       "source_url": "https://www.mha.gov.sg/media-room/newsroom/home-team-festival-2026/",
       "type": "Published announcement",
       "published_date": "2026-11-20",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MHA",
-      "title": "Malay/Muslim Organisations Rehabilitation Network (MMORN) Forum 2026 – Speech by Mr Zhulkarnain Abdul Rahim, Minister of State, Ministry of Home Affairs and Foreign Affairs",
-      "source_url": "https://www.mha.gov.sg/media-room/newsroom/malay-muslim-organisations-rehabilitation-network-mmorn-forum-2026/",
-      "type": "Published announcement",
-      "published_date": "2026-11-17",
       "date": null,
       "time_sgt": null,
       "is_new": false
@@ -246,6 +246,61 @@
     {
       "category": "Ministries",
       "agency": "MINDEF",
+      "title": "Minister of State for Defence Desmond Choo Attends Vietnam International Defence Expo 2026 Minister of State for Defence Desmond Choo is on a working visit to Vietnam from 9 to 12 December 2026.",
+      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/11dec26-nr/",
+      "type": "Published announcement",
+      "published_date": "2026-12-11",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MINDEF",
+      "title": "Minister for Defence Chan Chun Sing Attends Reagan National Defence Forum and Visits RSAF F-16 Detachment Minister for Defence Chan Chun Sing attended the 2026 Reagan National Defence Forum (RNDF), held from 5 to 6 December 2026 (Singapore time) at the Ronald Reagan Presidential Library in Simi Valley, California.",
+      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/6dec26-nr/",
+      "type": "Published announcement",
+      "published_date": "2026-12-06",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MINDEF",
+      "title": "575 Graduands Commissioned as SAF Officers and Senior Military Experts President Tharman Shanmugaratnam reviewed the commissioning parade at the SAFTI Military Institute this evening.",
+      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/5dec26-nr/",
+      "type": "Published announcement",
+      "published_date": "2026-12-05",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MINDEF",
+      "title": "Speech by President Tharman Shanmugaratnam at the 143/26 Officer Cadet & Military Expert Commissioning Parade at SAFTI MI on 5 December 2026",
+      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/5dec26-speech/",
+      "type": "Published announcement",
+      "published_date": "2026-12-05",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MINDEF",
+      "title": "Singapore and Malaysian Armies Conclude 30th Edition of Exercise Semangat Bersatu The 30th edition of Exercise Semangat Bersatu (XSB), an annual bilateral exercise between the Singapore Armed Forces (SAF) and the Malaysian Armed Forces (MAF), was successfully conducted in Batu Pahat, Johor, Malaysia, from 25 November to 2 December 2026.",
+      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/2dec26-nr/",
+      "type": "Published announcement",
+      "published_date": "2026-12-02",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MINDEF",
       "title": "1,091 MINDEF/SAF Personnel Recognised at MINDEF’s National Day Awards Investiture The Ministry of Defence’s (MINDEF) National Day Awards Investiture 2026 was held over two days at the Central Manpower Base.",
       "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/30nov26-nr/",
       "type": "Published announcement",
@@ -300,58 +355,58 @@
     },
     {
       "category": "Ministries",
-      "agency": "MINDEF",
-      "title": "Minister for Defence Chan Chun Sing Reaffirms Warm and Growing Defence Relationship with Japan Minister for Defence Chan Chun Sing made an introductory visit to Japan from 24 to 25 November 2026, as part of ongoing efforts to strengthen bilateral defence cooperation.",
-      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/25nov26-nr/",
+      "agency": "METI",
+      "title": "Speech by Senior Minister of State Low Yen Ling at the Jiangsu Association Economic And Cultural Forum 2.",
+      "source_url": "https://www.meti.gov.sg/newsroom/speech-by-senior-minister-of-state-low-yen-ling-at-the-jiangsu-association-economic-and-cultural-forum/",
       "type": "Published announcement",
-      "published_date": "2026-11-25",
+      "published_date": "2026-12-11",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
       "category": "Ministries",
-      "agency": "MINDEF",
-      "title": "Minister for Defence Chan Chun Sing Visiting Japan to Further Defence Cooperation Minister for Defence Chan Chun Sing will make an introductory visit to Japan from 24 to 25 Nov 2026.",
-      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/23nov26-nr/",
+      "agency": "METI",
+      "title": "Speech by Minister of State for Energy, Trade and Industry Gan Siow Huang at the International Symposium on Energy Transition and Decarbonisation (ISETD) 2026 2.",
+      "source_url": "https://www.meti.gov.sg/newsroom/speech-by-minister-of-state-for-energy--trade-and-industry-gan-siow-huang-at-the-international-symposium-on-energy-transition-and-decarbonisation--isetd--2026-/",
       "type": "Published announcement",
-      "published_date": "2026-11-23",
+      "published_date": "2026-12-09",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
       "category": "Ministries",
-      "agency": "MINDEF",
-      "title": "Singapore and Brunei Darussalam Conclude 50th Anniversary Commemorations of Bilateral Defence Relations at Closing Dinner Singapore and Brunei Darussalam concluded our year-long commemorations of the 50th anniversary of bilateral defence relations with a Closing Dinner held on 21 November 2026.",
-      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/21nov26-nr/",
+      "agency": "METI",
+      "title": "Singapore and Oman announce conclusion of a Digital Economic Cooperation Roadmap at the Occasion of the State Visit by President Tharman Shanmugaratnam to the Sultanate of Oman, 6 to 8 December 2026 1. Press releases",
+      "source_url": "https://www.meti.gov.sg/newsroom/singapore-and-oman-announce-conclusion-of-a-digital-economic-cooperation-roadmap-at-the-occasion-of-the-state-visit-by-president-tharman-shanmugaratnam-to-the-sultanate-of-oman--6-to-8-december-2026/",
       "type": "Published announcement",
-      "published_date": "2026-11-21",
+      "published_date": "2026-12-06",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
       "category": "Ministries",
-      "agency": "MINDEF",
-      "title": "Speech by Minster for Defence Chan Chun Sing at the 69/26 Specialist Cadet and Military Expert Graduation Parade at Pasir Laba Camp on 20 November 2026",
-      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/20nov26-speech/",
+      "agency": "METI",
+      "title": "Singapore and MERCOSUR deepen economic ties at MERCOSUR Summit in Uruguay 1. Press releases",
+      "source_url": "https://www.meti.gov.sg/newsroom/singapore-and-mercosur-deepen-economic-ties-at-mercosur-summit-in-uruguay/",
       "type": "Published announcement",
-      "published_date": "2026-11-20",
+      "published_date": "2026-12-06",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
       "category": "Ministries",
-      "agency": "MINDEF",
-      "title": "958 Cadets Graduate as SAF Specialists and Military Experts Minister for Defence Chan Chun Sing reviewed the 69/26 Specialist Cadet and Military Expert Graduation Parade (SMGP) at Pasir Laba Camp this evening.",
-      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/20nov26-nr2/",
+      "agency": "METI",
+      "title": "Intervention delivered by Minister of State for Energy, Trade and Industry Foo Cexiang at the 69th MERCOSUR Summit in Montevideo, Uruguay 2.",
+      "source_url": "https://www.meti.gov.sg/newsroom/intervention-delivered-by-minister-of-state-for-energy--trade-and-industry-foo-cexiang-at-the-69th-mercosur-summit-in-montevideo--uruguay/",
       "type": "Published announcement",
-      "published_date": "2026-11-20",
+      "published_date": "2026-12-04",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
       "category": "Ministries",
@@ -362,7 +417,7 @@
       "published_date": "2026-12-02",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Ministries",
@@ -409,59 +464,59 @@
       "is_new": false
     },
     {
-      "category": "Ministries",
-      "agency": "METI",
-      "title": "Transcript of Dialogue By Deputy Prime Minister And Minister For Trade And Industry (Trade) Gan Kim Yong at the SPH Asia Future Summit 2026 2.",
-      "source_url": "https://www.meti.gov.sg/newsroom/transcript-of-dialogue-by-dpm-gan-at-the-sph-asia-future-summit-2026/",
+      "category": "Leadership",
+      "agency": "PMO",
+      "title": "PM Lawrence Wong to Visit the United States of America (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Miami, the US, to attend the G20 Summit from 13 to 16 December 2026. Press Release",
+      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-the-united-states-of-america-dec-2026/",
       "type": "Published announcement",
-      "published_date": "2026-11-27",
+      "published_date": "2026-12-13",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
-      "category": "Ministries",
-      "agency": "METI",
-      "title": "Speech by Deputy Prime Minister, Minister for Energy, Trade and Industry (Trade) and Chairman of the Monetary Authority of Singapore Gan Kim Yong at the SPH Asia Future Summit 2026 2.",
-      "source_url": "https://www.meti.gov.sg/newsroom/speech-by-dpm-gan-sph-asia-future-summit-2026/",
+      "category": "Leadership",
+      "agency": "PMO",
+      "title": "PM Lawrence Wong at the Official Opening of the Punggol Digital District (Dec 2026) People PM Lawrence Wong Topics Economy Infrastructure Jobs and productivity Science and technology Speech by Prime Minister and Minister for Finance Lawrence Wong at the Official Opening of the Punggol Digital District on 11 December 2026. Speech",
+      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-official-opening-of-the-punggol-digital-district-dec-2026/",
       "type": "Published announcement",
-      "published_date": "2026-11-27",
+      "published_date": "2026-12-11",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
-      "category": "Ministries",
-      "agency": "METI",
-      "title": "Speech by Minister for Energy, Trade and Industry (Energy and Industry) Dr Tan See Leng at the Association of Small and Medium Enterprises 40th anniversary dinner 2.",
-      "source_url": "https://www.meti.gov.sg/newsroom/speech-by-minister-for-energy--trade-and-industry--energy-and-industry--dr-tan-see-leng-at-the-association-of-small-and-medium-enterprises-40th-anniversary-dinner/",
+      "category": "Leadership",
+      "agency": "PMO",
+      "title": "PM Lawrence Wong at the Opening of the Four Classics: Recast and Retold Exhibition (Dec 2026) People PM Lawrence Wong Topics Arts, culture and heritage Speech by Prime Minister and Minister for Finance Lawrence Wong at the Opening of the Four Classics: Recast and Retold Exhibition on 7 December 2026. Speech",
+      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-opening-of-the-four-classics-recast-and-retold-exhibition-dec-2026/",
       "type": "Published announcement",
-      "published_date": "2026-11-26",
+      "published_date": "2026-12-07",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
-      "category": "Ministries",
-      "agency": "METI",
-      "title": "Transcript of DPM Gan Kim Yong’s Remarks at the media doorstop on 26 November 2026, on the Office of the United States Trade Representative (USTR)’s findings and proposed actions in Section 301 investigation into structural excess capacity 2.",
-      "source_url": "https://www.meti.gov.sg/newsroom/transcript-of-dpm-gan-kim-yong-s-remarks-at-the-media-doorstop-on-26-november-2026--on-the-office-of-the-united-states-trade-representative--ustr--s-findings-and-proposed-actions-in-section-301-investigation-into-structural-excess-capacity/",
+      "category": "Leadership",
+      "agency": "PMO",
+      "title": "PM Lawrence Wong at the 30th Anniversary of the Vietnam-Singapore Industrial Park People PM Lawrence Wong Topics Foreign affairs Speech by Prime Minister and Minister for Finance Lawrence Wong at the 30th Anniversary of the Vietnam-Singapore Industrial Park on 3 December 2026. Speech",
+      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-30th-anniversary-of-the-vietnam-singapore-industrial-park/",
       "type": "Published announcement",
-      "published_date": "2026-11-26",
+      "published_date": "2026-12-03",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
-      "category": "Ministries",
-      "agency": "METI",
-      "title": "METI Media Statement on the Office of the United States Trade Representative (USTR)’s findings and proposed actions in Section 301 investigation into structural excess capacity 1. Press releases",
-      "source_url": "https://www.meti.gov.sg/newsroom/meti-media-statement-on-the-office-of-the-united-states-trade-representative--ustr--s-findings-and-proposed-actions-in-section-301-investigation-into-structural-excess-capacity/",
+      "category": "Leadership",
+      "agency": "PMO",
+      "title": "PM Lawrence Wong to Visit Ipoh, Malaysia (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Ipoh, Malaysia, to attend the Malaysia-Singapore Leaders' Retreat from 4 to 5 December 2026. Press Release",
+      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ipoh-malaysia-dec-2026/",
       "type": "Published announcement",
-      "published_date": "2026-11-26",
+      "published_date": "2026-12-03",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
       "category": "Leadership",
@@ -472,62 +527,51 @@
       "published_date": "2026-12-02",
       "date": null,
       "time_sgt": null,
+      "is_new": false
+    },
+    {
+      "category": "Leadership",
+      "agency": "Istana",
+      "title": "Transcript of Doorstop Interview by President Tharman Shanmugaratnam at the Sultan Qaboos Mosque in Muscat, Oman on 8 December 2026",
+      "source_url": "https://www.istana.gov.sg/newsroom/transcript-of-doorstop-interview-by-president-tharman-shanmugaratnam-at-the-sultan-qaboos-mosque-in-muscat--oman-on-8-december-2026/",
+      "type": "Published announcement",
+      "published_date": "2026-12-08",
+      "date": null,
+      "time_sgt": null,
       "is_new": true
     },
     {
       "category": "Leadership",
-      "agency": "PMO",
-      "title": "PM Lawrence Wong at the Launch of the Singapore College of Islamic Studies (Nov 2026) People PM Lawrence Wong Topics Arts, culture and heritage Education Families and communities Speech by Prime Minister and Minister for Finance Lawrence Wong at the Launch of the Singapore College of Islamic Studies (SCIS) on 30 November 2026. Speech",
-      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-launch-of-the-singapore-college-of-islamic-studies-nov-2026/",
+      "agency": "Istana",
+      "title": "Remarks by President Tharman Shanmugaratnam at Reception for Overseas Singaporeans, Monday, 7 December 2026, 1900hrs, Mandarin Oriental Muscat",
+      "source_url": "https://www.istana.gov.sg/newsroom/remarks-by-president-tharman-shanmugaratnam-at-reception-for-overseas-singaporeans--monday--7-december-2026--1900hrs--mandarin-oriental-muscat/",
       "type": "Published announcement",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-07",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
       "category": "Leadership",
-      "agency": "PMO",
-      "title": "PM Lawrence Wong on US Tariffs (Nov 2026) People PM Lawrence Wong Topics Economy Foreign affairs Transcript of Prime Minister and Minister for Finance Lawrence Wong's video message on US Tariffs, 30 November 2026. Speech",
-      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-on-us-tariffs-nov-2026/",
+      "agency": "Istana",
+      "title": "Speech by President Tharman Shanmugaratnam at the 143/26 Officer Cadet-Military Expert Commissioning Parade on 5 December 2026 at SAFTI MI",
+      "source_url": "https://www.istana.gov.sg/newsroom/speech-by-president-tharman-shanmugaratnam-at-the-143-26-officer-cadet-military-expert-commissioning-parade-on-5-december-2026-at-safti-mi/",
       "type": "Published announcement",
-      "published_date": "2026-11-30",
+      "published_date": "2026-12-05",
       "date": null,
       "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
       "category": "Leadership",
-      "agency": "PMO",
-      "title": "PM Lawrence Wong at the Singapore Lam Ann Association 100th Anniversary Gala Dinner People PM Lawrence Wong Topics Arts, culture and heritage Families and communities Speech by Prime Minister and Minister for Finance Lawrence Wong at the Singapore Lam Ann Association 100th Anniversary Gala Dinner on 29 November 2026. Speech",
-      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-singapore-lam-ann-association-100th-anniversary-gala-dinner/",
+      "agency": "Istana",
+      "title": "Appointment of Justice Sushil Sukumaran Nair to Presidential Council for Minority Rights (PCMR)",
+      "source_url": "https://www.istana.gov.sg/newsroom/appointment-of-justice-sushil-sukumaran-nair-to-presidential-council-for-minority-rights--pcmr-/",
       "type": "Published announcement",
-      "published_date": "2026-11-29",
+      "published_date": "2026-12-04",
       "date": null,
       "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Leadership",
-      "agency": "PMO",
-      "title": "PM Lawrence Wong at the Association of Muslim Professionals 35th Anniversary Gala Dinner People PM Lawrence Wong Topics Arts, culture and heritage Speech by Prime Minister and Minister for Finance Lawrence Wong at the Association of Muslim Professionals (AMP) 35th anniversary dinner on 27 November 2026. Speech",
-      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-association-of-muslim-professionals-35th-anniversary-gala-dinner/",
-      "type": "Published announcement",
-      "published_date": "2026-11-27",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Leadership",
-      "agency": "PMO",
-      "title": "DPM Gan Kim Yong at the SPH Asia Future Summit 2026 People DPM Gan Kim Yong Topics Economy Foreign affairs Jobs and productivity Science and technology Trade Speech by Deputy Prime Minister, Minister for Energy, Trade and Industry (Trade), and Chairman of Monetary Authority of Singapore Gan Kim Yong at the SPH Asia Future Summit on 27 November 2026. Speech",
-      "source_url": "https://www.pmo.gov.sg/newsroom/dpm-gan-kim-yong-at-the-sph-asia-future-summit-2026/",
-      "type": "Published announcement",
-      "published_date": "2026-11-27",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
+      "is_new": true
     },
     {
       "category": "Leadership",
@@ -591,50 +635,6 @@
       "source_url": "https://www.istana.gov.sg/newsroom/transcript-of-doorstop-interview-by-president-tharman-shanmugaratnam-in-gothenburg--sweden-on-21-october-2026/",
       "type": "Published announcement",
       "published_date": "2026-10-21",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Leadership",
-      "agency": "Istana",
-      "title": "Transcript of Toast Speech by President Tharman Shanmugaratnam at the State Banquet Hosted by King Carl XVI Gustaf of Sweden at the Royal Palace in Stockholm, Sweden on Monday, 19 October 2026",
-      "source_url": "https://www.istana.gov.sg/newsroom/transcript-of-toast-speech-by-president-tharman-shanmugaratnam-at-the-state-banquet-hosted-by-king-carl-xvi-gustaf-of-sweden-at-the-royal-palace-in-stockholm--sweden-on-monday--19-october-2026/",
-      "type": "Published announcement",
-      "published_date": "2026-10-19",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Leadership",
-      "agency": "Istana",
-      "title": "Transcript of Joint Press Statement by President Tharman Shanmugaratnam at the Royal Palace in Stockholm, Sweden on Monday, 19 October 2026",
-      "source_url": "https://www.istana.gov.sg/newsroom/transcript-of-joint-press-statement-by-president-tharman-shanmugaratnam-at-the-royal-palace-in-stockholm--sweden-on-monday--19-october-2026/",
-      "type": "Published announcement",
-      "published_date": "2026-10-19",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Leadership",
-      "agency": "Istana",
-      "title": "Remarks by President Tharman Shanmugaratnam at the Overseas Singaporean Reception in Stockholm, Sweden, on 18 October 2026",
-      "source_url": "https://www.istana.gov.sg/newsroom/remarks-by-president-tharman-shanmugaratnam-at-the-overseas-singaporean-reception-in-stockholm--sweden--on-18-october-2026/",
-      "type": "Published announcement",
-      "published_date": "2026-10-18",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Leadership",
-      "agency": "Istana",
-      "title": "Transcript of Panel Discussion on Small AI: More and Better Jobs at the World Bank Group (WBG) – International Monetary Fund (IMF) Annual Meetings on 12 October 2026 in Bangkok, Thailand",
-      "source_url": "https://www.istana.gov.sg/newsroom/transcript-of-panel-discussion-on-small-ai--more-and-better-jobs-at-the-world-bank-group--wbg----international-monetary-fund--imf--annual-meetings-on-12-october-2026-in-bangkok--thailand/",
-      "type": "Published announcement",
-      "published_date": "2026-10-12",
       "date": null,
       "time_sgt": null,
       "is_new": false

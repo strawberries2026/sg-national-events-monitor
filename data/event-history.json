@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T09:29:51.493813+00:00",
+  "updated_at": "2026-12-16T08:49:24.429922+00:00",
   "events": [
     {
       "title": "Speech by Minister of State for Energy, Trade and Industry Gan Siow Huang at the Clean Energy Summit (ACES) 2026 2.",
@@ -218,6 +218,21 @@
       "agency": "METI",
       "review_priority": "standard",
       "review_note": "Verify event relationship and dates"
+    },
+    {
+      "title": "PM Lawrence Wong — Official Visit to Ho Chi Minh City, Vietnam",
+      "type": "VIP visit",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "venue": "Ho Chi Minh City, Vietnam",
+      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
+      "date_evidence": "PMO announcement published 2 December 2026 explicitly states official visit on 3 December 2026.",
+      "verification_status": "verified",
+      "lifecycle_status": "completed",
+      "agency": "PMO",
+      "verified_source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
+      "verified_on": "2026-12-02",
+      "verification_method": "Review of official PMO announcement text retrieved in production feed"
     }
   ],
   "note": "Historical candidates are not automatically verified."
