@@ -38,6 +38,18 @@ SOURCES = [
 def relevant(title):
     return bool(re.search(r"\bSingapore(?:an)?\b", title, re.I))
 
+def review_category(title):
+    """Review cues only, never verified lifecycle."""
+    for pattern, category in [
+        (r"\b(cancelled|canceled|cancellation|postponed|postponement|rescheduled|amended)\b", "schedule_change_review"),
+        (r"\b(readout|joint statement|post-visit)\b", "engagement_evidence_review"),
+        (r"\b(will visit|to visit|will welcome|to welcome|upcoming visit)\b", "announced_schedule_review"),
+        (r"\b(tariffs?|trade talks|trade negotiations?|trade agreements?|economic cooperation)\b", "trade_development_review"),
+    ]:
+        if re.search(pattern, title, re.I):
+            return category
+    return "general_engagement_review"
+
 def discover(html, url, host, prefix, article_loader=None):
     summaries = getattr(html, "summary_links", set())
     parser = Links()
@@ -66,7 +78,7 @@ def discover(html, url, host, prefix, article_loader=None):
                         continue
                 except (HTTPError, URLError, TimeoutError):
                     continue
-            found[full] = {"title": title, "source_url": full, "verification_status": "candidate_unverified", "discovery_basis": "rss_summary" if summary_match else ("headline" if relevant(title) else "article_text")}
+            found[full] = {"title": title, "source_url": full, "verification_status": "candidate_unverified", "review_category": review_category(title), "discovery_basis": "rss_summary" if summary_match else ("headline" if relevant(title) else "article_text")}
     return list(found.values())[:35]
 
 class RSSListing(str):
