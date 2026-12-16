@@ -1,0 +1,14 @@
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const vm=require('node:vm');
+const html=fs.readFileSync('index.html','utf8');
+const status=html.match(/function leadershipVisitStatus\(e,today\)\{[\s\S]*?\n\}/)[0];
+const filter=html.split('\n').find(l=>l.includes('const trips=briefingEvents.filter'));
+const today='2026-12-16',limit='2027-01-15';
+const base={title:'PM Lawrence Wong official visit',type:'VIP visit',verification_status:'verified',source:'https://www.pmo.gov.sg/'};
+const event=(id,start,end,lifecycle_status,verification_status='verified')=>({...base,id,start,end,lifecycle_status,verification_status});
+const briefingEvents=[event('past','2026-12-04','2026-12-05','completed'),event('current','2026-12-13','2026-12-16','ongoing'),event('future','2026-12-20','2026-12-21','upcoming'),event('cancelled','2026-12-17','2026-12-18','cancelled'),event('old','2026-10-01','2026-10-02','completed'),event('candidate','2026-12-16','2026-12-16','ongoing_candidate','candidate_unverified')];
+const dayAfter=(day,n)=>new Date(Date.parse(day)+n*86400000).toISOString().slice(0,10);
+const result=vm.runInNewContext(status+'\n'+filter+'\nJSON.stringify(trips.map(e=>[e.id,leadershipVisitStatus(e,today)]))',{today,limit,briefingEvents,dayAfter});
+assert.deepEqual(JSON.parse(result),[['current','Ongoing (announced schedule)'],['future','Upcoming'],['past','Completed']]);
+console.log('Leadership briefing regression passed');
