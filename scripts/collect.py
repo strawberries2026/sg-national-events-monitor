@@ -1,5 +1,6 @@
 """Collect public announcement headlines from official Singapore government newsrooms."""
-import json, re, urllib.request
+import json, re, urllib.request, time
+from urllib.error import HTTPError, URLError
 from datetime import datetime as dt
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
@@ -26,6 +27,15 @@ class Links(HTMLParser):
   if tag=="a" and self.href:
    self.links.append((" ".join(" ".join(self.text).split()),self.href))
    self.href=None;self.text=[]
+def fetch_page(req, timeout=20):
+ for attempt in range(2):
+  try:
+   with urllib.request.urlopen(req,timeout=timeout) as resp:
+    return resp.read(2_000_000).decode("utf-8","replace")
+  except (HTTPError, URLError, TimeoutError) as exc:
+   if attempt or (isinstance(exc,HTTPError) and exc.code not in (500,502,503,504)):
+    raise
+   time.sleep(2)
 def main():
  path=Path("data/events.json")
  old=json.loads(path.read_text()) if path.exists() else {}
@@ -34,8 +44,7 @@ def main():
  for name,cat,url in SOURCES:
   try:
    req=urllib.request.Request(url,headers={"User-Agent":"SGNationalEventsMonitor/1.0 (public announcements; GitHub Actions)"})
-   with urllib.request.urlopen(req,timeout=20) as resp:
-    html=resp.read(2_000_000).decode("utf-8","replace")
+   html=fetch_page(req)
    p=Links();p.feed(html);seen=set()
    for title,href in p.links:
     full=urljoin(url,href)
@@ -64,8 +73,7 @@ def main():
  try:
   order_url="https://www.parliament.gov.sg/parliamentary-business/order-paper"
   req=urllib.request.Request(order_url,headers={"User-Agent":"SGNationalEventsMonitor/1.0"})
-  with urllib.request.urlopen(req,timeout=20) as resp:
-   page=resp.read(2_000_000).decode("utf-8","replace")
+  page=fetch_page(req)
   class PageText(HTMLParser):
    def __init__(self): super().__init__(); self.parts=[]
    def handle_data(self,data): self.parts.append(data)
@@ -88,8 +96,7 @@ def main():
  try:
   home_url="https://www.parliament.gov.sg/"
   req=urllib.request.Request(home_url,headers={"User-Agent":"Mozilla/5.0 (compatible; SGNationalEventsMonitor/1.0)"})
-  with urllib.request.urlopen(req,timeout=20) as resp:
-   homepage=resp.read(2_000_000).decode("utf-8","replace")
+  homepage=fetch_page(req)
   class HomeText(HTMLParser):
    def __init__(self): super().__init__();self.parts=[];self.skip=0
    def handle_starttag(self,tag,attrs):
@@ -151,10 +158,23 @@ def main():
  if announcement_count==0:
   print("ERROR: No announcement sources refreshed; preserving existing feed",errors)
   raise SystemExit(1)
+ checked_at=datetime.now(timezone.utc).isoformat()
+ prior_health=old.get("source_health",{}).get("individual",{})
+ individual={}
+ for name,_,_ in SOURCES:
+  ok=name in successful_sources
+  individual[name]={"last_checked_at":checked_at,"last_success_at":checked_at if ok else prior_health.get(name,{}).get("last_success_at"),"status":"success" if ok else "failed"}
+ for name,key in (("Parliament Order Paper","order_paper"),("Parliament homepage","homepage")):
+  ok=parliament_health[key]=="loaded"
+  individual[name]={"last_checked_at":checked_at,"last_success_at":checked_at if ok else prior_health.get(name,{}).get("last_success_at"),"status":"success" if ok else "failed"}
+ # Retain last-known announcements only for sources that failed this run.
+ for prior in old.get("events",[]):
+  if prior.get("agency") in {name for name,_,_ in SOURCES if name not in successful_sources} and prior.get("type")=="Published announcement":
+   collected.append({**prior,"carried_forward":True})
  unique={(e["source_url"]+"#"+e["date"] if e.get("date") else e["source_url"]):e for e in collected}
  previous={e.get("source_url") for e in old.get("events",[]) if e.get("source_url")}
  for item in unique.values(): item["is_new"]=bool(previous) and item["source_url"] not in previous
- result={"updated_at":datetime.now(timezone.utc).isoformat(),"events":list(unique.values()),"errors":errors,"source_health":{"successful_sources":successful_sources,"failed_sources":[name for name,_,_ in SOURCES if name not in successful_sources],"successful_count":len(successful_sources),"total_count":len(SOURCES),"announcement_count":announcement_count},"parliament_health":parliament_health,"note":"Published announcements only; no future event date inferred."}
+ result={"updated_at":datetime.now(timezone.utc).isoformat(),"events":list(unique.values()),"errors":errors,"source_health":{"individual":individual,"successful_sources":successful_sources,"failed_sources":[name for name,_,_ in SOURCES if name not in successful_sources],"successful_count":len(successful_sources),"total_count":len(SOURCES),"announcement_count":announcement_count},"parliament_health":parliament_health,"note":"Published announcements only; no future event date inferred."}
  path.parent.mkdir(parents=True,exist_ok=True)
  path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
  print("Saved",len(unique),"announcements",errors)

@@ -40,6 +40,26 @@ def leadership_visit_candidate(record):
         and any(term in title for term in TRAVEL_TERMS)
     )
 
+def international_engagement_candidate(record):
+    title = record.get("title", "").lower()
+    if record.get("agency") not in ("PMO", "Istana", "MFA", "METI", "MOF"):
+        return False
+    return bool(re.search(r"\b(tariffs?|trade negotiations?|trade talks?|economic cooperation|bilateral meetings?|ministerial meetings?|trade missions?|economic dialogue)\b", title))
+
+def us_engagement_candidate(record):
+    if not (international_engagement_candidate(record) or leadership_visit_candidate(record)):
+        return False
+    return bool(re.search(r"\b(?:United States|U\.S\.|US|Washington(?:,? D\.C\.)?|American|Singapore[-–]US)\b", record.get("title", ""), re.I))
+
+def review_rank(record):
+    if leadership_visit_candidate(record):
+        return 0
+    if us_engagement_candidate(record):
+        return 1
+    if international_engagement_candidate(record):
+        return 2
+    return 3
+
 class ArticleText(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -70,6 +90,46 @@ def official_article(url):
     parser.feed(page)
     return " ".join(" ".join(parser.parts).split())[:20000]
 
+def explicit_visit_dates(text):
+    anchor = r"\b(?:will visit|will make an official visit|official visit|state visit|working visit|to visit|to attend)\b[^.!?;]{0,220}?"
+    month = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
+    patterns = [
+        (anchor + r"\bfrom\s+(\d{1,2})(?:\s+" + month + r"(?:\s+(20\d{2}))?)?\s*(?:to|–|-)\s*(\d{1,2})\s+" + month + r"\s+(20\d{2})\b", True),
+        (anchor + r"\bon\s+(\d{1,2})\s+" + month + r"\s+(20\d{2})\b", False),
+    ]
+    for pattern, is_range in patterns:
+        for m in re.finditer(pattern, text, re.I):
+            try:
+                if is_range:
+                    day, mon, year, end_day, end_mon, end_year = m.groups()
+                    start = datetime.strptime(f"{day} {mon or end_mon} {year or end_year}", "%d %B %Y").date()
+                    end = datetime.strptime(f"{end_day} {end_mon} {end_year}", "%d %B %Y").date()
+                else:
+                    start = end = datetime.strptime(" ".join(m.groups()), "%d %B %Y").date()
+                if start <= end and (end-start).days <= 30:
+                    return [start, end]
+            except ValueError:
+                continue
+    return []
+
+def explicit_visit_destination(text):
+    pattern = r"\b(?:will visit|will make an official visit to|will make a state visit to|will make a working visit to)\s+([A-Za-z][A-Za-z .,'’()-]{1,100}?)(?=,\s*to attend\b|\s+to attend\b|\s+(?:on|from)\s+\d|\s+for\s+(?:the|a)\b)"
+    match = re.search(pattern, text, re.I)
+    return match.group(1).strip(" ,") if match else "Not confirmed"
+
+def verified_lifecycle(event, today):
+    if event.get("lifecycle_status") in ("cancelled", "canceled", "postponed", "superseded"):
+        return event
+    try:
+        start = datetime.strptime(event["start"], "%Y-%m-%d").date()
+        end = datetime.strptime(event["end"], "%Y-%m-%d").date()
+    except (KeyError, ValueError, TypeError):
+        return event
+    if end < start:
+        return event
+    status = "completed" if end < today else "ongoing" if start <= today else "upcoming"
+    return {**event, "lifecycle_status": status}
+
 def main():
     feed = json.loads(SOURCE.read_text(encoding="utf-8"))
     today = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
@@ -79,16 +139,18 @@ def main():
     archived = {e.get("source"): e for e in history.get("events", []) if e.get("source")}
     previous = {e.get("source"): e for e in old.get("events", []) if e.get("source")}
     for source, e in previous.items():
-        if e.get("end", "") < today.isoformat():
-            archived[source] = {**e, "lifecycle_status": "completed"}
+        if e.get("end") and e["end"] < today.isoformat():
+            archived[source] = verified_lifecycle(e, today) if e.get("verification_status") == "verified" else {**e, "lifecycle_status": "elapsed_candidate"}
     inspected = 0
     failures = 0
     # Inspect leadership headlines first, even if ministry feeds are long.
-    records = sorted(feed.get("events", []), key=lambda r: not leadership_visit_candidate(r))
+    records = sorted(feed.get("events", []), key=review_rank)
     for record in records:
         title = record.get("title", "")
         lower = title.lower()
         kind = "VIP visit" if leadership_visit_candidate(record) else next((kind for kind, terms in EVENT_TERMS.items() if any(t in lower for t in terms)), None)
+        if not kind and international_engagement_candidate(record):
+            kind = "International engagement"
         if not kind or record.get("type") == "Official reference":
             continue
         url = record.get("source_url", "")
@@ -110,24 +172,27 @@ def main():
                 pass
         # Candidate dates from article text require human verification.
         future = sorted({d for d in dates if today <= d <= today + timedelta(days=365)})
+        if kind == "VIP visit":
+            explicit = explicit_visit_dates(title) or explicit_visit_dates(article_text)
+            future = explicit if explicit and today <= explicit[-1] <= today + timedelta(days=365) else []
         if not future:
             continue
         output.append({
             "title": title, "type": kind, "start": future[0].isoformat(),
-            "end": future[-1].isoformat(), "venue": "Not confirmed",
+            "end": future[-1].isoformat(), "venue": explicit_visit_destination(title) if kind == "VIP visit" else "Not confirmed",
             "source": url, "date_evidence": "Date in official headline or article; event relationship unverified",
             "verification_status": "candidate_unverified",
-            "lifecycle_status": "upcoming_candidate",
+            "lifecycle_status": "ongoing_candidate" if future[0] <= today <= future[-1] else "upcoming_candidate",
             "agency": record.get("agency", ""),
-            "review_priority": "senior_leadership" if leadership_visit_candidate(record) else "standard",
+            "review_priority": "senior_leadership" if leadership_visit_candidate(record) else "singapore_us_engagement" if us_engagement_candidate(record) else "international_engagement" if international_engagement_candidate(record) else "standard",
             "review_note": "Confirm leader identity, overseas destination, event dates and official article before promotion" if leadership_visit_candidate(record) else "Verify event relationship and dates"
         })
     unique = {e["source"]: e for e in output}
     # Never silently upgrade a candidate to verified based on scraped text.
-    # Preserve previously reviewed verified records, but not their stale dates.
-    for source, e in previous.items():
-        if e.get("verification_status") == "verified" and e.get("end", "") >= today.isoformat():
-            unique[source] = e
+    # Retain reviewed records and mark elapsed events completed, never upcoming.
+    for source, e in {**archived, **previous}.items():
+        if e.get("verification_status") == "verified":
+            unique[source] = verified_lifecycle(e, today)
     result = {"updated_at": datetime.now(timezone.utc).isoformat(),
               "events": list(unique.values()),
               "note": "Candidate dates extracted from official headlines; verify original article before operational use."}
