@@ -91,19 +91,25 @@ def official_article(url):
     return " ".join(" ".join(parser.parts).split())[:20000]
 
 def explicit_visit_dates(text):
-    # Accept only dates attached to an announced visit or attendance.
-    pattern = r"\b(?:will visit|will make an official visit|official visit|state visit|working visit|to visit|to attend)\b[^.!?;]{0,220}?\b(on|from)\s+(\d{1,2})(?:\s+([A-Za-z]+)(?:\s+(20\d{2}))?)?(?:\s*(?:to|–|-)\s*(\d{1,2})\s+([A-Za-z]+)\s+(20\d{2}))?\b"
-    for m in re.finditer(pattern, text, re.I):
-        mode, day, month, year, end_day, end_month, end_year = m.groups()
-        if (mode.lower() == "from") != bool(end_day):
-            continue
-        try:
-            start = datetime.strptime(f"{day} {month or end_month} {year or end_year}", "%d %B %Y").date()
-            end = datetime.strptime(f"{end_day} {end_month} {end_year}", "%d %B %Y").date() if end_day else start
-            if start <= end and (end-start).days <= 30:
-                return [start, end]
-        except (ValueError, TypeError):
-            continue
+    anchor = r"\b(?:will visit|will make an official visit|official visit|state visit|working visit|to visit|to attend)\b[^.!?;]{0,220}?"
+    month = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
+    patterns = [
+        (anchor + r"\bfrom\s+(\d{1,2})(?:\s+" + month + r"(?:\s+(20\d{2}))?)?\s*(?:to|–|-)\s*(\d{1,2})\s+" + month + r"\s+(20\d{2})\b", True),
+        (anchor + r"\bon\s+(\d{1,2})\s+" + month + r"\s+(20\d{2})\b", False),
+    ]
+    for pattern, is_range in patterns:
+        for m in re.finditer(pattern, text, re.I):
+            try:
+                if is_range:
+                    day, mon, year, end_day, end_mon, end_year = m.groups()
+                    start = datetime.strptime(f"{day} {mon or end_mon} {year or end_year}", "%d %B %Y").date()
+                    end = datetime.strptime(f"{end_day} {end_mon} {end_year}", "%d %B %Y").date()
+                else:
+                    start = end = datetime.strptime(" ".join(m.groups()), "%d %B %Y").date()
+                if start <= end and (end-start).days <= 30:
+                    return [start, end]
+            except ValueError:
+                continue
     return []
 
 def main():
