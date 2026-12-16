@@ -5,7 +5,9 @@
   "workers_dev": false,
   "preview_urls": false,
   "vars": {
-    "WATCHDOG_PREVIEW_ENABLED": "false"
+    "WATCHDOG_PREVIEW_ENABLED": "false",
+    "WATCHDOG_TRIAL_START_UTC": "",
+    "WATCHDOG_TRIAL_END_UTC": ""
   },
   "triggers": {
     "crons": []
