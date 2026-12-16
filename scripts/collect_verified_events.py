@@ -119,8 +119,8 @@ def main():
     archived = {e.get("source"): e for e in history.get("events", []) if e.get("source")}
     previous = {e.get("source"): e for e in old.get("events", []) if e.get("source")}
     for source, e in previous.items():
-        if e.get("end", "") < today.isoformat():
-            archived[source] = {**e, "lifecycle_status": "completed"}
+        if e.get("end") and e["end"] < today.isoformat():
+            archived[source] = verified_lifecycle(e, today) if e.get("verification_status") == "verified" else {**e, "lifecycle_status": "elapsed_candidate"}
     inspected = 0
     failures = 0
     # Inspect leadership headlines first, even if ministry feeds are long.
@@ -168,9 +168,9 @@ def main():
     unique = {e["source"]: e for e in output}
     # Never silently upgrade a candidate to verified based on scraped text.
     # Preserve previously reviewed verified records, but not their stale dates.
-    for source, e in previous.items():
-        if e.get("verification_status") == "verified" and e.get("end", "") >= today.isoformat():
-            unique[source] = e
+    for source, e in {**archived, **previous}.items():
+        if e.get("verification_status") == "verified":
+            unique[source] = verified_lifecycle(e, today)
     result = {"updated_at": datetime.now(timezone.utc).isoformat(),
               "events": list(unique.values()),
               "note": "Candidate dates extracted from official headlines; verify original article before operational use."}
