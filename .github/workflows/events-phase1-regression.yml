@@ -72,6 +72,45 @@ jobs:
             const text=await page.locator('#event-pulse').innerText();
             if(!text.includes('Published announcements'))throw Error('Missing monitoring summary');
             if(errors.length)throw Error('Browser errors: '+errors.join(' | '));
+            // Freeze the clock and intercept only the verified-event feed for a repeatable archive test.
+            const archivePage=await browser.newPage({...devices['Pixel 7'],serviceWorkers:'block'});
+            const archiveErrors=[];
+            archivePage.on('pageerror',e=>archiveErrors.push(e.message));
+            await archivePage.clock.setFixedTime(new Date('2026-12-17T12:00:00+08:00'));
+            const fixture=(title,start,end,lifecycle_status)=>({title,start,end,lifecycle_status,type:'VIP visit',verification_status:'verified',source:'https://example.com/official',venue:'Test fixture'});
+            await archivePage.route('**/data/verified-events.json*',route=>route.fulfill({json:{updated_at:'2026-12-17T00:00:00Z',events:[
+              fixture('PM Lawrence Wong — Archive test completed visit','2026-12-14','2026-12-16','completed'),
+              fixture('PM Lawrence Wong — Archive test older visit','2026-12-01','2026-12-02','completed'),
+              fixture('PM Lawrence Wong — Archive test current visit','2026-12-16','2026-12-17','ongoing'),
+              fixture('PM Lawrence Wong — Archive test future visit','2026-12-20','2026-12-21','upcoming')
+            ]}}));
+            await archivePage.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+            await archivePage.waitForFunction(()=>document.querySelector('#leadership-trips-list').textContent.includes('Archive test current visit'),null,{timeout:20000});
+            const assert=require('node:assert/strict');
+            const active=archivePage.locator('#leadership-trips-list');
+            assert.match(await active.innerText(),/Archive test future visit/);
+            assert.doesNotMatch(await active.innerText(),/Archive test completed visit|Archive test older visit/);
+            await archivePage.locator('#past-events-jump').tap();
+            const archive=archivePage.locator('#past-events-list');
+            await archive.waitFor({state:'visible'});
+            const history=await archive.innerText();
+            assert.match(history,/Archive test completed visit/);
+            assert.match(history,/Archive test older visit/);
+            assert.ok(history.indexOf('Archive test completed visit')<history.indexOf('Archive test older visit'));
+            assert.doesNotMatch(history,/Archive test current visit|Archive test future visit/);
+            assert.ok(await archive.locator('a[href="https://example.com/official"]').count()>=2);
+            await archivePage.locator('#past-events-outlook').tap();
+            await archivePage.locator('#event-window').waitFor({state:'visible'});
+            assert.equal(await archivePage.locator('#event-window').inputValue(),'past');
+            assert.match(await archivePage.locator('#event-list').innerText(),/Archive test completed visit/);
+            assert.doesNotMatch(await archivePage.locator('#event-list').innerText(),/Archive test current visit/);
+            await archivePage.locator('#event-window').selectOption('all');
+            assert.match(await archivePage.locator('#event-list').innerText(),/Archive test current visit/);
+            assert.doesNotMatch(await archivePage.locator('#event-list').innerText(),/Archive test completed visit/);
+            assert.ok(await archivePage.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Mobile horizontal overflow');
+            assert.deepEqual(archiveErrors,[]);
+            await archivePage.close();
+            console.log('Past events Pixel 7 touch navigation, archive separation, links and filters passed');
             await browser.close();
             console.log('Mobile Chromium dashboard and filter smoke passed');
           })().catch(e=>{console.error(e);process.exit(1)});
