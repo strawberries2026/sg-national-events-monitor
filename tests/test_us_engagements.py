@@ -88,5 +88,36 @@ class USDiscoveryTests(unittest.TestCase):
         for status in ("cancelled", "postponed", "superseded"):
             self.assertEqual(verified_lifecycle(dict(event, lifecycle_status=status), date(2026, 12, 17))["lifecycle_status"], status)
 
+    def test_transient_retry(self):
+        from unittest.mock import patch, MagicMock
+        from urllib.error import HTTPError
+        from collect_us_engagements import fetch_page
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b"ok"
+        with patch("collect_us_engagements.urlopen", side_effect=[HTTPError("https://ustr.gov", 503, "temporary", {}, None), response]) as fetch, patch("collect_us_engagements.time.sleep") as delay:
+            self.assertEqual(fetch_page("https://ustr.gov"), "ok")
+            self.assertEqual(fetch.call_count, 2)
+            delay.assert_called_once_with(2)
+
+    def test_access_restriction_not_retried(self):
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+        from collect_us_engagements import fetch_page
+        for code in (401, 403, 429):
+            with patch("collect_us_engagements.urlopen", side_effect=HTTPError("https://ustr.gov", code, "restricted", {}, None)) as fetch, patch("collect_us_engagements.time.sleep") as delay:
+                with self.assertRaises(HTTPError):
+                    fetch_page("https://ustr.gov")
+                fetch.assert_called_once()
+                delay.assert_not_called()
+
+    def test_retry_exhaustion(self):
+        from unittest.mock import patch
+        from urllib.error import URLError
+        from collect_us_engagements import fetch_page
+        with patch("collect_us_engagements.urlopen", side_effect=URLError("temporary")) as fetch, patch("collect_us_engagements.time.sleep"):
+            with self.assertRaises(URLError):
+                fetch_page("https://ustr.gov")
+            self.assertEqual(fetch.call_count, 2)
+
 if __name__ == "__main__":
     unittest.main()
