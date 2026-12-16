@@ -70,6 +70,46 @@ def official_article(url):
     parser.feed(page)
     return " ".join(" ".join(parser.parts).split())[:20000]
 
+def explicit_visit_dates(text):
+    anchor = r"\b(?:will visit|will make an official visit|official visit|state visit|working visit|to visit|to attend)\b[^.!?;]{0,220}?"
+    month = r"(January|February|March|April|May|June|July|August|September|October|November|December)"
+    patterns = [
+        (anchor + r"\bfrom\s+(\d{1,2})(?:\s+" + month + r"(?:\s+(20\d{2}))?)?\s*(?:to|–|-)\s*(\d{1,2})\s+" + month + r"\s+(20\d{2})\b", True),
+        (anchor + r"\bon\s+(\d{1,2})\s+" + month + r"\s+(20\d{2})\b", False),
+    ]
+    for pattern, is_range in patterns:
+        for m in re.finditer(pattern, text, re.I):
+            try:
+                if is_range:
+                    day, mon, year, end_day, end_mon, end_year = m.groups()
+                    start = datetime.strptime(f"{day} {mon or end_mon} {year or end_year}", "%d %B %Y").date()
+                    end = datetime.strptime(f"{end_day} {end_mon} {end_year}", "%d %B %Y").date()
+                else:
+                    start = end = datetime.strptime(" ".join(m.groups()), "%d %B %Y").date()
+                if start <= end and (end-start).days <= 30:
+                    return [start, end]
+            except ValueError:
+                continue
+    return []
+
+def explicit_visit_destination(text):
+    pattern = r"\b(?:will visit|will make an official visit to|will make a state visit to|will make a working visit to)\s+([A-Za-z][A-Za-z .,'’()-]{1,100}?)(?=,\s*to attend\b|\s+to attend\b|\s+(?:on|from)\s+\d|\s+for\s+(?:the|a)\b)"
+    match = re.search(pattern, text, re.I)
+    return match.group(1).strip(" ,") if match else "Not confirmed"
+
+def verified_lifecycle(event, today):
+    if event.get("lifecycle_status") in ("cancelled", "canceled", "postponed", "superseded"):
+        return event
+    try:
+        start = datetime.strptime(event["start"], "%Y-%m-%d").date()
+        end = datetime.strptime(event["end"], "%Y-%m-%d").date()
+    except (KeyError, ValueError, TypeError):
+        return event
+    if end < start:
+        return event
+    status = "completed" if end < today else "ongoing" if start <= today else "upcoming"
+    return {**event, "lifecycle_status": status}
+
 def main():
     feed = json.loads(SOURCE.read_text(encoding="utf-8"))
     today = (datetime.now(timezone.utc) + timedelta(hours=8)).date()
@@ -110,14 +150,17 @@ def main():
                 pass
         # Candidate dates from article text require human verification.
         future = sorted({d for d in dates if today <= d <= today + timedelta(days=365)})
+        if kind == "VIP visit":
+            explicit = explicit_visit_dates(title) or explicit_visit_dates(article_text)
+            future = explicit if explicit and today - timedelta(days=30) <= explicit[-1] <= today + timedelta(days=365) else []
         if not future:
             continue
         output.append({
             "title": title, "type": kind, "start": future[0].isoformat(),
-            "end": future[-1].isoformat(), "venue": "Not confirmed",
+            "end": future[-1].isoformat(), "venue": explicit_visit_destination(title) if kind == "VIP visit" else "Not confirmed",
             "source": url, "date_evidence": "Date in official headline or article; event relationship unverified",
             "verification_status": "candidate_unverified",
-            "lifecycle_status": "upcoming_candidate",
+            "lifecycle_status": "elapsed_candidate" if future[-1] < today else "ongoing_candidate" if future[0] <= today else "upcoming_candidate",
             "agency": record.get("agency", ""),
             "review_priority": "senior_leadership" if leadership_visit_candidate(record) else "standard",
             "review_note": "Confirm leader identity, overseas destination, event dates and official article before promotion" if leadership_visit_candidate(record) else "Verify event relationship and dates"
