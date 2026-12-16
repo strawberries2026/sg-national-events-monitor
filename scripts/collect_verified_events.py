@@ -116,6 +116,9 @@ def official_schedule_evidence(record):
 def verified_lifecycle(event, today):
     if event.get("lifecycle_status") in ("cancelled", "canceled", "postponed", "superseded"):
         return event
+    # Preserve explicitly reviewed completion evidence, including on the end date.
+    if event.get("lifecycle_status") == "completed" and event.get("verified_source") and event.get("verification_method"):
+        return event
     try:
         start = datetime.strptime(event["start"], "%Y-%m-%d").date()
         end = datetime.strptime(event["end"], "%Y-%m-%d").date()
