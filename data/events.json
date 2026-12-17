@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T01:08:08.192890+00:00",
+  "updated_at": "2026-12-17T07:10:51.439494+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -246,6 +246,17 @@
     {
       "category": "Ministries",
       "agency": "MINDEF",
+      "title": "Media Reply on CPT Dylan Yoon Ker Tern Replies To Media Query",
+      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/17dec26-mq/",
+      "type": "Published announcement",
+      "published_date": "2026-12-17",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MINDEF",
       "title": "Media Reply on Commercial Trailer Transporting SAF Vehicle Replies To Media Query",
       "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/16dec26-mq/",
       "type": "Published announcement",
@@ -336,17 +347,6 @@
       "agency": "MINDEF",
       "title": "Singapore and Indonesia Strengthen Bilateral Defence Ties through 38th Edition of Exercise Safkar Indopura The 38th edition of Exercise Safkar Indopura (XSI), an annual bilateral exercise between the Singapore Army and the Indonesian Army (TNI-AD), was successfully conducted in Banjar, West Java, Indonesia, from 20 to 26 November 2026.",
       "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/26nov26-nr/",
-      "type": "Published announcement",
-      "published_date": "2026-11-26",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MINDEF",
-      "title": "Speech by Coordinating Minister for Public Services and Minister for Defence Chan Chun Sing at the Little India Shop Owners and Heritage Association (LISHA) Deepavali Gala Dinner at PARKROYAL COLLECTION Marina Bay on 26 November 2026",
-      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/26nov26-speech/",
       "type": "Published announcement",
       "published_date": "2026-11-26",
       "date": null,
@@ -466,13 +466,24 @@
     {
       "category": "Leadership",
       "agency": "PMO",
-      "title": "PM Wong at the Tête-à-Tête with Canadian PM Mark Carney (Dec 2026) People PM Lawrence Wong Topics Foreign affairs Governance Remarks by Prime Minister and Minister for Finance Lawrence Wong at the tête-à-tête with Canadian Prime Minister Mark Carney in Ottawa, Canada on 16 December 2026. Speech",
+      "title": "PM Lawrence Wong at the Official Dinner Hosted by Canada PM Mark Carney (Dec 2026) People PM Lawrence Wong Topics Foreign affairs Governance Toast Speech by Prime Minister and Minister for Finance Lawrence Wong at the official dinner hosted by Canada Prime Minister Mark Carney in Ottawa, Canada on 16 December 2026. Speech",
+      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-official-dinner-hosted-by-canada-pm-mark-carney-dec-2026/",
+      "type": "Published announcement",
+      "published_date": "2026-12-17",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Leadership",
+      "agency": "PMO",
+      "title": "PM Lawrence Wong at the Tête-à-Tête with Canadian PM Mark Carney (Dec 2026) People PM Lawrence Wong Topics Foreign affairs Governance Remarks by Prime Minister and Minister for Finance Lawrence Wong at the tête-à-tête with Canadian Prime Minister Mark Carney in Ottawa, Canada on 16 December 2026. Speech",
       "source_url": "https://www.pmo.gov.sg/newsroom/pm-wong-at-the-tete-a-tete-with-canadian-pm-mark-carney-dec-2026/",
       "type": "Published announcement",
       "published_date": "2026-12-16",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Leadership",
@@ -523,17 +534,6 @@
       "agency": "PMO",
       "title": "PM Lawrence Wong at the 30th Anniversary of the Vietnam-Singapore Industrial Park People PM Lawrence Wong Topics Foreign affairs Speech by Prime Minister and Minister for Finance Lawrence Wong at the 30th Anniversary of the Vietnam-Singapore Industrial Park on 3 December 2026. Speech",
       "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-30th-anniversary-of-the-vietnam-singapore-industrial-park/",
-      "type": "Published announcement",
-      "published_date": "2026-12-03",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Leadership",
-      "agency": "PMO",
-      "title": "PM Lawrence Wong to Visit Ipoh, Malaysia (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Ipoh, Malaysia, to attend the Malaysia-Singapore Leaders' Retreat from 4 to 5 December 2026. Press Release",
-      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ipoh-malaysia-dec-2026/",
       "type": "Published announcement",
       "published_date": "2026-12-03",
       "date": null,
