@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T19:40:31.482751+00:00",
+  "updated_at": "2026-12-17T01:08:08.192890+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -252,7 +252,7 @@
       "published_date": "2026-12-16",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Ministries",
@@ -466,13 +466,24 @@
     {
       "category": "Leadership",
       "agency": "PMO",
+      "title": "PM Wong at the Tête-à-Tête with Canadian PM Mark Carney (Dec 2026) People PM Lawrence Wong Topics Foreign affairs Governance Remarks by Prime Minister and Minister for Finance Lawrence Wong at the tête-à-tête with Canadian Prime Minister Mark Carney in Ottawa, Canada on 16 December 2026. Speech",
+      "source_url": "https://www.pmo.gov.sg/newsroom/pm-wong-at-the-tete-a-tete-with-canadian-pm-mark-carney-dec-2026/",
+      "type": "Published announcement",
+      "published_date": "2026-12-16",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Leadership",
+      "agency": "PMO",
       "title": "PM Lawrence Wong to Visit Canada (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Ottawa, Canada from 16 to 17 December 2026. Press Release",
       "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-canada-dec-2026/",
       "type": "Published announcement",
       "published_date": "2026-12-16",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Leadership",
@@ -525,17 +536,6 @@
       "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ipoh-malaysia-dec-2026/",
       "type": "Published announcement",
       "published_date": "2026-12-03",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Leadership",
-      "agency": "PMO",
-      "title": "PM Lawrence Wong to Visit Ho Chi Minh City, Vietnam (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will make an Official Visit to Ho Chi Minh City, Vietnam on 3 December 2026. Press Release",
-      "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
-      "type": "Published announcement",
-      "published_date": "2026-12-02",
       "date": null,
       "time_sgt": null,
       "is_new": false

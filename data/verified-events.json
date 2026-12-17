@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T19:40:37.878364+00:00",
+  "updated_at": "2026-12-17T01:08:14.735479+00:00",
   "events": [
     {
       "title": "PM Lawrence Wong to Visit Canada (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Ottawa, Canada from 16 to 17 December 2026. Press Release",
@@ -48,21 +48,6 @@
       "verified_source": "https://www.pmo.gov.sg/photos/13th-malaysia-singapore-leaders-retreat-dec-2026/",
       "verified_on": "2026-12-16",
       "verification_method": "Official announcement reviewed"
-    },
-    {
-      "title": "PM Lawrence Wong — Official Visit to Ho Chi Minh City, Vietnam",
-      "type": "VIP visit",
-      "start": "2026-12-03",
-      "end": "2026-12-03",
-      "venue": "Ho Chi Minh City, Vietnam",
-      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
-      "date_evidence": "PMO announcement published 2 December 2026 explicitly states official visit on 3 December 2026.",
-      "verification_status": "verified",
-      "lifecycle_status": "completed",
-      "agency": "PMO",
-      "verified_source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
-      "verified_on": "2026-12-02",
-      "verification_method": "Review of official PMO announcement text retrieved in production feed"
     },
     {
       "title": "Minister of State for Defence Desmond Choo Attends Vietnam International Defence Expo 2026 Minister of State for Defence Desmond Choo is on a working visit to Vietnam from 9 to 12 December 2026.",
@@ -123,6 +108,21 @@
       "verified_source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-australia-nov-2026/",
       "verified_on": "2026-11-23",
       "verification_method": "Manual verification of PMO primary-source press release"
+    },
+    {
+      "title": "PM Lawrence Wong — Official Visit to Ho Chi Minh City, Vietnam",
+      "type": "VIP visit",
+      "start": "2026-12-03",
+      "end": "2026-12-03",
+      "venue": "Ho Chi Minh City, Vietnam",
+      "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
+      "date_evidence": "PMO announcement published 2 December 2026 explicitly states official visit on 3 December 2026.",
+      "verification_status": "verified",
+      "lifecycle_status": "completed",
+      "agency": "PMO",
+      "verified_source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-ho-chi-minh-city-vietnam-dec-2026/",
+      "verified_on": "2026-12-02",
+      "verification_method": "Review of official PMO announcement text retrieved in production feed"
     },
     {
       "title": "PM Lawrence Wong — Bilateral visit to Canada",
