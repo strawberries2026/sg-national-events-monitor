@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-17T07:10:51.439494+00:00",
+  "updated_at": "2026-12-17T14:27:26.976652+00:00",
   "events": [
+    {
+      "category": "Ministries",
+      "agency": "MHA",
+      "title": "Ministry of Defence & Ministry of Home Affairs Joint Press Statement",
+      "source_url": "https://www.mha.gov.sg/media-room/newsroom/ministry-of-defence-ministry-of-home-affairs-joint-press-statement/",
+      "type": "Published announcement",
+      "published_date": "2026-12-17",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
     {
       "category": "Ministries",
       "agency": "MHA",
@@ -96,17 +107,6 @@
       "source_url": "https://www.mha.gov.sg/media-room/newsroom/scdf-smrt-aed-on-buses-programme-launch-event/",
       "type": "Published announcement",
       "published_date": "2026-11-23",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MHA",
-      "title": "Home Team Festival 2026 - Soundbite by Mr Goh Pei Ming, Senior Minister of State, Ministry of Home Affairs & Ministry of Social and Family Development",
-      "source_url": "https://www.mha.gov.sg/media-room/newsroom/home-team-festival-2026/",
-      "type": "Published announcement",
-      "published_date": "2026-11-20",
       "date": null,
       "time_sgt": null,
       "is_new": false
@@ -246,13 +246,24 @@
     {
       "category": "Ministries",
       "agency": "MINDEF",
+      "title": "Ministry of Defence & Ministry of Home Affairs Joint Press Statement A Singapore Citizen who participated in the Russia-Ukraine war in support of Ukraine in his personal capacity has been sentenced to imprisonment for 3 years and 6 months.",
+      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/17dec26-nr/",
+      "type": "Published announcement",
+      "published_date": "2026-12-17",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MINDEF",
       "title": "Media Reply on CPT Dylan Yoon Ker Tern Replies To Media Query",
       "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/17dec26-mq/",
       "type": "Published announcement",
       "published_date": "2026-12-17",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Ministries",
@@ -338,17 +349,6 @@
       "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/29nov26-nr/",
       "type": "Published announcement",
       "published_date": "2026-11-29",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MINDEF",
-      "title": "Singapore and Indonesia Strengthen Bilateral Defence Ties through 38th Edition of Exercise Safkar Indopura The 38th edition of Exercise Safkar Indopura (XSI), an annual bilateral exercise between the Singapore Army and the Indonesian Army (TNI-AD), was successfully conducted in Banjar, West Java, Indonesia, from 20 to 26 November 2026.",
-      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/26nov26-nr/",
-      "type": "Published announcement",
-      "published_date": "2026-11-26",
       "date": null,
       "time_sgt": null,
       "is_new": false
@@ -472,7 +472,7 @@
       "published_date": "2026-12-17",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Leadership",
