@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T14:27:34.290744+00:00",
+  "updated_at": "2026-12-17T19:14:55.813051+00:00",
   "events": [
     {
       "title": "PM Lawrence Wong to Visit Canada (Dec 2026) People Prime Minister's Office Topics Foreign affairs Prime Minister and Minister for Finance Lawrence Wong will visit Ottawa, Canada from 16 to 17 December 2026. Press Release",
@@ -10,7 +10,7 @@
       "source": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-to-visit-canada-dec-2026/",
       "date_evidence": "Date in official headline or article; event relationship unverified",
       "verification_status": "candidate_unverified",
-      "lifecycle_status": "ongoing_candidate",
+      "lifecycle_status": "elapsed_candidate",
       "agency": "PMO",
       "review_priority": "senior_leadership",
       "review_note": "Confirm leader identity, overseas destination, event dates and official article before promotion"
@@ -133,7 +133,7 @@
       "source": "https://www.pm.gc.ca/en/news/news-releases/2026/12/09/prime-minister-carney-welcome-prime-minister-singapore-lawrence-wong",
       "date_evidence": "Canadian PMO announcement of 9 December confirms 16–17 December; Governor General announcement of 15 December corroborates the 17 December engagement. Scheduled dates only.",
       "verification_status": "verified",
-      "lifecycle_status": "ongoing",
+      "lifecycle_status": "completed",
       "agency": "Canadian PMO",
       "verified_source": "https://www.gg.ca/en/media/news/2026/meeting-prime-minister-republic-singapore",
       "verified_on": "2026-12-16",
