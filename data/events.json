@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T07:19:12.018873+00:00",
+  "updated_at": "2026-12-18T13:59:08.027017+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -114,6 +114,17 @@
     {
       "category": "Ministries",
       "agency": "MOF",
+      "title": "Avoidance of Double Taxation Agreement Between Singapore and Bhutan Enters into Force Double Taxation Agreements",
+      "source_url": "https://www.mof.gov.sg/news-resources/newsroom/avoidance-of-double-taxation-agreement-between-singapore-and-bhutan-enters-into-force/",
+      "type": "Published announcement",
+      "published_date": "2026-12-18",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MOF",
       "title": "Government Raises Annual Value Threshold for Social Support Schemes from March 2027 to Provide Continued Support for Singaporeans Topics Government Transfers Social Policies",
       "source_url": "https://www.mof.gov.sg/news-resources/newsroom/government-raises-annual-value-threshold-for-social-support-schemes-from-march-2027-to-provide-continued-support-for-singaporeans/",
       "type": "Published announcement",
@@ -204,17 +215,6 @@
       "agency": "MOF",
       "title": "Reviewing Support and Recognition for NSmen and Caregivers for Their Contributions and Sacrifices Topics Budget Social Policies Parliamentary Replies",
       "source_url": "https://www.mof.gov.sg/news-resources/newsroom/reviewing-support-and-recognition-for-nsmen-and-caregivers-for-their-contributions-and-sacrifices/",
-      "type": "Published announcement",
-      "published_date": "2026-11-04",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MOF",
-      "title": "Singapore’s Position and Plans on OECD MCAA on Automatic Exchange of Readily Available Information on Immovable Property Topics Tax-Related (EOI) Parliamentary Replies",
-      "source_url": "https://www.mof.gov.sg/news-resources/newsroom/singapore-s-position-and-plans-on-oecd-mcaa-on-automatic-exchange-of-readily-available-information-on-immovable-property/",
       "type": "Published announcement",
       "published_date": "2026-11-04",
       "date": null,
@@ -356,6 +356,17 @@
     {
       "category": "Ministries",
       "agency": "METI",
+      "title": "Joint Statement on the 2nd meeting of the Board on Trade and Sustainable Development 1. Press releases",
+      "source_url": "https://www.meti.gov.sg/newsroom/joint-statement-on-the-2nd-meeting-of-the-board-on-trade-and-sustainable-development/",
+      "type": "Published announcement",
+      "published_date": "2026-12-18",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "METI",
       "title": "Speech by Senior Minister of State Low Yen Ling at the Jiangsu Association Economic And Cultural Forum 2.",
       "source_url": "https://www.meti.gov.sg/newsroom/speech-by-senior-minister-of-state-low-yen-ling-at-the-jiangsu-association-economic-and-cultural-forum/",
       "type": "Published announcement",
@@ -453,17 +464,6 @@
       "is_new": false
     },
     {
-      "category": "Ministries",
-      "agency": "METI",
-      "title": "MOS Foo Cexiang at the Eleventh CPTPP Commission Meeting and CPTPP Dialogues with ASEAN and the EU, in Ha Noi, Viet Nam 1. Press releases",
-      "source_url": "https://www.meti.gov.sg/newsroom/mos-foo-cexiang-at-the-eleventh-cptpp-commission-meeting-and-cptpp-dialogues-with-asean-and-the-eu-in-ha-noi-viet-nam/",
-      "type": "Published announcement",
-      "published_date": "2026-11-27",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
       "category": "Leadership",
       "agency": "PMO",
       "title": "PM Lawrence Wong at the Fireside Chat with Canada PM Mark Carney (Dec 2026) People PM Lawrence Wong Transcript of Prime Minister and Minister for Finance Lawrence Wong’s dialogue at the Canada-Singapore Leaders’ Fireside, during his visit to Ottawa, Canada on 17 December 2026. Dialogue",
@@ -472,7 +472,7 @@
       "published_date": "2026-12-17",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Leadership",
@@ -483,7 +483,7 @@
       "published_date": "2026-12-17",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Leadership",
@@ -494,7 +494,7 @@
       "published_date": "2026-12-16",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Leadership",
