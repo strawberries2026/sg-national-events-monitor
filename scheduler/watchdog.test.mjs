@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { recoveryDecision } from './watchdog.mjs';
+const now = Date.parse('2026-12-16T12:00:00Z');
+const stamp = minutes => new Date(now - minutes * 60000).toISOString();
+test('fresh feed waits', () => assert.equal(recoveryDecision(stamp(15), now).action, 'wait'));
+test('just below threshold waits', () => assert.equal(recoveryDecision(stamp(29.99), now).action, 'wait'));
+test('threshold qualifies for review', () => assert.equal(recoveryDecision(stamp(30), now).action, 'recovery_candidate'));
+test('stale feed qualifies', () => assert.equal(recoveryDecision(stamp(120), now).ageMinutes, 120));
+test('invalid timestamp requires review', () => assert.equal(recoveryDecision('invalid', now).action, 'review'));
+test('future timestamp requires review', () => assert.equal(recoveryDecision(stamp(-1), now).action, 'review'));

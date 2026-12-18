@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { workflowStatus } from './github-status.mjs';
+const empty=()=>({ok:true,json:async()=>({total_count:0,workflow_runs:[]})});
+test('missing credentials',async()=>assert.equal((await workflowStatus('',()=>assert.fail())).state,'unknown'));
+test('secure headers and all statuses',async()=>{const seen=[];const r=await workflowStatus('synthetic',async(url,opts)=>{seen.push(new URL(url).searchParams.get('status'));assert.equal(opts.redirect,'manual');assert.equal(opts.headers.Authorization,'Bearer synthetic');return empty();});assert.deepEqual(seen,['queued','in_progress','waiting','requested','pending']);assert.equal(r.state,'no_active_run_observed');});
+for(const active of ['queued','in_progress','waiting','requested','pending']) test('active '+active,async()=>assert.equal((await workflowStatus('synthetic',async url=>new URL(url).searchParams.get('status')===active?{ok:true,json:async()=>({total_count:1,workflow_runs:[{}]})}:empty())).state,'active'));
+for(const status of [301,302,401,403,429,500]) test('HTTP '+status,async()=>assert.equal((await workflowStatus('synthetic',async()=>({ok:false,status}))).state,'unknown'));
+test('network failure',async()=>assert.equal((await workflowStatus('synthetic',async()=>{throw Error('network')})).state,'unknown'));
+test('malformed response',async()=>assert.equal((await workflowStatus('synthetic',async()=>({ok:true,json:async()=>({})}))).state,'unknown'));
