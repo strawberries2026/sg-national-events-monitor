@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T22:28:51.736351+00:00",
+  "updated_at": "2026-12-19T01:35:56.526777+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -246,6 +246,17 @@
     {
       "category": "Ministries",
       "agency": "MINDEF",
+      "title": "RSAF Rolls Out First F-35B Fighter Aircraft The Republic of Singapore Air Force (RSAF) rolled out its first F-35B fighter aircraft at Lockheed Martin’s production facility in Fort Worth, Texas, United States, on 19 December 2026 (Singapore Time).",
+      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/19dec26-nr/",
+      "type": "Published announcement",
+      "published_date": "2026-12-19",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MINDEF",
       "title": "Ministry of Defence & Ministry of Home Affairs Joint Press Statement A Singapore Citizen who participated in the Russia-Ukraine war in support of Ukraine in his personal capacity has been sentenced to imprisonment for 3 years and 6 months.",
       "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/17dec26-nr/",
       "type": "Published announcement",
@@ -338,17 +349,6 @@
       "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/30nov26-nr/",
       "type": "Published announcement",
       "published_date": "2026-11-30",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MINDEF",
-      "title": "Women’s Boot Camp 2026 Deepens Appreciation for National Service Over 160 women, aged 13 to 60, participated in the Women’s Boot Camp (WBC) 2026 held at Maju Camp from 27 to 29 November 2026.",
-      "source_url": "https://www.mindef.gov.sg/news-and-events/latest-releases/29nov26-nr/",
-      "type": "Published announcement",
-      "published_date": "2026-11-29",
       "date": null,
       "time_sgt": null,
       "is_new": false
