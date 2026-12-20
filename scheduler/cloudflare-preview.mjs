@@ -10,19 +10,37 @@ const hasToken=token=>typeof token==='string'&&token.trim().length>0;
 
 
 // Staging is time-limited even if its scheduled trigger is accidentally left installed.
-// UTC ISO timestamps must be canonical; an operator must explicitly choose the window.
-export function trialGate(env,now=Date.now()){
+// Accept unambiguous UTC ISO timestamps with seconds or exactly three millisecond digits.
+// Classify validation failures without logging any raw configuration values.
+const timestampIssues=['missing','not_text','whitespace','format','invalid_date'];
+const trialIssues=new Set([
+  ...timestampIssues.flatMap(issue=>['start_'+issue,'end_'+issue]),
+  'end_not_after_start','duration_exceeds_24h'
+]);
+function parseTrialTimestamp(value){
+  if(value===undefined||value===null||value==='')return {issue:'missing'};
+  if(typeof value!=='string')return {issue:'not_text'};
+  if(/[\s\u200B-\u200D\u2060]/u.test(value))return {issue:'whitespace'};
+  if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(value))return {issue:'format'};
+  const canonical=value.length===20?value.slice(0,-1)+'.000Z':value;
+  const time=Date.parse(canonical);
+  if(!Number.isFinite(time)||new Date(time).toISOString()!==canonical)return {issue:'invalid_date'};
+  return {time};
+}
+function invalidTrial(trialIssue,gateStage){
+  return {...review('invalid_trial_window'),trialIssue,gateStage};
+}
+export function trialGate(env,now=Date.now(),stage='worker'){
+  const gateStage=stage==='durable_object'?'durable_object':'worker';
   if(env?.WATCHDOG_PREVIEW_ENABLED!=='true')return disabled();
   if(!Number.isFinite(now)||!Number.isFinite(new Date(now).getTime()))return review('invalid_clock');
-  function parse(value){
-    if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value))return NaN;
-    const n=Date.parse(value);
-    return Number.isFinite(n)&&new Date(n).toISOString()===value?n:NaN;
-  }
-  const start=parse(env.WATCHDOG_TRIAL_START_UTC),end=parse(env.WATCHDOG_TRIAL_END_UTC);
-  if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>86400000)return review('invalid_trial_window');
-  if(now<start)return {action:'wait',reason:'trial_not_started',reserved:false,dispatchPerformed:false};
-  if(now>=end)return {action:'wait',reason:'trial_expired',reserved:false,dispatchPerformed:false};
+  const start=parseTrialTimestamp(env.WATCHDOG_TRIAL_START_UTC),end=parseTrialTimestamp(env.WATCHDOG_TRIAL_END_UTC);
+  if(start.issue)return invalidTrial('start_'+start.issue,gateStage);
+  if(end.issue)return invalidTrial('end_'+end.issue,gateStage);
+  if(end.time<=start.time)return invalidTrial('end_not_after_start',gateStage);
+  if(end.time-start.time>86400000)return invalidTrial('duration_exceeds_24h',gateStage);
+  if(now<start.time)return {action:'wait',reason:'trial_not_started',reserved:false,dispatchPerformed:false};
+  if(now>=end.time)return {action:'wait',reason:'trial_expired',reserved:false,dispatchPerformed:false};
   return null;
 }
 
@@ -45,7 +63,7 @@ export class RecoveryPreview {
   constructor(state,env){this.state=state;this.env=env;}
   async fetch(request){
     if(request.url!==internalURL||request.method!=='POST')return new Response(null,{status:404});
-    const blocked=trialGate(this.env);
+    const blocked=trialGate(this.env,Date.now(),'durable_object');
     if(blocked)return Response.json(blocked);
     return Response.json(await runCloudflarePreview(this.state.storage,this.env.GITHUB_READ_TOKEN));
   }
@@ -61,6 +79,11 @@ export async function runPreviewTick(env){
     if(!response.ok)return review('object_unavailable');
     const result=await response.json();
     if(result?.dispatchPerformed!==false||typeof result.action!=='string'||typeof result.reason!=='string'||typeof result.reserved!=='boolean')return review('invalid_object_response');
+    if(result.reason==='invalid_trial_window'){
+      // Only forward known diagnostic codes; never forward arbitrary object metadata.
+      if(result.action!=='review'||result.reserved!==false)return review('invalid_object_response');
+      if(result.gateStage==='durable_object'&&trialIssues.has(result.trialIssue))return invalidTrial(result.trialIssue,'durable_object');
+    }
     return {action:result.action,reason:result.reason,reserved:result.reserved,dispatchPerformed:false};
   }catch{return review('object_unavailable');}
 }

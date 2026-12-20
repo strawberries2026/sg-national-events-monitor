@@ -55,3 +55,53 @@ test('expired trial does not access token or binding',async()=>{
  const result=await (await obj.fetch(new Request('https://watchdog.internal/preview',{method:'POST'}))).json();
  assert.equal(result.reason,'trial_expired');assert.equal(result.dispatchPerformed,false);
 });
+
+test('incident window accepts exact UTC seconds and millisecond forms',()=>{
+ const now=Date.parse('2026-12-20T00:00:00Z');
+ for(const suffix of ['Z','.000Z']){
+  const env={WATCHDOG_PREVIEW_ENABLED:'true',WATCHDOG_TRIAL_START_UTC:'2026-12-19T04:00:00'+suffix,WATCHDOG_TRIAL_END_UTC:'2026-12-20T04:00:00'+suffix};
+  assert.equal(trialGate(env,now),null);
+  assert.equal(trialGate(env,Date.parse('2026-12-20T04:00:00Z')).reason,'trial_expired');
+ }
+});
+test('invalid trial inputs produce fixed diagnostics without exposing raw values',()=>{
+ const base=window(clock,clock+1000);
+ const cases=[
+  ['START',undefined,'start_missing'],['END','','end_missing'],
+  ['START',123,'start_not_text'],['END',true,'end_not_text'],
+  ['START',base.WATCHDOG_TRIAL_START_UTC+' ','start_whitespace'],
+  ['END','\u200B'+base.WATCHDOG_TRIAL_END_UTC,'end_whitespace'],
+  ['END',base.WATCHDOG_TRIAL_END_UTC+'\n','end_whitespace'],
+  ['START','sensitive-raw-value','start_format'],
+  ['END','2026-12-17T00:00:01+00:00','end_format'],
+  ['START','2026-02-30T00:00:00.000Z','start_invalid_date'],
+  ['END',base.WATCHDOG_TRIAL_START_UTC,'end_not_after_start'],
+  ['END',new Date(clock+86400001).toISOString(),'duration_exceeds_24h']
+ ];
+ for(const [field,value,trialIssue] of cases){
+  const env={...base,['WATCHDOG_TRIAL_'+field+'_UTC']:value};
+  const result=trialGate(env,clock);
+  assert.deepEqual(result,{action:'review',reason:'invalid_trial_window',reserved:false,dispatchPerformed:false,trialIssue,gateStage:'worker'});
+  assert.ok(!JSON.stringify(result).includes('sensitive-raw-value'));
+ }
+});
+test('invalid config does not access credential or binding',async()=>{
+ const env={...trial,WATCHDOG_TRIAL_START_UTC:'bad',get GITHUB_READ_TOKEN(){assert.fail('token accessed');},get RECOVERY_PREVIEW(){assert.fail('binding accessed');}};
+ assert.equal((await runPreviewTick(env)).trialIssue,'start_format');
+});
+test('durable object validation identifies its stage without reading credentials or storage',async()=>{
+ const obj=new RecoveryPreview({get storage(){assert.fail('storage accessed');}},{...trial,WATCHDOG_TRIAL_END_UTC:'bad',get GITHUB_READ_TOKEN(){assert.fail('token accessed');}});
+ const result=await (await obj.fetch(new Request('https://watchdog.internal/preview',{method:'POST'}))).json();
+ assert.deepEqual(result,{action:'review',reason:'invalid_trial_window',reserved:false,dispatchPerformed:false,trialIssue:'end_format',gateStage:'durable_object'});
+});
+test('worker forwards only allowlisted durable object diagnostic metadata',async()=>{
+ for(const diagnostic of ['end_format','sensitive-raw-value']){
+  const env={...trial,GITHUB_READ_TOKEN:'synthetic',RECOVERY_PREVIEW:{idFromName:()=>1,get:()=>({fetch:async()=>fixture({action:'review',reason:'invalid_trial_window',reserved:false,dispatchPerformed:false,trialIssue:diagnostic,gateStage:'durable_object',secret:'never log'})})}};
+  const result=await runPreviewTick(env);
+  assert.equal(result.trialIssue,diagnostic==='end_format'?diagnostic:undefined);
+  assert.equal(result.gateStage,diagnostic==='end_format'?'durable_object':undefined);
+  assert.equal(result.dispatchPerformed,false);
+  assert.ok(!JSON.stringify(result).includes('never log'));
+  assert.ok(!JSON.stringify(result).includes('sensitive-raw-value'));
+ }
+});
