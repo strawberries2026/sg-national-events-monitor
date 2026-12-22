@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T22:56:23.514752+00:00",
+  "updated_at": "2026-12-22T03:48:53.505314+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -114,6 +114,17 @@
     {
       "category": "Ministries",
       "agency": "MOF",
+      "title": "Singapore Public Sector Outcomes Review 2026 Report Topics SPOR",
+      "source_url": "https://www.mof.gov.sg/news-resources/newsroom/singapore-public-sector-outcomes-review-2026-report/",
+      "type": "Published announcement",
+      "published_date": "2026-12-22",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MOF",
       "title": "Appointment of Inspector to Investigate Megaspeed International Pte. Ltd. and 3 Other Companies Topics ACRA Companies Act",
       "source_url": "https://www.mof.gov.sg/news-resources/newsroom/appointment-of-inspector-to-investigate-megaspeed-international-pte--ltd--and-3-other-companies/",
       "type": "Published announcement",
@@ -204,17 +215,6 @@
       "agency": "MOF",
       "title": "ABSD framework helps moderate demand, balance housing priorities Forum Replies",
       "source_url": "https://www.mof.gov.sg/news-resources/newsroom/absd-framework-helps-moderate-demand--balance-housing-priorities/",
-      "type": "Published announcement",
-      "published_date": "2026-11-04",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MOF",
-      "title": "ACRA's Measures Against Overseas Subcontracting to Circumvent Corporate Service Provider Registration under Act Topics ACRA Parliamentary Replies",
-      "source_url": "https://www.mof.gov.sg/news-resources/newsroom/acra-s-measures-against-overseas-subcontracting-to-circumvent-corporate-service-provider-registration-under-act/",
       "type": "Published announcement",
       "published_date": "2026-11-04",
       "date": null,
