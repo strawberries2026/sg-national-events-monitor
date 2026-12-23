@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T02:50:28.087211+00:00",
+  "updated_at": "2026-12-23T09:12:39.367952+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -356,6 +356,17 @@
     {
       "category": "Ministries",
       "agency": "METI",
+      "title": "Consumer Price Developments in November 2026 1. Press releases",
+      "source_url": "https://www.meti.gov.sg/newsroom/consumer-price-developments-in-november-2026/",
+      "type": "Published announcement",
+      "published_date": "2026-12-23",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "METI",
       "title": "Joint Statement on the 2nd meeting of the Board on Trade and Sustainable Development 1. Press releases",
       "source_url": "https://www.meti.gov.sg/newsroom/joint-statement-on-the-2nd-meeting-of-the-board-on-trade-and-sustainable-development/",
       "type": "Published announcement",
@@ -448,17 +459,6 @@
       "source_url": "https://www.meti.gov.sg/newsroom/singapore-strengthens-startup-ecosystem-support-to-power-next-phase-of-innovation/",
       "type": "Published announcement",
       "published_date": "2026-11-30",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "METI",
-      "title": "Speech by Minister-in-charge of Trade Relations Grace Fu at the Singapore-Japan (SJ60) Flagship event 2.",
-      "source_url": "https://www.meti.gov.sg/newsroom/speech-by-minister-in-charge-of-trade-relations-grace-fu-at-the-singapore-japan--sj60--flagship-event/",
-      "type": "Published announcement",
-      "published_date": "2026-11-28",
       "date": null,
       "time_sgt": null,
       "is_new": false
