@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T00:53:29.996013+00:00",
+  "updated_at": "2026-12-25T07:08:00.711049+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -653,6 +653,17 @@
     {
       "category": "Parliament",
       "agency": "Parliament",
+      "title": "Parliament sitting — official homepage announcement",
+      "source_url": "https://www.parliament.gov.sg/",
+      "type": "Confirmed sitting date (homepage)",
+      "published_date": null,
+      "date": "2027-01-12",
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Parliament",
+      "agency": "Parliament",
       "title": "Parliament Order Papers and agendas",
       "source_url": "https://www.parliament.gov.sg/parliamentary-business/order-paper",
       "type": "Official reference",
@@ -692,7 +703,7 @@
   "parliament_health": {
     "order_paper": "loaded",
     "homepage": "loaded",
-    "fresh_confirmed_sittings": 0,
+    "fresh_confirmed_sittings": 1,
     "carried_forward_sittings": 0
   },
   "note": "Published announcements only; no future event date inferred."
