@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T14:41:44.364173+00:00",
+  "updated_at": "2026-12-25T20:15:37.814342+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -659,8 +659,7 @@
       "published_date": null,
       "date": "2027-01-12",
       "time_sgt": null,
-      "is_new": false,
-      "carried_forward": true
+      "is_new": false
     },
     {
       "category": "Parliament",
@@ -704,8 +703,8 @@
   "parliament_health": {
     "order_paper": "loaded",
     "homepage": "loaded",
-    "fresh_confirmed_sittings": 0,
-    "carried_forward_sittings": 1
+    "fresh_confirmed_sittings": 1,
+    "carried_forward_sittings": 0
   },
   "note": "Published announcements only; no future event date inferred."
 }
