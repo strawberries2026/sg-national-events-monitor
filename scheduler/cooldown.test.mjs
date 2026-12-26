@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { cooldownDecision } from './cooldown.mjs';
+const now=Date.parse('2026-12-16T12:00:00Z');
+const ago=m=>new Date(now-m*60000).toISOString();
+test('first attempt allowed',()=>assert.equal(cooldownDecision(null,now).allowed,true));
+test('recent attempt blocked',()=>assert.equal(cooldownDecision(ago(15),now).allowed,false));
+test('boundary allowed',()=>assert.equal(cooldownDecision(ago(30),now).allowed,true));
+test('expired cooldown allowed',()=>assert.equal(cooldownDecision(ago(60),now).allowed,true));
+test('invalid history blocked',()=>assert.equal(cooldownDecision('bad',now).allowed,false));
+test('missing history blocked',()=>assert.equal(cooldownDecision(undefined,now).allowed,false));
+test('future history blocked',()=>assert.equal(cooldownDecision(ago(-1),now).allowed,false));
+test('invalid clock blocked',()=>assert.equal(cooldownDecision(null,NaN).allowed,false));
