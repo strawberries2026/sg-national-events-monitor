@@ -107,7 +107,52 @@ jobs:
               }catch{resolve(0)}
             });
             await page.waitForFunction(async()=>{const list=await indexedDB.databases();return list.some(d=>d.name==='sg-events-report-backup-v1')},null,{timeout:10000});
-            assertCache.equal(await page.evaluate(backupCount),5);
+            // Allow the browser to finish its own startup/transactions. Never create data in the test.
+            // On failure inspect page and worker storage separately; do not silently treat read errors as an empty store.
+            const inspectStorage=async()=>{
+              const out={url:globalThis.location.href,online:globalThis.navigator.onLine,databases:[],reportKeys:[],backupKeys:[],backupError:null};
+              try{
+                out.databases=await indexedDB.databases();
+                if(out.databases.some(d=>d.name==='sg-events-report-backup-v1')){
+                  out.backupKeys=await new Promise((resolve,reject)=>{
+                    const req=indexedDB.open('sg-events-report-backup-v1',1);
+                    req.onerror=()=>reject(req.error?.name||'DB open failed');
+                    req.onblocked=()=>reject('DB open blocked');
+                    req.onupgradeneeded=()=>req.transaction.abort();
+                    req.onsuccess=()=>{
+                      const db=req.result;
+                      if(!db.objectStoreNames.contains('reports')){db.close();reject('Store missing');return}
+                      const tx=db.transaction('reports','readonly');
+                      const get=tx.objectStore('reports').getAllKeys();
+                      get.onsuccess=()=>resolve(get.result);
+                      get.onerror=()=>reject(get.error?.name||'Read failed');
+                      tx.oncomplete=tx.onabort=()=>db.close();
+                    };
+                  });
+                }
+              }catch(e){out.backupError=String(e)}
+              try{
+                const keys=await caches.keys();
+                if(keys.includes('sg-events-last-known-reports-v1')){
+                  out.reportKeys=(await (await caches.open('sg-events-last-known-reports-v1')).keys()).map(r=>new URL(r.url).pathname);
+                }
+              }catch(e){out.cacheError=String(e)}
+              return out;
+            };
+            let beforeCount=0;
+            for(let i=0;i<10;i++){
+              beforeCount=await page.evaluate(backupCount);
+              if(beforeCount===5)break;
+              await new Promise(resolve=>setTimeout(resolve,500));
+            }
+            if(beforeCount!==5){
+              console.error('Initial backup diagnostic (page)',await page.evaluate(inspectStorage));
+              console.error('Initial report status',await page.locator('#report-cache-summary').innerText(),await page.locator('#report-cache-details').innerText());
+              for(const worker of page.context().serviceWorkers()){
+                console.error('Initial backup diagnostic (worker)',await worker.evaluate(inspectStorage).catch(String));
+              }
+            }
+            assertCache.equal(beforeCount,5,'Five validated backup rows must exist before going offline');
             console.log('Five independently retained report snapshots verified before offline transition');
             const waitReports=async(expected,ms=30000)=>{
               try{await page.waitForFunction(x=>document.querySelector('#report-cache-summary')?.textContent.includes(x),expected,{timeout:ms});}
