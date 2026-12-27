@@ -1,0 +1,21 @@
+name: Refresh health watchdog synthetic validation
+on:
+  pull_request:
+    paths:
+      - 'experiments/refresh-health-watchdog/**'
+      - '.github/workflows/refresh-health-watchdog-test.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate synthetic-only watchdog without dependencies
+        run: |
+          node --check experiments/refresh-health-watchdog/worker.mjs
+          node --test experiments/refresh-health-watchdog/worker.test.mjs
