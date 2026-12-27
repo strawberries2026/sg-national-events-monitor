@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),fs=require(
 const root=path.resolve(__dirname,'..'),raw=p=>fs.readFileSync(path.join(root,p)),sw=raw('sw.js').toString(),policy=raw('report-policy-5t1.js').toString();
 const table=JSON.parse(sw.match(/const STATIC=(\{[^\n]+\});/)[1]);
 const scope='https://rehearsal.invalid/sg-national-events-monitor/';
-const shell='sg-events-shell-v13-5y1',old='sg-events-shell-v12-5w2',data='sg-events-last-known-reports-v1';
+const shell='sg-events-shell-v14-6a1',old='sg-events-shell-v13-5y1',data='sg-events-last-known-reports-v1';
 const aliases={'index.html':'','pwa-check.html':'pwa-check','public-holidays-5r1/index.html':'public-holidays-5r1/'};
 const reverse=Object.fromEntries(Object.entries(aliases).map(([p,a])=>[a,p]));
 function harness(opt={}){
