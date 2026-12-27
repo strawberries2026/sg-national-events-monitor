@@ -21,8 +21,9 @@ jobs:
       - name: Build self-contained static preview
         run: |
           mkdir -p preview/data
-          cp presentation.html index.html preview/
-          cp data/verified-events.json preview/data/
+          cp presentation.html index.html manifest.webmanifest sw.js pwa-check.html report-client-5t1.js report-policy-5t1.js preview/
+          cp -r icons public-holidays-5r1 preview/
+          cp data/*.json preview/data/
           cat > preview/README.txt <<'EOF'
           SG National Events presentation preview.
           This is a draft PR preview, not a deployed website.

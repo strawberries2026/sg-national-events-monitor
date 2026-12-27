@@ -35,7 +35,8 @@ jobs:
       - name: Package isolated Android preview (no production deployment)
         run: |
           mkdir -p /tmp/pm-australia-preview
-          cp index.html manifest.webmanifest sw.js /tmp/pm-australia-preview/
+          cp index.html manifest.webmanifest sw.js pwa-check.html report-client-5t1.js report-policy-5t1.js /tmp/pm-australia-preview/
+          cp -r public-holidays-5r1 /tmp/pm-australia-preview/
           cp -r data /tmp/pm-australia-preview/
           if [ -d icons ]; then cp -r icons /tmp/pm-australia-preview/; fi
           cd /tmp/pm-australia-preview

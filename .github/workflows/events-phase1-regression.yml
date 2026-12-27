@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'index.html'
+      - 'sw.js'
+      - 'report-*-5t1.js'
+      - 'public-holidays-5r1/**'
+      - 'tests/verify-report-cache.cjs'
       - '.github/workflows/events-phase1-regression.yml'
   workflow_dispatch:
 jobs:
@@ -41,6 +45,7 @@ jobs:
           print('Preview markup checks passed')
           PY
           node --check /tmp/events-inline.js
+          node --test tests/verify-report-cache.cjs
   mobile-browser-smoke:
     runs-on: ubuntu-latest
     steps:
@@ -54,17 +59,22 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Test mobile dashboard and filters
         run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/events-http.log 2>&1 &
+          mkdir -p /tmp/events-http-root
+          ln -s "$GITHUB_WORKSPACE" /tmp/events-http-root/sg-national-events-monitor
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory /tmp/events-http-root >/tmp/events-http.log 2>&1 &
           node <<'JS'
           const {chromium,devices}=require('playwright');
           (async()=>{
-            const browser=await chromium.launch({headless:true});
+            const browser=await chromium.launch({headless:true,args:['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--disable-background-networking']});
+            const base='http://127.0.0.1:8765/sg-national-events-monitor/';
+            const localOnly=route=>route.request().url().startsWith(base)?route.continue():route.abort();
             const page=await browser.newPage({...devices['Pixel 7']});
+            await page.context().route('**/*',localOnly);
             const errors=[];
             page.on('pageerror',e=>errors.push(e.message));
-            await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+            await page.goto(base,{waitUntil:'domcontentloaded'});
             await page.locator('#event-pulse').waitFor({state:'attached'});
-            await page.waitForFunction(()=>!document.querySelector('#event-pulse').textContent.includes('Checking verified events'),{timeout:20000});
+            await page.waitForFunction(()=>!document.querySelector('#event-pulse').textContent.includes('Checking verified events'),null,{timeout:20000});
             await page.locator('#event-window').selectOption('7',{force:true});
             await page.locator('#event-type').selectOption('National event',{force:true});
             await page.locator('#event-summary').waitFor({state:'attached'});
@@ -72,19 +82,40 @@ jobs:
             const text=await page.locator('#event-pulse').innerText();
             if(!text.includes('Published announcements'))throw Error('Missing monitoring summary');
             if(errors.length)throw Error('Browser errors: '+errors.join(' | '));
+            // Verify the real service worker with the production subpath and local reports only.
+            await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:30000});
+            await page.waitForFunction(async()=>{const c=await caches.open('sg-events-last-known-reports-v1');return (await c.keys()).length===5},null,{timeout:30000});
+            const assertCache=require('node:assert/strict');
+            assertCache.equal(await page.evaluate(async()=> (await (await caches.open('sg-events-shell-v11-5v1')).keys()).length),12);
+            await page.waitForFunction(()=>document.querySelector('#report-cache-summary').textContent.includes('5 retrieved'),null,{timeout:30000});
+            const pinnedTimestamp=await page.locator('#header-updated').innerText();
+            await page.context().setOffline(true);
+            await page.reload({waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>document.querySelector('#report-cache-summary').textContent.includes('5 last-known'),null,{timeout:20000});
+            assertCache.equal(await page.locator('#header-updated').innerText(),pinnedTimestamp);
+            await page.goto(base+'public-holidays-5r1/',{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>document.body.innerText.includes('38 cross-checked records'),null,{timeout:20000});
+            await page.goto(base,{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>document.querySelector('#report-cache-summary').textContent.includes('5 last-known'),null,{timeout:20000});
+            await page.context().setOffline(false);
+            await page.waitForFunction(()=>document.querySelector('#report-cache-summary').textContent.includes('5 retrieved'),null,{timeout:30000});
+            assertCache.equal(await page.locator('#header-updated').innerText(),pinnedTimestamp);
+            assertCache.deepEqual(errors,[]);
+            console.log('Controlled offline shell, five retained reports, holidays and reconnect passed');
             // Freeze the clock and intercept only the verified-event feed for a repeatable archive test.
             const archivePage=await browser.newPage({...devices['Pixel 7'],serviceWorkers:'block'});
+            await archivePage.context().route('**/*',localOnly);
             const archiveErrors=[];
             archivePage.on('pageerror',e=>archiveErrors.push(e.message));
             await archivePage.clock.setFixedTime(new Date('2026-12-17T12:00:00+08:00'));
-            const fixture=(title,start,end,lifecycle_status)=>({title,start,end,lifecycle_status,type:'VIP visit',verification_status:'verified',source:'https://example.com/official',venue:'Test fixture'});
+            const fixture=(title,start,end,lifecycle_status)=>({title,start,end,lifecycle_status,type:'VIP visit',agency:'PMO',verification_status:'verified',source:'https://example.com/official',venue:'Test fixture'});
             await archivePage.route('**/data/verified-events.json*',route=>route.fulfill({json:{updated_at:'2026-12-17T00:00:00Z',events:[
               fixture('PM Lawrence Wong — Archive test completed visit','2026-12-14','2026-12-16','completed'),
               fixture('PM Lawrence Wong — Archive test older visit','2026-12-01','2026-12-02','completed'),
               fixture('PM Lawrence Wong — Archive test current visit','2026-12-16','2026-12-17','ongoing'),
               fixture('PM Lawrence Wong — Archive test future visit','2026-12-20','2026-12-21','upcoming')
             ]}}));
-            await archivePage.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+            await archivePage.goto(base,{waitUntil:'domcontentloaded'});
             await archivePage.waitForFunction(()=>document.querySelector('#leadership-trips-list').textContent.includes('Archive test current visit'),null,{timeout:20000});
             const assert=require('node:assert/strict');
             const active=archivePage.locator('#leadership-trips-list');

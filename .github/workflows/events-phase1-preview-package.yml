@@ -23,7 +23,8 @@ jobs:
       - name: Assemble preview ZIP
         run: |
           mkdir -p /tmp/events-preview
-          cp index.html manifest.webmanifest sw.js /tmp/events-preview/
+          cp index.html manifest.webmanifest sw.js pwa-check.html report-client-5t1.js report-policy-5t1.js /tmp/events-preview/
+          cp -r public-holidays-5r1 /tmp/events-preview/
           cp -r data /tmp/events-preview/
           if [ -d icons ]; then cp -r icons /tmp/events-preview/; fi
           cd /tmp/events-preview

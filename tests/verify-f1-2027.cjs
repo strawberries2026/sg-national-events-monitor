@@ -17,7 +17,10 @@ assert.match(event.source, /^https:\/\/www\.formula1\.com\/en\/racing\/2027\/sin
 assert.ok(html.includes('<option value="Major public event">'), 'Event filter must support F1 category');
 assert.ok(html.includes('event.pattern.test(e.title||\'\')'), 'National event list must match verified event titles');
 assert.ok(html.includes('renderNationalEvents();'), 'National events rendering must be invoked');
-assert.ok(html.includes("fetch('data/verified-events.json?ts='"), 'Verified event feed must be fetched');
+// The feed must enter the validated report client; a literal direct fetch bypasses offline safeguards.
+assert.ok(html.includes("SGReports.watch('data/verified-events.json',"), 'Verified-event feed is registered with the report client');
+const client=fs.readFileSync(path.join(root,'report-client-5t1.js'),'utf8');
+assert.ok(client.includes("fetch(url,{cache:'no-store',redirect:'error',credentials:'omit',signal})"), 'Report client performs a bounded same-origin retrieval');
 
 const airshows = data.events.filter(e => /Singapore Airshow/i.test(e.title));
 assert.equal(airshows.length, 1, 'Expected exactly one Singapore Airshow record');
