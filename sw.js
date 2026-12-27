@@ -1,7 +1,7 @@
 'use strict';
 importScripts('./report-policy-5t1.js');
 const P=SGReportPolicy, SCOPE=self.registration.scope;
-const SHELL='sg-events-shell-v11-5v1', DATA='sg-events-last-known-reports-v1';
+const SHELL='sg-events-shell-v12-5w2', DATA='sg-events-last-known-reports-v1';
 const STATIC={"index.html":{"type":"text/html","size":135890,"sha256":"c5bcd42918104bd1964a303ce77298353b3d474a068b05130e3c2cf127c98b92"},"manifest.webmanifest":{"type":"application/manifest+json|application/json|application/octet-stream","size":925,"sha256":"d9af143690326de9cd6e06c5cbce44233039dee7e0709af1e3ebd58fe40b373d"},"pwa-check.html":{"type":"text/html","size":5207,"sha256":"f4c1881735c28b7ebecf738ed16c43eaf70b8a29e52b161f67398f71f0c6a87d"},"icons/app-icon.svg":{"type":"image/svg+xml","size":860,"sha256":"6592d65216bc263e2867190749b3237bd9d850249a26d7704dc7fb9d4ad988f6"},"icons/sg-national-events-icon-192.png":{"type":"image/png","size":61786,"sha256":"f87557868a5adf790c14489f3284f5d4a0a11b66cb210a61f9f01b909c4249db"},"icons/sg-national-events-icon-512.png":{"type":"image/png","size":313359,"sha256":"6fc5000626b8c380169dcb40d762e62824993638982124fe47c2d82c9d8ea7ec"},"report-policy-5t1.js":{"type":"javascript","size":6158,"sha256":"a03d6a2aaf08d60b39802fb0eea20d593f27e5aa2f5a7f596528bd0209de4dce"},"report-client-5t1.js":{"type":"javascript","size":4558,"sha256":"96035fa602620a02774620a40ebba6b50237568f0d1242f2883d1dd30fb0d06e"},"public-holidays-5r1/index.html":{"type":"text/html","size":4337,"sha256":"bc8774192bf5186ff9bce534e1d7c40a0a425f590f094835594d5c3986d4fa2e"},"public-holidays-5r1/reference.css":{"type":"text/css","size":8960,"sha256":"769efe05f419be268b1f350611d56350d083e6c33af5fc102e711d63930333a4"},"public-holidays-5r1/reference.js":{"type":"javascript","size":9025,"sha256":"55e2f230733f768509d1099caec543e695fae2ec27ec812c48c4d13fb32640f7"},"public-holidays-5r1/snapshot.json":{"type":"application/json","size":2774,"sha256":"8abb0edd9171772d6b92de5e7b69419b00300015c33746d7850e58ba6e6f7148"}};
 const urls=new Map(Object.entries(STATIC).map(([p,v])=>[new URL(p,SCOPE).href,v]));
 const reports=new Map(Object.keys(P.reports).map(p=>[new URL(p,SCOPE).href,p]));
@@ -30,7 +30,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  // Only obsolete shell namespaces belonging to this app; never delete last-known reports.
- const obsolete=new Set(['sg-events-shell-v8','sg-events-shell-v9-holidays-5r1']);
+ const obsolete=new Set(['sg-events-shell-v8','sg-events-shell-v9-holidays-5r1','sg-events-shell-v11-5v1']);
  for(const k of await caches.keys())if(obsolete.has(k))await caches.delete(k);
  await self.clients.claim();
 })()));
@@ -40,27 +40,95 @@ async function shell(url){
  if(!offline())try{const r=await P.bounded(s=>verifiedAsset(url,s));try{await c.put(url,r.clone())}catch{}return r}catch{}
  return new Response('App file unavailable. Reopen online to restore offline support.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8'}});
 }
-async function getStored(url,path){
+// Independent, bounded IndexedDB fallback: one validated public report per allowlisted path.
+const BACKUP_DB='sg-events-report-backup-v1', BACKUP_STORE='reports', BACKUP_DEADLINE=350;
+function backupValue(path,record){
+ try{
+  if(!record||typeof record.raw!=='string'||record.raw.length>P.MAX||new TextEncoder().encode(record.raw).byteLength>P.MAX)return null;
+  return P.validate(path,record.raw,Infinity);
+ }catch{return null}
+}
+function backupAccess(path,next){
+ if(!Object.hasOwn(P.reports,path)||typeof indexedDB==='undefined')return Promise.resolve(null);
+ return new Promise(resolve=>{
+  let done=false,db,tx,opening,value=null,timer;
+  const finish=(result,abort=false)=>{
+   if(done)return;done=true;clearTimeout(timer);
+   if(abort){try{tx?.abort()}catch{}try{opening?.transaction?.abort()}catch{}}
+   try{db?.close()}catch{}
+   resolve(result);
+  };
+  timer=setTimeout(()=>finish(null,true),BACKUP_DEADLINE);
+  try{
+   opening=indexedDB.open(BACKUP_DB,1);
+   opening.onblocked=()=>finish(null,true);
+   opening.onerror=()=>finish(null,true);
+   opening.onupgradeneeded=()=>{
+    if(done){try{opening.transaction.abort()}catch{}return}
+    const opened=opening.result;
+    if(!opened.objectStoreNames.contains(BACKUP_STORE))opened.createObjectStore(BACKUP_STORE);
+   };
+   opening.onsuccess=()=>{
+    db=opening.result;
+    if(done){db.close();return}
+    try{
+     tx=db.transaction(BACKUP_STORE,next?'readwrite':'readonly');
+     tx.oncomplete=()=>finish(value);
+     tx.onabort=tx.onerror=()=>finish(null,true);
+     const store=tx.objectStore(BACKUP_STORE),read=store.get(path);
+     read.onerror=()=>finish(null,true);
+     read.onsuccess=()=>{
+      if(done)return;
+      const old=backupValue(path,read.result);
+      if(!next){value=old;return}
+      // The compare and put share one read/write transaction, even across worker instances.
+      const relation=P.compare(next,old);
+      if(relation==='older'||relation==='conflict'){value={saved:false,blocked:old};return}
+      try{
+       const write=store.put({raw:next.raw},path);
+       write.onerror=()=>finish(null,true);
+       value={saved:true};
+      }catch{finish(null,true)}
+     };
+    }catch{finish(null,true)}
+   };
+  }catch{finish(null,true)}
+ });
+}
+async function getPrimary(url,path){
  try{const c=await caches.open(DATA);return {c,old:await P.cached(path,await c.match(url))}}catch{return {c:null,old:null}}
 }
+const newest=(primary,backup)=>!primary?backup:backup&&backup.time>primary.time?backup:primary;
+async function getStored(url,path){
+ const [primary,backup]=await Promise.all([getPrimary(url,path),backupAccess(path)]);
+ return {c:primary.c,old:newest(primary.old,backup)};
+}
 const usable=old=>old&&old.time<=Date.now();
+const retained=old=>usable(old)?json(old.raw,'last-known'):missing();
 async function readReport(url,path){
- if(offline()){const {old}=await getStored(url,path);return usable(old)?json(old.raw,'last-known'):missing()}
+ if(offline()){const {old}=await getStored(url,path);return retained(old)}
  if(inflight.has(url)){const shared=await inflight.get(url);return shared.clone()}
  const task=(async()=>{
-  const {c,old}=await getStored(url,path);
+  const {old}=await getStored(url,path);
   try{
    const attempt=url+'?ts='+Date.now();
    const next=await P.bounded(async signal=>P.read(path,await request(attempt,signal),attempt));
-   // Re-read immediately before commit; no late response or older snapshot may replace good data.
-   const latest=(await getStored(url,path)).old;
-   const previous=latest||old, relation=P.compare(next,previous);
-   if(relation==='older'||relation==='conflict')return usable(previous)?json(previous.raw,'last-known'):missing();
-   if(!c)return json(next.raw,'network-not-saved');
-   try{await c.put(url,json(next.raw,'stored'));return json(next.raw,'network')}catch{return json(next.raw,'network-not-saved')}
+   // Re-read current durable state before accepting a report; never replace newer or conflicting data.
+   const latest=await getStored(url,path),previous=newest(latest.old,old),relation=P.compare(next,previous);
+   if(relation==='older'||relation==='conflict')return retained(previous);
+   const backup=await backupAccess(path,next);
+   if(backup?.blocked)return retained(newest(latest.old,backup.blocked));
+   // A separate cache write may fail (eviction/quota); the committed backup is still usable.
+   let primarySaved=false;
+   try{
+    const current=await getPrimary(url,path),r=P.compare(next,current.old);
+    if(r==='older'||r==='conflict')return retained(current.old);
+    if(current.c){await current.c.put(url,json(next.raw,'stored'));primarySaved=true}
+   }catch{}
+   return json(next.raw,primarySaved||backup?.saved?'network':'network-not-saved');
   }catch{
-   const current=(await getStored(url,path)).old||old;
-   return usable(current)?json(current.raw,'last-known'):missing();
+   const current=newest((await getStored(url,path)).old,old);
+   return retained(current);
   }
  })();
  inflight.set(url,task);

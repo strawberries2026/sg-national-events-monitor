@@ -87,10 +87,28 @@ jobs:
             await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:30000});
             await page.waitForFunction(async()=>{const c=await caches.open('sg-events-last-known-reports-v1');return (await c.keys()).length===5},null,{timeout:30000});
             const assertCache=require('node:assert/strict');
-            assertCache.equal(await page.evaluate(async()=> (await (await caches.open('sg-events-shell-v11-5v1')).keys()).length),12);
+            assertCache.equal(await page.evaluate(async()=> (await (await caches.open('sg-events-shell-v12-5w2')).keys()).length),12);
             await page.waitForFunction(()=>document.querySelector('#report-cache-summary').textContent.includes('5 retrieved'),null,{timeout:30000});
             const snapshotText=async()=> (await page.locator('#header-updated').innerText()).split('Last announcement snapshot:').pop().trim();
             const pinnedTimestamp=await snapshotText();
+            // Read only the independent backup, without creating or seeding its database from tests.
+            const backupCount=()=>new Promise(async resolve=>{
+              try{
+                if(!(await indexedDB.databases()).some(d=>d.name==='sg-events-report-backup-v1'))return resolve(0);
+                const r=indexedDB.open('sg-events-report-backup-v1',1);
+                r.onerror=r.onblocked=()=>resolve(0);
+                r.onsuccess=()=>{
+                  const db=r.result;
+                  if(!db.objectStoreNames.contains('reports')){db.close();return resolve(0)}
+                  const tx=db.transaction('reports','readonly'),count=tx.objectStore('reports').count();
+                  count.onsuccess=()=>resolve(count.result);count.onerror=()=>resolve(0);
+                  tx.oncomplete=tx.onabort=()=>db.close();
+                };
+              }catch{resolve(0)}
+            });
+            await page.waitForFunction(async()=>{const list=await indexedDB.databases();return list.some(d=>d.name==='sg-events-report-backup-v1')},null,{timeout:10000});
+            assertCache.equal(await page.evaluate(backupCount),5);
+            console.log('Five independently retained report snapshots verified before offline transition');
             const waitReports=async(expected,ms=30000)=>{
               try{await page.waitForFunction(x=>document.querySelector('#report-cache-summary')?.textContent.includes(x),expected,{timeout:ms});}
               catch(e){
@@ -103,12 +121,20 @@ jobs:
             await page.reload({waitUntil:'domcontentloaded'});
             await waitReports('5 last-known',20000);
             assertCache.equal(await snapshotText(),pinnedTimestamp);
+            // Controlled CacheStorage eviction in this isolated profile only. Do not seed the backup.
+            await page.evaluate(async()=>{const c=await caches.open('sg-events-last-known-reports-v1');for(const r of await c.keys())await c.delete(r)});
+            assertCache.equal(await page.evaluate(backupCount),5);
+            await page.reload({waitUntil:'domcontentloaded'});
+            await waitReports('5 last-known',20000);
+            assertCache.equal(await snapshotText(),pinnedTimestamp);
+            console.log('Loss of report CacheStorage recovered from independent validated backup');
             await page.goto(base+'public-holidays-5r1/',{waitUntil:'domcontentloaded'});
             await page.waitForFunction(()=>document.body.innerText.includes('38 cross-checked records'),null,{timeout:20000});
             await page.goto(base,{waitUntil:'domcontentloaded'});
             await waitReports('5 last-known',20000);
             await page.context().setOffline(false);
             await waitReports('5 retrieved');
+            await page.waitForFunction(async()=> (await (await caches.open('sg-events-last-known-reports-v1')).keys()).length===5,null,{timeout:20000});
             assertCache.equal(await snapshotText(),pinnedTimestamp);
             assertCache.deepEqual(errors,[]);
             console.log('Controlled offline shell, five retained reports, holidays and reconnect passed');
