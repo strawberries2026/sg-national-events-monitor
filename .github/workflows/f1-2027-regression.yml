@@ -25,8 +25,9 @@ jobs:
       - name: Assemble isolated preview
         run: |
           mkdir -p preview/data preview/icons
-          cp index.html manifest.webmanifest preview/
-          cp data/events.json data/verified-events.json preview/data/
+          cp index.html manifest.webmanifest pwa-check.html report-client-5t1.js report-policy-5t1.js preview/
+          cp -r public-holidays-5r1 preview/
+          cp data/*.json preview/data/
           cp -r icons/. preview/icons/
           if test -f service-worker.js; then cp service-worker.js preview/; fi
           if test -f sw.js; then cp sw.js preview/; fi

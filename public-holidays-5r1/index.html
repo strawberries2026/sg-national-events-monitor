@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'none'; worker-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#153b51">
+<title>Public Holidays Reference | SG National Events</title>
+<link rel="stylesheet" href="./reference.css">
+</head>
+<body><main id="holidaySnapshot">
+<div class="back-row"><a class="back-link" href="../index.html">← Event dashboard</a></div>
+<header><small>SG NATIONAL EVENTS · PUBLIC HOLIDAYS</small><h1>Public Holidays Reference</h1><p class="checkpoint">MOM · Singapore Public Holidays (consolidated)</p><p class="release">Reference revision 5R.1 candidate · snapshot 27 Dec 2026</p></header>
+<div class="banner">FROZEN OPEN-DATA REFERENCE <span>Cross-checked holiday dates, separate from the event schedule. Not a live feed.</span></div>
+<p class="status" role="status" id="snapshot-state" aria-live="polite">Checking the included snapshot…</p>
+<section id="holiday-content" hidden>
+<section class="next-holiday" aria-labelledby="next-heading">
+<div><h2 id="next-heading">Next public holiday</h2><p id="next-name" class="next-name">—</p><p id="next-date">—</p></div><span id="next-in" class="next-in">—</span>
+</section>
+<p id="date-context" class="date-context"></p>
+<div id="coverage-warning" role="status" class="warning" hidden></div>
+<div class="holiday-stats" aria-label="Reference summary">
+<div class="metric"><span class="muted">Cross-checked records</span><b>38</b></div><div class="metric"><span class="muted">Today / upcoming</span><b id="upcoming-count">—</b></div><div class="metric"><span class="muted">Past dates</span><b id="past-count">—</b></div>
+</div>
+<section class="reference-panel" aria-labelledby="calendar-heading">
+<h2 id="calendar-heading">Holiday calendar</h2>
+<div class="filter-tabs" role="group" aria-label="Holiday date filters"><button type="button" data-mode="upcoming" aria-pressed="true">Upcoming</button><button type="button" data-mode="past" aria-pressed="false">Past</button><button type="button" data-mode="all" aria-pressed="false">All</button></div>
+<div class="filters"><label for="holiday-year">Year</label><select id="holiday-year"><option value="all">All years</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option></select><button type="button" id="reset-filters">Reset filters</button></div>
+<p class="muted" id="holiday-count" role="status" aria-live="polite"></p><div id="holiday-list" class="holiday-list"></div>
+</section>
+</section>
+<section class="reference-panel provenance" aria-labelledby="provenance-heading">
+<h2 id="provenance-heading">Source and freshness</h2>
+<dl><div><dt>Dataset last updated</dt><dd>3 Jul 2026</dd></div><div><dt>Snapshot retrieved</dt><dd>27 Dec 2026, 05:37 SGT</dd></div><div><dt>Displayed coverage</dt><dd>2025–2027 only</dd></div><div><dt>Live refresh</dt><dd>Disabled</dd></div></dl>
+<p>Contains information from Ministry of Manpower, Singapore Public Holidays (consolidated), accessed 27 December 2026 from data.gov.sg, under the Singapore Open Data Licence v1.0.</p>
+<div class="source-links"><a href="https://data.gov.sg/datasets/d_8ef23381f9417e4d4254ee8b4dcdb176/view" target="_blank" rel="noopener noreferrer">Dataset (opens online)</a><a href="https://data.gov.sg/open-data-licence" target="_blank" rel="noopener noreferrer">Open Data Licence (opens online)</a></div>
+<p class="muted">104 records were received during the one-time pilot. Only the 38 individually cross-checked against MOM's calendar are included here. The other 66 are excluded. Observed holidays are shown as recorded; individual employment entitlements may differ.</p>
+<p class="muted">Annual catalogue updates are not fetched by this panel. Internet connectivity does not mean that the snapshot is current. This reference makes no monitoring requests and generates no alerts.</p>
+</section>
+<footer>Independent supplementary reference · Not an official government service<br>Developed by Desmond Song</footer>
+</main><script src="./reference.js" defer></script></body></html>
