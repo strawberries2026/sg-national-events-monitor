@@ -67,9 +67,10 @@ jobs:
           (async()=>{
             const browser=await chromium.launch({headless:true,args:['--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1','--disable-background-networking']});
             const base='http://127.0.0.1:8765/sg-national-events-monitor/';
-            const localOnly=route=>route.request().url().startsWith(base)?route.continue():route.abort();
+            const externalOnly=url=>!url.href.startsWith(base);
+            const blockExternal=route=>route.abort();
             const page=await browser.newPage({...devices['Pixel 7']});
-            await page.context().route('**/*',localOnly);
+            await page.context().route(externalOnly,blockExternal);
             const errors=[];
             page.on('pageerror',e=>errors.push(e.message));
             await page.goto(base,{waitUntil:'domcontentloaded'});
@@ -88,23 +89,32 @@ jobs:
             const assertCache=require('node:assert/strict');
             assertCache.equal(await page.evaluate(async()=> (await (await caches.open('sg-events-shell-v11-5v1')).keys()).length),12);
             await page.waitForFunction(()=>document.querySelector('#report-cache-summary').textContent.includes('5 retrieved'),null,{timeout:30000});
-            const pinnedTimestamp=await page.locator('#header-updated').innerText();
+            const snapshotText=async()=> (await page.locator('#header-updated').innerText()).split('Last announcement snapshot:').pop().trim();
+            const pinnedTimestamp=await snapshotText();
+            const waitReports=async(expected,ms=30000)=>{
+              try{await page.waitForFunction(x=>document.querySelector('#report-cache-summary')?.textContent.includes(x),expected,{timeout:ms});}
+              catch(e){
+                console.error('Report wait failed',expected,await page.evaluate(async()=>({online:navigator.onLine,controller:navigator.serviceWorker.controller?.scriptURL,summary:document.querySelector('#report-cache-summary')?.textContent,details:document.querySelector('#report-cache-details')?.innerText,keys:await caches.keys(),reports:(await (await caches.open('sg-events-last-known-reports-v1')).keys()).map(r=>new URL(r.url).pathname)})).catch(String),'page errors',errors);
+                throw e;
+              }
+            };
             await page.context().setOffline(true);
+            await page.waitForFunction(()=>navigator.onLine===false,null,{timeout:10000});
             await page.reload({waitUntil:'domcontentloaded'});
-            await page.waitForFunction(()=>document.querySelector('#report-cache-summary').textContent.includes('5 last-known'),null,{timeout:20000});
-            assertCache.equal(await page.locator('#header-updated').innerText(),pinnedTimestamp);
+            await waitReports('5 last-known',20000);
+            assertCache.equal(await snapshotText(),pinnedTimestamp);
             await page.goto(base+'public-holidays-5r1/',{waitUntil:'domcontentloaded'});
             await page.waitForFunction(()=>document.body.innerText.includes('38 cross-checked records'),null,{timeout:20000});
             await page.goto(base,{waitUntil:'domcontentloaded'});
-            await page.waitForFunction(()=>document.querySelector('#report-cache-summary').textContent.includes('5 last-known'),null,{timeout:20000});
+            await waitReports('5 last-known',20000);
             await page.context().setOffline(false);
-            await page.waitForFunction(()=>document.querySelector('#report-cache-summary').textContent.includes('5 retrieved'),null,{timeout:30000});
-            assertCache.equal(await page.locator('#header-updated').innerText(),pinnedTimestamp);
+            await waitReports('5 retrieved');
+            assertCache.equal(await snapshotText(),pinnedTimestamp);
             assertCache.deepEqual(errors,[]);
             console.log('Controlled offline shell, five retained reports, holidays and reconnect passed');
             // Freeze the clock and intercept only the verified-event feed for a repeatable archive test.
             const archivePage=await browser.newPage({...devices['Pixel 7'],serviceWorkers:'block'});
-            await archivePage.context().route('**/*',localOnly);
+            await archivePage.context().route(externalOnly,blockExternal);
             const archiveErrors=[];
             archivePage.on('pageerror',e=>archiveErrors.push(e.message));
             await archivePage.clock.setFixedTime(new Date('2026-12-17T12:00:00+08:00'));
