@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T20:44:12.785501+00:00",
+  "updated_at": "2026-12-28T23:33:48+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -658,9 +658,10 @@
       "type": "Confirmed sitting date (homepage)",
       "published_date": null,
       "date": "2027-01-12",
-      "time_sgt": null,
+      "time_sgt": "12:00",
       "is_new": false,
-      "carried_forward": true
+      "carried_forward": true,
+      "verification_note": "Start time from user-supplied screenshot of official Parliament homepage announcement (29 December 2026 SGT); independent automated retrieval not established."
     },
     {
       "category": "Parliament",
@@ -707,5 +708,6 @@
     "fresh_confirmed_sittings": 0,
     "carried_forward_sittings": 1
   },
-  "note": "Published announcements only; no future event date inferred."
+  "note": "Published announcements only; no future event date inferred. Manual start-time correction only; original collection/source-health observation is unchanged.",
+  "source_snapshot_updated_at": "2026-12-28T20:44:12.785501+00:00"
 }
