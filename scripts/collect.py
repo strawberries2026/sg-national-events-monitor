@@ -26,6 +26,17 @@ class Links(HTMLParser):
   if tag=="a" and self.href:
    self.links.append((" ".join(" ".join(self.text).split()),self.href))
    self.href=None;self.text=[]
+# Date-scoped manual timing evidence; never creates a sitting or overwrites a reported time.
+def apply_parliament_time_correction(records, today):
+ for record in records:
+  if (today.isoformat() <= "2027-01-12" and record.get("agency") == "Parliament"
+      and record.get("date") == "2027-01-12"
+      and record.get("type") in ("Confirmed sitting date (homepage)", "Confirmed sitting date (Order Paper)")
+      and record.get("source_url") in ("https://www.parliament.gov.sg/", "https://www.parliament.gov.sg/parliamentary-business/order-paper")
+      and record.get("time_sgt") is None):
+   record["time_sgt"] = "12:00"
+   record["verification_note"] = "Start time from user-supplied screenshot of official Parliament homepage announcement (29 December 2026 SGT); independent automated retrieval not established."
+
 def main():
  path=Path("data/events.json")
  old=json.loads(path.read_text()) if path.exists() else {}
@@ -141,6 +152,7 @@ def main():
  for date_value,clock,source in known_sittings:
   if today.isoformat()<=date_value and date_value not in existing:
    collected.append({"category":"Parliament","agency":"Parliament","title":"Parliament sitting — officially announced on Parliament homepage","source_url":source,"type":"Confirmed sitting date (homepage)","published_date":None,"date":date_value,"time_sgt":clock,"verification_note":"Manually checked against Parliament homepage announcement; 3 November 2026 at 12 noon SGT."})
+ apply_parliament_time_correction(collected, today)
  # Parliament references are official resources, not confirmed future sittings.
  parliament_refs = [
   ("Parliament Order Papers and agendas", "https://www.parliament.gov.sg/parliamentary-business/order-paper"),
