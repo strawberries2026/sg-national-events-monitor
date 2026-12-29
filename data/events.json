@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T01:23:51.987209+00:00",
+  "updated_at": "2026-12-29T03:16:25.777627+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -114,6 +114,17 @@
     {
       "category": "Ministries",
       "agency": "MOF",
+      "title": "2027 Budget Statement to be delivered on 12 February 2027 Topics Budget",
+      "source_url": "https://www.mof.gov.sg/news-resources/newsroom/2027-budget-statement-to-be-delivered-on-12-february-2027/",
+      "type": "Published announcement",
+      "published_date": "2026-12-29",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MOF",
       "title": "Singapore Public Sector Outcomes Review 2026 Report Topics SPOR",
       "source_url": "https://www.mof.gov.sg/news-resources/newsroom/singapore-public-sector-outcomes-review-2026-report/",
       "type": "Published announcement",
@@ -204,17 +215,6 @@
       "agency": "MOF",
       "title": "Proposal for Increase in CDC Voucher Payout Given Recent Hike in Oil Prices, Higher Core Inflation and Rise in Retrenchment Figures Topics CDC Vouchers Cost of Living Parliamentary Replies",
       "source_url": "https://www.mof.gov.sg/news-resources/newsroom/proposal-for-increase-in-cdc-voucher-payout-given-recent-hike-in-oil-prices--higher-core-inflation-and-rise-in-retrenchment-figures/",
-      "type": "Published announcement",
-      "published_date": "2026-11-04",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MOF",
-      "title": "ABSD framework helps moderate demand, balance housing priorities Forum Replies",
-      "source_url": "https://www.mof.gov.sg/news-resources/newsroom/absd-framework-helps-moderate-demand--balance-housing-priorities/",
       "type": "Published announcement",
       "published_date": "2026-11-04",
       "date": null,
