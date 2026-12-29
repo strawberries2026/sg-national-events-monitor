@@ -100,9 +100,9 @@ jobs:
             await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:30000});
             await page.waitForFunction(async()=>{const c=await caches.open('sg-events-last-known-reports-v1');return (await c.keys()).length===5},null,{timeout:30000});
             const assertCache=require('node:assert/strict');
-            assertCache.equal(await page.evaluate(async()=> (await (await caches.open('sg-events-shell-v13-5y1')).keys()).length),12);
+            assertCache.equal(await page.evaluate(async()=> (await (await caches.open('sg-events-shell-v14-6g5')).keys()).length),12);
             await page.waitForFunction(()=>document.querySelector('#report-cache-summary').textContent.includes('5 retrieved'),null,{timeout:30000});
-            const snapshotText=async()=> (await page.locator('#header-updated').innerText()).split('Last announcement snapshot:').pop().trim();
+            const snapshotText=async()=> (await page.locator('#header-updated').innerText()).split('Reported announcement collection:').pop().trim();
             const pinnedTimestamp=await snapshotText();
             // Read only the independent backup, without creating or seeding its database from tests.
             const backupCount=()=>new Promise(async resolve=>{

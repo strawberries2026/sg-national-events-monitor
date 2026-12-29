@@ -23,6 +23,27 @@ globalThis.SGReportPolicy=(()=>{
   ok(typeof x==='string'&&/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,9})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)$/.test(x)&&day(x.slice(0,10)), 'Timestamp invalid');
   const value=Date.parse(x);ok(Number.isFinite(value),'Timestamp invalid');return value;
  }
+ // Display provenance only: never change acceptance, ordering, or cached report bytes.
+ function collectionInfo(path,d,now=Date.now()){
+  const result={revision:null,collection:null,kind:'unknown'};
+  if(!Object.hasOwn(reports,path)||!obj(d))return result;
+  const value=d[reports[path].stamp];
+  let revision;try{revision=stamp(value);if(revision>now)return result}catch{return result}
+  result.revision=value;
+  if(path!=='data/events.json'){result.kind='report-only';return result}
+  if(Object.hasOwn(d,'source_snapshot_updated_at')){
+   result.kind='manual-revision';
+   try{const source=stamp(d.source_snapshot_updated_at);if(source<=revision&&source<=now)result.collection=d.source_snapshot_updated_at}catch{}
+   return result;
+  }
+  // A known manual-edit note without its separate source clock is ambiguous.
+  if(typeof d.note==='string'&&/manual|correction/i.test(d.note)){result.kind='manual-revision';return result}
+  const health=d.source_health;
+  if(obj(health)&&int(health.successful_count)&&int(health.total_count)&&int(health.announcement_count)&&strArr(health.failed_sources)&&health.successful_count<=health.total_count){
+   result.kind='reported-snapshot';result.collection=value;
+  }
+  return result;
+ }
  function https(x){try{const u=new URL(x);return nonempty(x)&&u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
  function ordered(x){if(Array.isArray(x))return '['+x.map(ordered).join(',')+']';if(obj(x))return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+ordered(x[k])).join(',')+'}';return JSON.stringify(x)}
  function validate(path,raw,now=Date.now()){
@@ -74,5 +95,5 @@ globalThis.SGReportPolicy=(()=>{
   if(next.time===previous.time)return next.fingerprint===previous.fingerprint?'same':'conflict';
   return 'new';
  }
- return Object.freeze({reports:Object.freeze(reports),MAX,LIMIT,validate,read,cached,compare,bytes,bounded});
+ return Object.freeze({reports:Object.freeze(reports),MAX,LIMIT,validate,read,cached,compare,bytes,bounded,collectionInfo});
 })();
