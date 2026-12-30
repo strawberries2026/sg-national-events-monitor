@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T00:22:30.227239+00:00",
+  "updated_at": "2026-12-30T06:52:23.735475+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -114,6 +114,17 @@
     {
       "category": "Ministries",
       "agency": "MOF",
+      "title": "More than 1 million Singaporean HDB households to receive S&CC and double U-Save rebates in January 2027 Topics Cost of Living Government Transfers",
+      "source_url": "https://www.mof.gov.sg/news-resources/newsroom/more-than-1-million-singaporean-hdb-households-to-receive--s-cc-and-double-u-save-rebates-in-january-2027/",
+      "type": "Published announcement",
+      "published_date": "2026-12-30",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MOF",
       "title": "2027 Budget Statement to be delivered on 12 February 2027 Topics Budget",
       "source_url": "https://www.mof.gov.sg/news-resources/newsroom/2027-budget-statement-to-be-delivered-on-12-february-2027/",
       "type": "Published announcement",
@@ -206,17 +217,6 @@
       "source_url": "https://www.mof.gov.sg/news-resources/newsroom/absd-framework-helps-to-moderate-demand-and-balance-housing-priorities/",
       "type": "Published announcement",
       "published_date": "2026-11-07",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MOF",
-      "title": "Proposal for Increase in CDC Voucher Payout Given Recent Hike in Oil Prices, Higher Core Inflation and Rise in Retrenchment Figures Topics CDC Vouchers Cost of Living Parliamentary Replies",
-      "source_url": "https://www.mof.gov.sg/news-resources/newsroom/proposal-for-increase-in-cdc-voucher-payout-given-recent-hike-in-oil-prices--higher-core-inflation-and-rise-in-retrenchment-figures/",
-      "type": "Published announcement",
-      "published_date": "2026-11-04",
       "date": null,
       "time_sgt": null,
       "is_new": false
@@ -356,6 +356,17 @@
     {
       "category": "Ministries",
       "agency": "METI",
+      "title": "Board changes at the Competition and Consumer Commission Of Singapore 1. Press releases",
+      "source_url": "https://www.meti.gov.sg/newsroom/board-changes-at-the-competition-and-consumer-commission-of-singapore-jan-2027/",
+      "type": "Published announcement",
+      "published_date": "2026-12-30",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "METI",
       "title": "Release of Advance GDP Estimates for Fourth Quarter 2026 1. Press releases",
       "source_url": "https://www.meti.gov.sg/newsroom/release-of-advance-gdp-estimates-for-fourth-quarter-2026/",
       "type": "Published announcement",
@@ -448,17 +459,6 @@
       "source_url": "https://www.meti.gov.sg/newsroom/singapore-and-vietnam-charts-next-bound-of-economic-growth/",
       "type": "Published announcement",
       "published_date": "2026-12-02",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "METI",
-      "title": "Speech by Minister of State for Energy, Trade and Industry Gan Siow Huang at the National Kindness Awards – Service Gold Ceremony 2026 2.",
-      "source_url": "https://www.meti.gov.sg/newsroom/speech-by-minister-of-state-for-energy--trade-and-industry-gan-siow-huang-at-the-national-kindness-awards---service-gold-ceremony-2026/",
-      "type": "Published announcement",
-      "published_date": "2026-11-30",
       "date": null,
       "time_sgt": null,
       "is_new": false
