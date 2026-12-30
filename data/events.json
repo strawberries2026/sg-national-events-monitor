@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T06:52:23.735475+00:00",
+  "updated_at": "2026-12-30T14:45:03.748580+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -114,13 +114,24 @@
     {
       "category": "Ministries",
       "agency": "MOF",
+      "title": "Avoidance of Double Taxation Agreement Between Singapore and Tanzania Enters Into Force Double Taxation Agreements",
+      "source_url": "https://www.mof.gov.sg/news-resources/newsroom/avoidance-of-double-taxation-agreement-between-singapore-and-tanzania-enters-into-force/",
+      "type": "Published announcement",
+      "published_date": "2026-12-30",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "MOF",
       "title": "More than 1 million Singaporean HDB households to receive S&CC and double U-Save rebates in January 2027 Topics Cost of Living Government Transfers",
       "source_url": "https://www.mof.gov.sg/news-resources/newsroom/more-than-1-million-singaporean-hdb-households-to-receive--s-cc-and-double-u-save-rebates-in-january-2027/",
       "type": "Published announcement",
       "published_date": "2026-12-30",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Ministries",
@@ -206,17 +217,6 @@
       "source_url": "https://www.mof.gov.sg/news-resources/newsroom/about-3-million-adult-singaporeans-to-receive---100-to--250-of-assurance-package-cash-in-december-2026/",
       "type": "Published announcement",
       "published_date": "2026-11-10",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "MOF",
-      "title": "ABSD framework helps to moderate demand and balance housing priorities Topics Tax-Related (Stamp Duty) Forum Replies",
-      "source_url": "https://www.mof.gov.sg/news-resources/newsroom/absd-framework-helps-to-moderate-demand-and-balance-housing-priorities/",
-      "type": "Published announcement",
-      "published_date": "2026-11-07",
       "date": null,
       "time_sgt": null,
       "is_new": false
@@ -362,7 +362,7 @@
       "published_date": "2026-12-30",
       "date": null,
       "time_sgt": null,
-      "is_new": true
+      "is_new": false
     },
     {
       "category": "Ministries",
