@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T08:33:03.167121+00:00",
+  "updated_at": "2026-12-31T16:41:13.374243+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -466,6 +466,17 @@
     {
       "category": "Leadership",
       "agency": "PMO",
+      "title": "2027 New Year Message by PM Lawrence Wong People PM Lawrence Wong Topics Economy Families and communities Finance Foreign affairs Governance Jobs and productivity Population Science and technology Social safety nets New Year Message 2027 by Prime Minister and Minister for Finance Lawrence Wong. Speech",
+      "source_url": "https://www.pmo.gov.sg/newsroom/2027-new-year-message-by-pm-lawrence-wong/",
+      "type": "Published announcement",
+      "published_date": "2026-12-31",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Leadership",
+      "agency": "PMO",
       "title": "PM Lawrence Wong at the Fireside Chat with Canada PM Mark Carney (Dec 2026) People PM Lawrence Wong Transcript of Prime Minister and Minister for Finance Lawrence Wong’s dialogue at the Canada-Singapore Leaders’ Fireside, during his visit to Ottawa, Canada on 17 December 2026. Dialogue",
       "source_url": "https://www.pmo.gov.sg/newsroom/pm-lawrence-wong-at-the-fireside-chat-with-canada-pm-mark-carney-dec-2026/",
       "type": "Published announcement",
@@ -659,9 +670,8 @@
       "published_date": null,
       "date": "2027-01-12",
       "time_sgt": "12:00",
-      "is_new": false,
-      "carried_forward": true,
-      "verification_note": "Start time from user-supplied screenshot of official Parliament homepage announcement (29 December 2026 SGT); independent automated retrieval not established."
+      "verification_note": "Start time from user-supplied screenshot of official Parliament homepage announcement (29 December 2026 SGT); independent automated retrieval not established.",
+      "is_new": false
     },
     {
       "category": "Parliament",
@@ -700,13 +710,13 @@
     "failed_sources": [],
     "successful_count": 7,
     "total_count": 7,
-    "announcement_count": 59
+    "announcement_count": 60
   },
   "parliament_health": {
     "order_paper": "loaded",
     "homepage": "loaded",
-    "fresh_confirmed_sittings": 0,
-    "carried_forward_sittings": 1
+    "fresh_confirmed_sittings": 1,
+    "carried_forward_sittings": 0
   },
   "note": "Published announcements only; no future event date inferred."
 }
