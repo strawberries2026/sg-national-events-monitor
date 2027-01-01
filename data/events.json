@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T10:19:58.752937+00:00",
+  "updated_at": "2027-01-01T18:18:38.127160+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -356,6 +356,17 @@
     {
       "category": "Ministries",
       "agency": "METI",
+      "title": "MERCOSUR-Singapore Free Trade Agreement Enters into Force for Singapore and Argentina 1. Press releases",
+      "source_url": "https://www.meti.gov.sg/newsroom/mercosur-singapore-fta-enters-into-force-for-sg-argentina/",
+      "type": "Published announcement",
+      "published_date": "2027-01-01",
+      "date": null,
+      "time_sgt": null,
+      "is_new": true
+    },
+    {
+      "category": "Ministries",
+      "agency": "METI",
       "title": "Board changes at the Competition and Consumer Commission Of Singapore 1. Press releases",
       "source_url": "https://www.meti.gov.sg/newsroom/board-changes-at-the-competition-and-consumer-commission-of-singapore-jan-2027/",
       "type": "Published announcement",
@@ -448,17 +459,6 @@
       "source_url": "https://www.meti.gov.sg/newsroom/intervention-delivered-by-minister-of-state-for-energy--trade-and-industry-foo-cexiang-at-the-69th-mercosur-summit-in-montevideo--uruguay/",
       "type": "Published announcement",
       "published_date": "2026-12-04",
-      "date": null,
-      "time_sgt": null,
-      "is_new": false
-    },
-    {
-      "category": "Ministries",
-      "agency": "METI",
-      "title": "Singapore and Vietnam charts next bound of economic growth 1. Press releases",
-      "source_url": "https://www.meti.gov.sg/newsroom/singapore-and-vietnam-charts-next-bound-of-economic-growth/",
-      "type": "Published announcement",
-      "published_date": "2026-12-02",
       "date": null,
       "time_sgt": null,
       "is_new": false
