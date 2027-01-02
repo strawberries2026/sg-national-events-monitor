@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T23:49:58.398013+00:00",
+  "updated_at": "2027-01-02T03:43:49.315749+00:00",
   "events": [
     {
       "category": "Ministries",
@@ -671,7 +671,8 @@
       "date": "2027-01-12",
       "time_sgt": "12:00",
       "verification_note": "Start time from user-supplied screenshot of official Parliament homepage announcement (29 December 2026 SGT); independent automated retrieval not established.",
-      "is_new": false
+      "is_new": false,
+      "carried_forward": true
     },
     {
       "category": "Parliament",
@@ -715,8 +716,8 @@
   "parliament_health": {
     "order_paper": "loaded",
     "homepage": "loaded",
-    "fresh_confirmed_sittings": 1,
-    "carried_forward_sittings": 0
+    "fresh_confirmed_sittings": 0,
+    "carried_forward_sittings": 1
   },
   "note": "Published announcements only; no future event date inferred."
 }
