@@ -1,0 +1,30 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const code=html.match(/<script id="executive-export-script-v33g">([\s\S]+?)<\/script>/)[1];
+function harness({denied=false,missing=false,checking=false}={}){
+ const nodes=new Map(),make=(text='')=>({innerText:text,textContent:text,value:'',disabled:true,handlers:{},selected:false,focused:false,addEventListener(k,v){this.handlers[k]=v},querySelectorAll(){return []},focus(){this.focused=true},select(){this.selected=true}});
+ const set=(id,val)=>nodes.set(id,make(val));
+ for(const id of ['executive-prepare','executive-copy','executive-text','executive-status'])set(id,'');
+ set('report-cache-summary',checking?'Browser online · 5 checking.':'Browser offline · 3 last-known · 2 unavailable. Report timestamps are retained; source checks are not live.');
+ set('feed-updated','Reported announcement collection: Unknown · Report revision: 2 Jan 2027 SGT');
+ set('schedule-warning','Collection timestamp unknown. Report timestamps do not establish scheduler execution.');
+ set('report-cache-details','');nodes.get('report-cache-details').querySelectorAll=()=>[make('Verified events: Last-known saved snapshot · not a live check'),make('Announcement feed: Unavailable · no usable snapshot')];
+ set('priority-current',checking?'Checking…':'No confirmed events');set('priority-current-detail','No verified records for this period.');
+ set('priority-upcoming','2 confirmed');set('priority-upcoming-detail','Fictional scheduled event');
+ set('priority-feed-status','Verified-event feed loaded · Report revision: retained');
+ set('leadership-trips-status','No confirmed trips');set('leadership-trips-list','No verified trips in timeframe; check official sources.');
+ set('leadership-parliament-status','Schedule unverified');set('leadership-parliament-list','No confirmed upcoming Parliament sitting date in the feed.');
+ set('asean-source-status','MFA forecast');set('asean-review-count','2 review items');
+ set('briefing-title','Confirmed upcoming (30 days)');set('latest-announcements','');nodes.get('latest-announcements').querySelectorAll=()=>[make('Fictional event · 2030-01-05')];
+ if(missing)nodes.delete('priority-upcoming');
+ let copied=[];
+ vm.runInNewContext(code,{document:{getElementById:id=>nodes.get(id)||null},Intl,Date,navigator:{clipboard:{writeText:async text=>{if(denied)throw Error('denied');copied.push(text)}}}});
+ return {nodes,copied,prepare(){nodes.get('executive-prepare').handlers.click()},copy(){return nodes.get('executive-copy').handlers.click()},get text(){return nodes.get('executive-text').value}};
+}
+test('initial copy action disabled and prepare generates no automatic clipboard call',()=>{const h=harness();assert.equal(h.nodes.get('executive-copy').disabled,true);h.prepare();assert.equal(h.nodes.get('executive-copy').disabled,false);assert.equal(h.copied.length,0);assert.match(h.text,/Prepared: .*SGT/);});
+test('last-known/unavailable report statuses and scheduler caveat retained',()=>{const h=harness();h.prepare();assert.match(h.text,/3 last-known · 2 unavailable/);assert.match(h.text,/Last-known saved snapshot/);assert.match(h.text,/not a live check/);assert.match(h.text,/Report timestamps do not establish scheduler execution/);assert.match(h.text,/not proof of no events/);});
+test('ASEAN forecast, unverified sitting and current filter remain explicit',()=>{const h=harness();h.prepare();assert.match(h.text,/ASEAN 2027 — PROVISIONAL \/ REVIEW ONLY/);assert.match(h.text,/Schedule unverified/);assert.match(h.text,/CURRENT BRIEFING VIEW: Confirmed upcoming \(30 days\)/);});
+test('missing/checking fields do not become numeric zero or fabricated dates',()=>{const h=harness({missing:true,checking:true});h.prepare();assert.match(h.text,/Current: Checking…/);assert.match(h.text,/Next 30 days: Unavailable \/ not displayed/);});
+test('explicit copy writes exactly the prepared snapshot',async()=>{const h=harness();h.prepare();await h.copy();assert.deepEqual(h.copied,[h.text]);assert.match(h.nodes.get('executive-status').textContent,/copied/);});
+test('denied clipboard shows manual Android fallback and no false success',async()=>{const h=harness({denied:true});h.prepare();await h.copy();assert.equal(h.copied.length,0);assert.ok(h.nodes.get('executive-text').selected);assert.match(h.nodes.get('executive-status').textContent,/Automatic copy unavailable/);});
+test('static script no fetch, network/storage mutation or unsafe DOM HTML, read-only textarea',()=>{assert.doesNotMatch(code,/\bfetch\s*\(|localStorage|sessionStorage|innerHTML|sendBeacon/);assert.match(html,/<textarea id="executive-text" readonly/);});

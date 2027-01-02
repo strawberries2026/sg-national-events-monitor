@@ -143,3 +143,29 @@ test('future backup is not served and unlisted requests never enter storage',asy
  assert.equal((await m.get(paths[0])).status,503);
  assert.equal(m.get('data/other.json'),undefined);assert.equal(m.get(paths[0],'?other=1'),undefined);
 });
+
+test('manual revision keeps original collection age, never changes cache ordering',()=>{
+ const p=paths[0],source='2026-12-28T20:44:12.785501Z',revision='2026-12-28T23:33:48Z',now=Date.parse('2026-12-29T00:00:00Z');
+ const d={...JSON.parse(read(p)),updated_at:revision,source_snapshot_updated_at:source};
+ const info=policy.collectionInfo(p,d,now);
+ assert.equal(info.revision,revision);assert.equal(info.collection,source);assert.equal(info.kind,'manual-revision');
+ assert.equal(policy.validate(p,JSON.stringify(d),now).time,Date.parse(revision));
+ for(const bad of [null,'',{},'2026-02-30T01:00:00Z','2026-12-28T23:59:00Z','2099-01-01T00:00:00Z']){
+  const changed={...d,source_snapshot_updated_at:bad};
+  assert.equal(policy.collectionInfo(p,changed,now).collection,null);
+  assert.equal(policy.validate(p,JSON.stringify(changed),now).time,Date.parse(revision));
+ }
+ delete d.source_snapshot_updated_at;d.note='Manual start-time correction only';
+ assert.equal(policy.collectionInfo(p,d,now).collection,null);
+ d.note='Published announcements only';assert.equal(policy.collectionInfo(p,d,now).collection,revision);
+ delete d.source_health;assert.equal(policy.collectionInfo(p,d,now).collection,null);
+ assert.equal(policy.collectionInfo(p,{updated_at:'2099-01-01T00:00:00Z'},now).revision,null);
+ assert.equal(policy.collectionInfo(paths[1],{updated_at:revision},now).collection,null);
+});
+test('freshness labels separate revisions from collection, and timing notes are escaped',()=>{
+ assert.ok(html.includes("clocks.announcements=provenance.collection||''"));
+ assert.ok(html.includes('report timestamps do not establish scheduler execution'));
+ assert.ok(html.includes('esc(sittings[0].verification_note)'));
+ assert.ok(html.includes('Verified-event report revision:'));
+ assert.ok(read('report-client-5t1.js').toString().includes('Reported collection snapshot:'));
+});

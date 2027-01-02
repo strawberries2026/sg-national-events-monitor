@@ -8,9 +8,15 @@ on:
       - 'public-holidays-5r1/**'
       - 'tests/verify-report-cache.cjs'
       - 'tests/verify-shell-hosting.cjs'
+      - 'tests/verify-executive-briefing.cjs'
+      - 'tests/verify-budget-2027.cjs'
+      - 'tests/verify-executive-outlook.cjs'
+      - 'tests/verify-weekly-briefing.cjs'
       - 'tests/serve-preview.py'
       - '.github/workflows/events-phase1-regression.yml'
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   check-preview:
     runs-on: ubuntu-latest
@@ -47,7 +53,7 @@ jobs:
           print('Preview markup checks passed')
           PY
           node --check /tmp/events-inline.js
-          node --test tests/verify-report-cache.cjs tests/verify-shell-hosting.cjs
+          node --test tests/verify-report-cache.cjs tests/verify-shell-hosting.cjs tests/verify-executive-briefing.cjs tests/verify-budget-2027.cjs tests/verify-executive-outlook.cjs tests/verify-weekly-briefing.cjs
   mobile-browser-smoke:
     runs-on: ubuntu-latest
     steps:
@@ -100,9 +106,9 @@ jobs:
             await page.waitForFunction(()=>navigator.serviceWorker.controller!==null,null,{timeout:30000});
             await page.waitForFunction(async()=>{const c=await caches.open('sg-events-last-known-reports-v1');return (await c.keys()).length===5},null,{timeout:30000});
             const assertCache=require('node:assert/strict');
-            assertCache.equal(await page.evaluate(async()=> (await (await caches.open('sg-events-shell-v13-5y1')).keys()).length),12);
+            assertCache.equal(await page.evaluate(async()=> (await (await caches.open('sg-events-shell-v18-v33g-weekly')).keys()).length),12);
             await page.waitForFunction(()=>document.querySelector('#report-cache-summary').textContent.includes('5 retrieved'),null,{timeout:30000});
-            const snapshotText=async()=> (await page.locator('#header-updated').innerText()).split('Last announcement snapshot:').pop().trim();
+            const snapshotText=async()=> (await page.locator('#header-updated').innerText()).split('Reported announcement collection:').pop().trim();
             const pinnedTimestamp=await snapshotText();
             // Read only the independent backup, without creating or seeding its database from tests.
             const backupCount=()=>new Promise(async resolve=>{
@@ -245,6 +251,61 @@ jobs:
             assert.deepEqual(archiveErrors,[]);
             await archivePage.close();
             console.log('Past events Pixel 7 touch navigation, archive separation, links and filters passed');
+            // Frozen test-only public evidence; production report files are not rewritten.
+            const briefingPage=await browser.newPage({...devices['Pixel 7'],serviceWorkers:'block'});
+            await briefingPage.context().route(externalOnly,blockExternal);
+            const briefingErrors=[];
+            briefingPage.on('pageerror',e=>briefingErrors.push(e.message));
+            await briefingPage.clock.setFixedTime(new Date('2027-01-02T12:00:00+08:00'));
+            const stamp='2027-01-02T03:43:00Z';
+            const fixtureReports={
+              'data/events.json':{updated_at:stamp,events:[{"category":"Ministries","agency":"MOF","title":"2027 Budget Statement to be delivered on 12 February 2027 Topics Budget","source_url":"https://www.mof.gov.sg/news-resources/newsroom/2027-budget-statement-to-be-delivered-on-12-february-2027/","type":"Published announcement","published_date":"2026-12-29","date":null,"time_sgt":null,"is_new":false},{"category":"Ministries","agency":"MOF","title":"MOF Invites Singaporeans to Provide Views and Suggestions for Budget 2027 Topics Budget","source_url":"https://www.mof.gov.sg/news-resources/newsroom/mof-invites-singaporeans-to-provide-views-and-suggestions-for-budget-2027/","type":"Published announcement","published_date":"2026-11-12","date":null,"time_sgt":null,"is_new":false},{"category":"Parliament","agency":"Parliament","title":"Parliament sitting \u2014 official homepage announcement","source_url":"https://www.parliament.gov.sg/","type":"Confirmed sitting date (homepage)","published_date":null,"date":"2027-01-12","time_sgt":"12:00","verification_note":"Start time from user-supplied screenshot of official Parliament homepage announcement (29 December 2026 SGT); independent automated retrieval not established.","is_new":false,"carried_forward":true},{"category":"Ministries","agency":"MOF","title":"Avoidance of Double Taxation Agreement Between Singapore and Tanzania Enters Into Force Double Taxation Agreements","source_url":"https://www.mof.gov.sg/news-resources/newsroom/avoidance-of-double-taxation-agreement-between-singapore-and-tanzania-enters-into-force/","type":"Published announcement","published_date":"2026-12-30","date":null,"time_sgt":null,"is_new":false},{"category":"Ministries","agency":"MOF","title":"More than 1 million Singaporean HDB households to receive S&CC and double U-Save rebates in January 2027 Topics Cost of Living Government Transfers","source_url":"https://www.mof.gov.sg/news-resources/newsroom/more-than-1-million-singaporean-hdb-households-to-receive--s-cc-and-double-u-save-rebates-in-january-2027/","type":"Published announcement","published_date":"2026-12-30","date":null,"time_sgt":null,"is_new":false},{"category":"Ministries","agency":"METI","title":"MERCOSUR-Singapore Free Trade Agreement Enters into Force for Singapore and Argentina 1. Press releases","source_url":"https://www.meti.gov.sg/newsroom/mercosur-singapore-fta-enters-into-force-for-sg-argentina/","type":"Published announcement","published_date":"2027-01-01","date":null,"time_sgt":null,"is_new":false},{"category":"Ministries","agency":"METI","title":"Board changes at the Competition and Consumer Commission Of Singapore 1. Press releases","source_url":"https://www.meti.gov.sg/newsroom/board-changes-at-the-competition-and-consumer-commission-of-singapore-jan-2027/","type":"Published announcement","published_date":"2026-12-30","date":null,"time_sgt":null,"is_new":false},{"category":"Ministries","agency":"METI","title":"Release of Advance GDP Estimates for Fourth Quarter 2026 1. Press releases","source_url":"https://www.meti.gov.sg/newsroom/release-of-advance-gdp-estimates-for-fourth-quarter-2026/","type":"Published announcement","published_date":"2026-12-28","date":null,"time_sgt":null,"is_new":false},{"category":"Leadership","agency":"PMO","title":"2027 New Year Message by PM Lawrence Wong People PM Lawrence Wong Topics Economy Families and communities Finance Foreign affairs Governance Jobs and productivity Population Science and technology Social safety nets New Year Message 2027 by Prime Minister and Minister for Finance Lawrence Wong. Speech","source_url":"https://www.pmo.gov.sg/newsroom/2027-new-year-message-by-pm-lawrence-wong/","type":"Published announcement","published_date":"2026-12-31","date":null,"time_sgt":null,"is_new":false}],errors:[],source_health:{successful_count:1,total_count:1,announcement_count:7,failed_sources:[]}},
+              'data/verified-events.json':{updated_at:stamp,events:[{"title":"IISS Shangri-La Dialogue 2027","type":"International summit","start":"2027-05-28","end":"2027-05-30","venue":"Singapore","source":"https://www.iiss.org/events/iiss-shangri-la-dialogue","date_evidence":"Official IISS event webpage screenshot supplied on 20 November 2026 explicitly states 28th\u201330th May 2027, Singapore. Exact 2027 page URL not captured.","verification_status":"verified","lifecycle_status":"upcoming","agency":"IISS","verified_source":"https://www.iiss.org/events/iiss-shangri-la-dialogue","verified_on":"2026-11-20","verification_method":"Manual review of user-provided screenshot showing official iiss.org event page"},{"title":"National Day Parade 2027 \u2014 NS60","type":"National event","start":"2027-08-09","end":"2027-08-09","venue":"The Padang, Singapore","source":"https://www.mindef.gov.sg/news-and-events/latest-releases/25aug26-nr/","date_evidence":"MINDEF news release dated 25 August 2026 confirms NDP 2027 will be held at the Padang to commemorate 60 years of National Service; 9 August is Singapore National Day. Rehearsal, preview and ticketing dates are not announced in this source.","verification_status":"verified","lifecycle_status":"upcoming","agency":"MINDEF","verified_source":"https://www.mindef.gov.sg/news-and-events/latest-releases/25aug26-nr/","verified_on":"2026-11-20","verification_method":"Manual review of primary MINDEF news release and ministerial speech"},{"title":"Formula 1 Singapore Airlines Singapore Grand Prix 2027","type":"Major public event","start":"2027-10-08","end":"2027-10-10","venue":"Marina Bay Street Circuit, Singapore","source":"https://www.formula1.com/en/racing/2027/singapore","date_evidence":"Official Formula 1 2027 race calendar confirms Singapore Grand Prix 8\u201310 October 2027; Formula 1 event page lists race on Sunday 10 October. Session start times are TBC.","verification_status":"verified","lifecycle_status":"upcoming","agency":"Formula 1 / FIA","verified_source":"https://www.formula1.com/en/racing/2027/singapore","verified_on":"2026-11-20","verification_method":"Manual review of official Formula 1 event page and 2027 championship calendar"}]},
+              'data/asean-2027-review.json':{updated_at:stamp,status:'review_queue_only',candidate_count:0,candidates:[]},
+              'data/asean-2027-health.json':{checked_at:stamp,source_status:'Fixture only',source:'https://example.invalid/',schedule_status:'forecast_only',confirmed_exact_dates:[]},
+              'data/national-event-source-health.json':{checked_at:stamp,sources:[]}
+            };
+            await briefingPage.route(url=>url.href.startsWith(base)&&Object.hasOwn(fixtureReports,url.pathname.slice(new URL(base).pathname.length)),route=>{
+              const name=new URL(route.request().url()).pathname.slice(new URL(base).pathname.length);
+              return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(fixtureReports[name])});
+            });
+            // Capture only test clipboard writes; no reads, sharing or real system-clipboard writes.
+            await briefingPage.addInitScript(()=>{window.__briefingCopies=[];window.__denyBriefingClipboard=false;Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{if(window.__denyBriefingClipboard)throw Error('Fixture denied');window.__briefingCopies.push(value)}}})});
+            await briefingPage.goto(base,{waitUntil:'domcontentloaded'});
+            await briefingPage.waitForFunction(()=>document.querySelector('#weekly-recent-status')?.textContent.includes('7 distinct publications'),null,{timeout:20000});
+            await briefingPage.waitForFunction(()=>document.querySelector('#outlook-verified-status')?.textContent.includes('0 records in displayed report'),null,{timeout:20000});
+            assert.match(await briefingPage.locator('#budget-2027-date').innerText(),/12 February 2027/);
+            await briefingPage.locator('#executive-window').selectOption('30');
+            assert.equal(await briefingPage.locator('#outlook-parliament-items li').count(),1);
+            assert.equal(await briefingPage.locator('#outlook-reference-items li').count(),0);
+            await briefingPage.locator('#executive-window').selectOption('365');
+            assert.equal(await briefingPage.locator('#outlook-verified-items li').count(),3);
+            assert.match(await briefingPage.locator('#outlook-reference-items').innerText(),/Not independently verified/);
+            await briefingPage.locator('#weekly-briefing > summary').tap();
+            assert.equal(await briefingPage.locator('#weekly-upcoming li').count(),0);
+            assert.match(await briefingPage.locator('#weekly-next').innerText(),/Parliament sitting/);
+            assert.match(await briefingPage.locator('#weekly-changes-status').innerText(),/No comparative change history/);
+            assert.equal(await briefingPage.evaluate(()=>window.__briefingCopies.length),0);
+            await briefingPage.locator('#weekly-copy').tap();
+            await briefingPage.waitForFunction(()=>window.__briefingCopies.length===1);
+            assert.match(await briefingPage.evaluate(()=>window.__briefingCopies[0]),/WEEKLY BRIEFING/);
+            assert.match(await briefingPage.evaluate(()=>window.__briefingCopies[0]),/No versioned schedule comparison/);
+            await briefingPage.evaluate(()=>{window.__denyBriefingClipboard=true});
+            await briefingPage.locator('#weekly-copy').tap();
+            await briefingPage.locator('#weekly-text').waitFor({state:'visible'});
+            assert.match(await briefingPage.locator('#weekly-text').inputValue(),/WEEKLY BRIEFING/);
+            await briefingPage.locator('#executive-export > summary').tap();
+            await briefingPage.locator('#executive-prepare').tap();
+            assert.match(await briefingPage.locator('#executive-text').inputValue(),/EXECUTIVE OUTLOOK — SELECTED HORIZON/);
+            assert.match(await briefingPage.locator('#executive-text').inputValue(),/Budget 2027 — reported statement date/);
+            await briefingPage.locator('#executive-copy').tap();
+            await briefingPage.waitForFunction(()=>document.querySelector('#executive-status').textContent.includes('Automatic copy unavailable'));
+            assert.equal(await briefingPage.evaluate(()=>window.__briefingCopies.length),1);
+            assert.ok(await briefingPage.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'Briefing mobile horizontal overflow');
+            assert.deepEqual(briefingErrors,[]);
+            await briefingPage.close();
+            console.log('Pixel 7: Budget, Outlook filters, weekly and executive copy/fallback passed against fixed reports');
+
             }
             await browser.close();
             console.log('Mobile Chromium dashboard and filter smoke passed');
