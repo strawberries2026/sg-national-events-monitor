@@ -19,8 +19,11 @@ globalThis.SGReports=(()=>{
   root.textContent=(online()?'Browser online':'Browser offline')+' · '+[retrieved?retrieved+' retrieved':null,saved?saved+' last-known':null,unavailable?unavailable+' unavailable':null,pending?pending+' checking':null].filter(Boolean).join(' · ')+'. Report timestamps are retained; source checks are not live.';
   detail.replaceChildren(...rows.map(x=>{
    const line=document.createElement('li');
-   const stamp=x.current?' · '+new Date(x.current.time).toLocaleString('en-SG',{timeZone:'Asia/Singapore',dateStyle:'medium',timeStyle:'short'})+' SGT':'';
-   line.textContent=P.reports[x.path].label+': '+labels[x.mode]+stamp;return line;
+   const fmt=value=>value?new Date(value).toLocaleString('en-SG',{timeZone:'Asia/Singapore',dateStyle:'medium',timeStyle:'short'})+' SGT':'Unknown';
+   const info=x.current?P.collectionInfo(x.path,x.current.d):null;
+   const revision=info?' · Report revision: '+fmt(info.revision):'';
+   const collection=info&&x.path==='data/events.json'?' · Reported collection snapshot: '+fmt(info.collection)+(info.kind==='manual-revision'?' · Manual revision':''):'';
+   line.textContent=P.reports[x.path].label+': '+labels[x.mode]+revision+collection;return line;
   }));
  };
  async function run(w){
